@@ -1,17 +1,17 @@
 {
-  "capturedAt": "2026-11-26T14:40:20.556Z",
+  "capturedAt": "2026-11-29T16:40:43.119Z",
   "windowDays": 28,
   "property": "sc-domain:sweeprvpn.com",
   "gscSummary": {
     "last28Days": {
-      "dateRange": "2026-10-27 to 2026-11-24",
+      "dateRange": "2026-10-30 to 2026-11-27",
       "clicks": 2,
-      "impressions": 396,
-      "ctrPct": 0.51,
-      "avgPosition": 22.4
+      "impressions": 317,
+      "ctrPct": 0.63,
+      "avgPosition": 22.3
     },
     "last7Days": {
-      "dateRange": "2026-11-17 to 2026-11-24",
+      "dateRange": "2026-11-20 to 2026-11-27",
       "clicks": 0,
       "impressions": 2,
       "ctrPct": 0,
@@ -44,14 +44,14 @@
   },
   "pages": {
     "/setup/gl-inet-travel-router": {
-      "impressions28d": 80,
+      "impressions28d": 61,
       "impressions7d": 7,
       "clicks28d": 1,
-      "ctrPct": 1.25,
-      "avgPosition": 18.5,
+      "ctrPct": 1.64,
+      "avgPosition": 18.6,
       "avgPosition7d": 10.6,
       "topQuery": "gl-mt3000 wireguard speed",
-      "ga4Sessions": 3,
+      "ga4Sessions": 4,
       "ga4Conversions": 1,
       "appliedAt": "2026-11-04T05:00:00.000Z",
       "preChangeBaseline": {
@@ -64,23 +64,23 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 80,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 61,
         "gscClicks28d": 1,
-        "gscCtrPct": 1.25,
-        "gscAvgPosition": 18.5,
+        "gscCtrPct": 1.64,
+        "gscAvgPosition": 18.6,
         "ga4ToolOrDownloadEvents": 1,
         "ga4CheckoutStarts": 0
       },
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/tools/leak-test": {
-      "impressions28d": 55,
+      "impressions28d": 42,
       "impressions7d": 7,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 68.2,
+      "avgPosition": 73.7,
       "avgPosition7d": 60.4,
       "topQuery": "check webrtc leak online",
       "ga4Sessions": 3,
@@ -96,23 +96,23 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 55,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 42,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 68.2,
+        "gscAvgPosition": 73.7,
         "ga4ToolOrDownloadEvents": 1,
         "ga4CheckoutStarts": 0
       },
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/guides/stop-samsung-smart-tv-acr-tracking": {
-      "impressions28d": 23,
+      "impressions28d": 21,
       "impressions7d": 2,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 15.3,
+      "avgPosition": 16.2,
       "avgPosition7d": 8.5,
       "topQuery": "how to turn off acr on samsung tv",
       "ga4Sessions": 2,
@@ -128,12 +128,12 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 23,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 21,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 15.3,
+        "gscAvgPosition": 16.2,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
@@ -160,8 +160,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 3,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -172,14 +172,14 @@
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/setup/synology-nas-docker-vpn": {
-      "impressions28d": 20,
+      "impressions28d": 19,
       "impressions7d": 1,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 18,
+      "avgPosition": 18.6,
       "avgPosition7d": 7,
       "topQuery": "wireguard synology",
-      "ga4Sessions": 3,
+      "ga4Sessions": 4,
       "ga4Conversions": 0,
       "appliedAt": "2026-11-04T05:00:00.000Z",
       "preChangeBaseline": {
@@ -192,12 +192,12 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 20,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 19,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 18,
+        "gscAvgPosition": 18.6,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
@@ -211,7 +211,7 @@
       "avgPosition": 1,
       "avgPosition7d": 1,
       "topQuery": "sweepr vpn",
-      "ga4Sessions": 111,
+      "ga4Sessions": 102,
       "ga4Conversions": 2,
       "appliedAt": "2026-11-04T05:00:00.000Z",
       "preChangeBaseline": {
@@ -224,8 +224,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -236,11 +236,11 @@
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/tools/isp-throttling-test": {
-      "impressions28d": 17,
+      "impressions28d": 16,
       "impressions7d": 3,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 25.8,
+      "avgPosition": 26.7,
       "avgPosition7d": 9.3,
       "topQuery": "isp throttling test",
       "ga4Sessions": 3,
@@ -256,12 +256,12 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 17,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 16,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 25.8,
+        "gscAvgPosition": 26.7,
         "ga4ToolOrDownloadEvents": 1,
         "ga4CheckoutStarts": 0
       },
@@ -288,8 +288,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -300,14 +300,14 @@
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/setup/steam-deck-vpn": {
-      "impressions28d": 16,
+      "impressions28d": 13,
       "impressions7d": 3,
       "clicks28d": 0,
       "ctrPct": 0,
       "avgPosition": 7.2,
       "avgPosition7d": 11.3,
       "topQuery": "wireguard steamos",
-      "ga4Sessions": 2,
+      "ga4Sessions": 3,
       "ga4Conversions": 0,
       "appliedAt": "2026-11-04T05:00:00.000Z",
       "preChangeBaseline": {
@@ -320,9 +320,9 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 16,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 13,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
         "gscAvgPosition": 7.2,
@@ -332,11 +332,11 @@
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/solutions/eduroam-campus-wifi-gaming-packet-loss": {
-      "impressions28d": 16,
+      "impressions28d": 11,
       "impressions7d": 1,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 7.8,
+      "avgPosition": 7.1,
       "avgPosition7d": 8,
       "topQuery": "eduroam gaming",
       "ga4Sessions": 4,
@@ -352,23 +352,23 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 16,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 11,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 7.8,
+        "gscAvgPosition": 7.1,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/alternatives/totalvpn": {
-      "impressions28d": 17,
+      "impressions28d": 13,
       "impressions7d": 2,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 3,
+      "avgPosition": 3.2,
       "avgPosition7d": 6,
       "topQuery": "\"nordvpn\"",
       "ga4Sessions": 5,
@@ -384,12 +384,12 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 17,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 13,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 3,
+        "gscAvgPosition": 3.2,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
@@ -416,8 +416,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 10,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -448,8 +448,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 3,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -460,11 +460,11 @@
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/setup/nvidia-shield-tv-pro-wireguard": {
-      "impressions28d": 6,
+      "impressions28d": 5,
       "impressions7d": 1,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 4.7,
+      "avgPosition": 4.8,
       "avgPosition7d": 8,
       "topQuery": "nvidia shield wireguard",
       "ga4Sessions": 2,
@@ -480,23 +480,23 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 6,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 5,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 4.7,
+        "gscAvgPosition": 4.8,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/solutions/hotel-captive-portal-wifi-p2p-port-forwarding": {
-      "impressions28d": 4,
+      "impressions28d": 2,
       "impressions7d": 3,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 11.3,
+      "avgPosition": 7.5,
       "avgPosition7d": 11.5,
       "topQuery": "hotel captive portal wireguard",
       "ga4Sessions": 4,
@@ -512,12 +512,12 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 4,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 2,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 11.3,
+        "gscAvgPosition": 7.5,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
@@ -556,11 +556,11 @@
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/pricing": {
-      "impressions28d": 10,
+      "impressions28d": 9,
       "impressions7d": 1,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 15.5,
+      "avgPosition": 16.4,
       "avgPosition7d": 5,
       "topQuery": "adguard home keenetic",
       "ga4Sessions": 7,
@@ -576,23 +576,23 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 10,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 9,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 15.5,
+        "gscAvgPosition": 16.4,
         "ga4ToolOrDownloadEvents": 1,
         "ga4CheckoutStarts": 0
       },
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/solutions/gigaclear-rural-fibre-gaming-packet-loss": {
-      "impressions28d": 8,
+      "impressions28d": 4,
       "impressions7d": 2,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 6.5,
+      "avgPosition": 6.8,
       "avgPosition7d": 6.5,
       "topQuery": "gigaclear gaming packet loss",
       "ga4Sessions": 4,
@@ -608,23 +608,23 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 8,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 4,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 6.5,
+        "gscAvgPosition": 6.8,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/solutions/talktalk-p2p-port-forwarding": {
-      "impressions28d": 10,
+      "impressions28d": 9,
       "impressions7d": 7,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 23.7,
+      "avgPosition": 25.7,
       "avgPosition7d": 30.9,
       "topQuery": "talktalk port forwarding",
       "ga4Sessions": 1,
@@ -640,23 +640,23 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 10,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 9,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 23.7,
+        "gscAvgPosition": 25.7,
         "ga4ToolOrDownloadEvents": 1,
         "ga4CheckoutStarts": 0
       },
       "changeType": "GSC_TITLE_SURGERY"
     },
     "/solutions/virgin-media-remote-dev-ssh": {
-      "impressions28d": 5,
+      "impressions28d": 2,
       "impressions7d": 2,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 20.8,
+      "avgPosition": 9.5,
       "avgPosition7d": 9.5,
       "topQuery": "virgin media ssh broken pipe",
       "ga4Sessions": 4,
@@ -672,12 +672,12 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 5,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 2,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 20.8,
+        "gscAvgPosition": 9.5,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
@@ -704,8 +704,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 4,
         "gscClicks28d": 1,
         "gscCtrPct": 25,
@@ -735,8 +735,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -765,8 +765,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 3,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -796,8 +796,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 3,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -826,8 +826,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -886,8 +886,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -916,8 +916,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 3,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -946,8 +946,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -976,8 +976,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 3,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -985,7 +985,7 @@
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
-      "ga4Sessions": 1
+      "ga4Sessions": 2
     },
     "/setup/almalinux-9-wireguard-gateway": {
       "impressions28d": 1,
@@ -1007,8 +1007,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1037,15 +1037,16 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 23,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 26,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
         "gscAvgPosition": 7,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
-      }
+      },
+      "ga4Sessions": 1
     },
     "/setup/freebsd-14-wireguard-kmod": {
       "impressions28d": 1,
@@ -1067,15 +1068,16 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
         "gscAvgPosition": 45,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
-      }
+      },
+      "ga4Sessions": 1
     },
     "/setup/openwrt-wireguard-router": {
       "impressions28d": 1,
@@ -1158,15 +1160,16 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
         "gscAvgPosition": 9,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
-      }
+      },
+      "ga4Sessions": 3
     },
     "/setup/windows-11-wireguard-vpn": {
       "impressions28d": 1,
@@ -1188,15 +1191,16 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
         "gscAvgPosition": 154,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
-      }
+      },
+      "ga4Sessions": 1
     },
     "/solutions/brsk-better-net-uk-voip-teams-zoom-jitter": {
       "impressions28d": 1,
@@ -1218,8 +1222,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1248,8 +1252,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1278,8 +1282,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 2,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1338,8 +1342,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 5,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1368,8 +1372,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1379,11 +1383,11 @@
       }
     },
     "/solutions/eduroam-campus-wifi-p2p-port-forwarding": {
-      "impressions28d": 6,
+      "impressions28d": 5,
       "impressions7d": 1,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 15.3,
+      "avgPosition": 7.4,
       "avgPosition7d": 11,
       "topQuery": "torrenting on eduroam",
       "appliedAt": "2026-11-04T05:00:00.000Z",
@@ -1398,22 +1402,22 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 6,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 5,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 15.3,
+        "gscAvgPosition": 7.4,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       }
     },
     "/solutions/eduroam-campus-wifi-remote-dev-ssh": {
-      "impressions28d": 6,
+      "impressions28d": 4,
       "impressions7d": 0,
       "clicks28d": 0,
       "ctrPct": 0,
-      "avgPosition": 8.5,
+      "avgPosition": 11.5,
       "avgPosition7d": 8.8,
       "topQuery": "",
       "appliedAt": "2026-11-04T05:00:00.000Z",
@@ -1428,12 +1432,12 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
-        "gscImpressions28d": 6,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
+        "gscImpressions28d": 4,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
-        "gscAvgPosition": 8.5,
+        "gscAvgPosition": 11.5,
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       }
@@ -1518,8 +1522,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 2,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1548,8 +1552,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1578,8 +1582,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 2,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1608,8 +1612,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 2,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1818,8 +1822,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1848,8 +1852,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 2,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1878,8 +1882,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1938,8 +1942,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -1968,8 +1972,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2058,8 +2062,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2088,8 +2092,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 5,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2118,8 +2122,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2148,8 +2152,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2178,8 +2182,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 2,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2208,8 +2212,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2268,8 +2272,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2299,8 +2303,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2308,7 +2312,7 @@
         "ga4ToolOrDownloadEvents": 0,
         "ga4CheckoutStarts": 0
       },
-      "ga4Sessions": 4
+      "ga4Sessions": 10
     },
     "/vs/ipvanish": {
       "impressions28d": 1,
@@ -2330,8 +2334,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2360,8 +2364,8 @@
         "ga4CheckoutStarts": 0
       },
       "postChangeActual": {
-        "lastMeasuredAt": "2026-11-26T14:40:20.556Z",
-        "daysElapsed": 22,
+        "lastMeasuredAt": "2026-11-29T16:40:43.119Z",
+        "daysElapsed": 25,
         "gscImpressions28d": 1,
         "gscClicks28d": 0,
         "gscCtrPct": 0,
@@ -2374,13 +2378,13 @@
   },
   "historicalGscRedirectedUrls": [],
   "ga4Summary": {
-    "capturedAt": "2026-11-26T14:40:20.556Z",
+    "capturedAt": "2026-11-29T16:40:43.119Z",
     "propertyId": "559903365",
-    "activeUsers": 150,
-    "sessions": 160,
-    "engagedSessions": 54,
-    "engagementRate": 33.75,
-    "totalEvents": 806,
+    "activeUsers": 164,
+    "sessions": 174,
+    "engagedSessions": 50,
+    "engagementRate": 28.74,
+    "totalEvents": 839,
     "events": {
       "begin_checkout": {
         "count": 27,
@@ -2413,12 +2417,12 @@
     }
   },
   "lastCrmSync": {
-    "syncedAt": "2026-11-26T14:40:20.556Z",
+    "syncedAt": "2026-11-29T16:40:43.119Z",
     "cloudSync": {
       "url": "https://sweepr-crm-production.up.railway.app/api/crm/seo/gsc/cloud-sync",
       "status": 200,
       "ok": true,
-      "body": "{\"ok\":true,\"mode\":\"cloud_ingest\",\"project_id\":\"vpn\",\"ingested\":54,\"keywords_added\":25,\"total_rows\":116,\"latest_date\":\"2026-11-18\"}"
+      "body": "{\"ok\":true,\"mode\":\"cloud_ingest\",\"project_id\":\"vpn\",\"ingested\":41,\"keywords_added\":25,\"total_rows\":116,\"latest_date\":\"2026-11-18\"}"
     },
     "telemetry": {
       "url": "https://sweepr-crm-production.up.railway.app/v1/telemetry/event",

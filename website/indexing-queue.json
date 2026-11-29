@@ -1,9 +1,13 @@
 {
-  "indexnow_key": "e159f60b7cbd19abe8a6c1c8d84bb2b7",
   "pending_urls": [
     "https://sweeprvpn.com/faq",
     "https://sweeprvpn.com/ai-info"
   ],
+  "gsc_requested": [
+    "https://sweeprvpn.com/faq",
+    "https://sweeprvpn.com/ai-info"
+  ],
+  "indexnow_key": "e159f60b7cbd19abe8a6c1c8d84bb2b7",
   "indexnow_submitted_at": {
     "https://sweeprvpn.com/solutions/talktalk-fibre-wireguard-cgnat": "2026-11-17T10:14:37.370Z",
     "https://sweeprvpn.com/setup/gl-inet-travel-router": "2026-11-17T10:14:37.370Z",
@@ -98,7 +102,6 @@
     "https://sweeprvpn.com/fr/tools/leak-test": "2026-11-18T13:39:27.254Z",
     "https://sweeprvpn.com/es/tools/leak-test": "2026-11-18T13:39:27.254Z"
   },
-  "gsc_requested": [],
   "bing_requested": [],
   "directory_forms_submitted": [
     "https://www.saashub.com/sweepr-vpn/added",
