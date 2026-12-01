@@ -18,7 +18,7 @@ const getArg = (flag, fallback = '') => {
   return idx !== -1 && args[idx + 1] ? args[idx + 1] : fallback;
 };
 
-const copyText = getArg('--check', 'Stop ISP peak-hour throttling with zero-logs WireGuard routing. Try 30 days risk-free.');
+const copyText = getArg('--check', 'Stop ISP peak-hour throttling with zero-logs WireGuard routing. Try 14 days risk-free.');
 const baseUrl = getArg('--url', 'https://yourvpn.com/offer');
 const source = getArg('--source', 'reddit');
 const medium = getArg('--medium', 'cpc');

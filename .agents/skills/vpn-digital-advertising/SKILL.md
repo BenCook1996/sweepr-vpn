@@ -69,5 +69,5 @@ Do not fragment £10/day across 5 ad platforms simultaneously. Concentrate spend
 Always validate ad creatives and generate standardized UTM parameters before launching any campaign:
 
 ```powershell
-node .agents/skills/vpn-digital-advertising/scripts/ad_compliance_and_utm.mjs --check "Stop ISP peak-hour throttling with zero-logs WireGuard routing. Try 30 days risk-free." --source reddit --medium cpc --campaign uk_isp_throttling_q4
+node .agents/skills/vpn-digital-advertising/scripts/ad_compliance_and_utm.mjs --check "Stop ISP peak-hour throttling with zero-logs WireGuard routing. Try 14 days risk-free." --source reddit --medium cpc --campaign uk_isp_throttling_q4
 ```

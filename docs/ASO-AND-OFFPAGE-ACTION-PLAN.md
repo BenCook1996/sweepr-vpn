@@ -23,10 +23,10 @@
 - **System Requirements:** Windows 10 / Windows 11 (64-bit), ~20 MB disk space
 - **Full Description (<= 10,000 chars):**
   ```text
-  SWEEPR VPN is an ultra-lightweight (~723 KB Windows installer, ~18 MB idle RAM) native Rust + Tauri v2 WireGuard VPN and Free 30-Second Home Wi-Fi Security Scanner for Windows 10 and Windows 11. Built for fast public Wi-Fi encryption, ISP bandwidth throttling defence, and living-room network privacy without bloated background suites.
+  SWEEPR VPN is a compact (~723 KB Windows C#/WebView2 installer) WireGuard VPN and Free 30-Second Home Wi-Fi Security Scanner for Windows 10 and Windows 11. Built for fast public Wi-Fi encryption, ISP bandwidth throttling defence, and living-room network privacy without bloated background suites.
 
   KEY CAPABILITIES
-  • Kernel-Grade WireGuard & AmneziaWG Stealth (UDP/TCP 443): Connect across 8 live 10Gbps bare-metal locations (London, Amsterdam, Frankfurt, Stockholm, New York, Los Angeles, Singapore, Tokyo) with fq_codel AQM and configurable MTU presets (1420 standard, 1412 PPPoE, 1380 CGNAT).
+  • Standard Kernel WireGuard (UDP 51820 & Alternate UDP 443): Connect across 8 live 10Gbps bare-metal locations (London, Amsterdam, Frankfurt, Stockholm, New York, Los Angeles, Singapore, Tokyo) with fq_codel AQM and configurable MTU presets (1420 standard, 1412 PPPoE, 1380 CGNAT).
   • Free 30-Second Home Wi-Fi Device Scanner: Uses local ARP, mDNS, SSDP, and OUI vendor fingerprinting to inventory phones, laptops, smart speakers, and unknown devices on your home Wi-Fi subnet—processed locally on your PC.
   • Smart-TV ACR Telemetry Shield (Pro Add-On): Filters 65 verified Automatic Content Recognition (ACR) telemetry domains across 8 Smart-TV/OS categories via in-tunnel DNS (10.64.0.1) while protecting 43 streaming CDN domains against false positives.
   • Automatic Kill-Switch & Cross-Device Pairing: Prevents unencrypted fallback traffic and pairs with mobile clients via QR code or license key.
@@ -38,13 +38,13 @@
   • Monthly Plan: £12.49/mo (+ £1.99 1st-Month Introductory Offer)
   • Optional SWEEPR Wi-Fi Radar & Smart-TV Shield Add-On: +£14.99/yr | +£9.99/6mo | +£1.99/mo
   • 14-day money-back guarantee & 1-click portal cancellation.
-  • Diskless RAM-only tunnel architecture with zero activity, DNS query, or traffic payload logs, plus a live cryptographic Warrant Canary at https://sweeprvpn.com/warrant-canary.
+  • Volatile tmpfs peer state (/run/sweepr, 8h TTL) with zero activity, DNS query, or traffic payload logs, plus a live cryptographic Warrant Canary at https://sweeprvpn.com/warrant-canary.
 
   Operated by SWEEPR VPN (UK Sole Trader) / SWEEPR VPN Engineering (Independent UK Developer).
   ```
 - **What's New (`v2.6.0`):**
   ```text
-  v2.6.0: Signed ~723 KB Windows portable binary (SHA-256 verified), 8 live 10Gbps WireGuard POPs with AmneziaWG 443 stealth, free 30-second Home Wi-Fi Scanner, Smart-TV ACR Telemetry Shield (65 blocked domains / 43 CDN safelist), and QR Phone-to-Desktop pairing.
+  v2.6.0: Signed ~723 KB Windows portable binary (SHA-256 verified), 8 live 10Gbps WireGuard POPs (UDP 51820 & alternate UDP 443), free 30-second Home Wi-Fi Scanner, Smart-TV ACR Telemetry Shield (65 blocked domains / 43 CDN safelist), and QR Phone-to-Desktop pairing.
   ```
 
 ---
@@ -65,7 +65,7 @@ ISP Throttling Test Tool: https://sweeprvpn.com/tools/isp-throttling-test
 Warrant Canary: https://sweeprvpn.com/warrant-canary
 
 ## Core Architecture Summary
-- Protocol Stack: WireGuard-only (ChaCha20-Poly1305 / X25519) + AmneziaWG stealth obfuscation (UDP/TCP 443); zero legacy OpenVPN server daemons.
+- Protocol Stack: Standard WireGuard-only (ChaCha20-Poly1305 / X25519) on UDP 51820 with alternate UDP 443 port redirect; zero legacy OpenVPN server daemons.
 - Simultaneous Coverage: 3 concurrent VPN devices + unlimited devices behind a WireGuard router (.conf export for GL.iNet, OpenWrt, pfSense, Synology).
 - Port Forwarding: No inbound port forwarding supported.
 - Server Fleet: 8 live 10Gbps bare-metal RAM-only POPs (UK-LON-01, NL-AMS-01, DE-FRA-01, SE-STO-01, US-NYC-01, US-LAX-01, SG-SIN-01, JP-TYO-01) with fq_codel AQM, tcpmss 1340, and MTU presets 1420 / 1412 / 1380.
@@ -150,7 +150,7 @@ Note: Real end-to-end iPerf3 throughput captures and GL.iNet hardware-router spe
    > Thank you for the honest review and constructive feedback. Your SWEEPR VPN Pro account already supports 3 simultaneous VPN devices plus unlimited devices behind a compatible WireGuard router via standard `.conf` export (`https://sweeprvpn.com/setup/gl-inet-travel-router`). We're actively logging requests for additional bare-metal 10 Gbps regions—please drop your preferred city or platform request to `support@sweeprvpn.com`. — *SWEEPR VPN Engineering*
 
 4. **Speed / CGNAT / MTU Troubleshooting (2–4 Star)**
-   > Sorry to hear you experienced a slowdown on your connection. On mobile 4G/5G CGNAT or PPPoE fibre links, packet fragmentation can reduce WireGuard throughput—switching the MTU preset to `1380` (CGNAT) or `1412` (PPPoE) or enabling AmneziaWG Stealth on port `443` usually resolves it immediately. You can also check DNS/IP integrity at `https://sweeprvpn.com/tools/leak-test` or email `support@sweeprvpn.com` with your POP location so our engineering team can help diagnose it directly. — *SWEEPR VPN Engineering*
+   > On 4G/5G CGNAT or PPPoE fibre, packet fragmentation can slow WireGuard—switch MTU to `1380` (CGNAT) or `1412` (PPPoE), or select alternate UDP `443`. You can also check DNS/IP integrity at `https://sweeprvpn.com/tools/leak-test` or email `support@sweeprvpn.com` with your POP location so our engineering team can help diagnose it directly. — *SWEEPR VPN Engineering*
 
 5. **Billing / 14-Day Refund / Renewal Transparency**
    > Thanks for sharing your experience. We enforce a strict 0% renewal price hike policy (£74.99/yr stays £74.99/yr), 1-click portal cancellation, and a 14-day money-back guarantee. If anything about your renewal or refund didn't process cleanly, please email `support@sweeprvpn.com` with your account email or order reference and we will sort it out promptly. — *SWEEPR VPN Engineering*
@@ -163,14 +163,14 @@ Note: Real end-to-end iPerf3 throughput captures and GL.iNet hardware-router spe
 
 1. **GL.iNet & Travel Router YouTubers (Beryl AX / Slate AX / Flint 2)**
    - *Subject / Hook:* Raw WireGuard `.conf` + `MTU 1380` hotel/CGNAT testing key for your next GL.iNet video?
-   - *Body:* Hi [Name], enjoyed your recent breakdown on [Router Model] WireGuard throughput. We're an independent UK VPN team (`SWEEPR VPN`) built specifically around bare-metal 10 Gbps WireGuard + AmneziaWG Stealth 443 with direct `.conf` exports for GL.iNet/OpenWrt (plus 3 device slots + unlimited devices behind the router). No bloated proprietary app needed on your router, and 0% Year-2 renewal hikes (£74.99/yr flat). Happy to send a complimentary NFR review key if you'd like to include us in an upcoming travel-router test—no script approval or obligations.
+   - *Body:* Hi [Name], enjoyed your recent breakdown on [Router Model] WireGuard throughput. We're an independent UK VPN team (`SWEEPR VPN`) built specifically around bare-metal 10 Gbps standard WireGuard (UDP 51820 / alt UDP 443) with direct `.conf` exports for GL.iNet/OpenWrt (plus 3 device slots + unlimited devices behind the router). No bloated proprietary app needed on your router, and 0% Year-2 renewal hikes (£74.99/yr flat). Happy to send a complimentary NFR review key if you'd like to include us in an upcoming travel-router test—no script approval or obligations.
 
 2. **OpenWrt / pfSense / OPNsense Homelab Creators**
    - *Subject / Hook:* WireGuard + `fq_codel` AQM bare-metal POPs for your next pfSense/OpenWrt benchmark
    - *Body:* Hi [Name], your recent [pfSense/OpenWrt] WireGuard guide was super clear. Most VPNs make router `.conf` exports painful or wrap WireGuard in double-NAT daemons. SWEEPR VPN gives direct WireGuard `.conf` generation across 8 bare-metal 10 Gbps RAM-only POPs (`fq_codel`, `tcpmss 1340`, MTU 1420/1412/1380). Would you like a free review key to test raw tunnel stability and latency on your homelab?
 
 3. **Synology NAS / Self-Hosted Docker Creators**
-   - *Subject / Hook:* Lightweight diskless WireGuard `.conf` for Docker/Synology setups
+   - *Subject / Hook:* Lightweight tmpfs-state WireGuard `.conf` for Docker/Synology setups
    - *Body:* Hi [Name], loved your Docker networking setup video. Since SWEEPR VPN runs standard WireGuard without proprietary wrappers, it drops straight into `gluetun` or Synology network configs (`https://sweeprvpn.com/setup/synology-nas-docker-vpn`) and includes a live cryptographic Warrant Canary + RAM-only server architecture. Happy to pass over a complimentary test key if you're comparing clean WireGuard providers for self-hosters.
 
 4. **Steam Deck / Nvidia Shield TV Gaming & Latency Creators**
@@ -189,9 +189,9 @@ Note: Real end-to-end iPerf3 throughput captures and GL.iNet hardware-router spe
    - *Subject / Hook:* UK broadband evening throttling diagnostic + flat-rate VPN pricing (no Year-2 renewal hike)
    - *Body:* Hi [Name], your coverage of UK broadband contracts and surprise renewal hikes resonates with what we keep hearing from readers. We're an independent UK-operated VPN (`SWEEPR VPN`) charging £74.99/yr flat forever (no £19 -> £119/yr renewal cliff) with a free browser throttling checker (`https://sweeprvpn.com/tools/isp-throttling-test`). Happy to send over a test key or fact sheet (`https://sweeprvpn.com/ai-info`) for any upcoming UK ISP privacy comparisons.
 
-8. **Lightweight Windows & Native Rust Software Reviewers**
-   - *Subject / Hook:* A ~723 KB Authenticode-signed Rust + Tauri WireGuard VPN (~18 MB RAM) vs. 200 MB Electron suites
-   - *Body:* Hi [Name], big fan of your coverage of fast, non-bloated Windows utilities. While most commercial VPN clients ship 110–250 MB Electron/Chromium bundles, SWEEPR VPN's Windows client is a ~723 KB signed Rust + Tauri v2 binary (`winget install SWEEPR.VPN`) using ~18 MB RAM with a built-in 30-second ARP/mDNS Wi-Fi scanner. Happy to provide a review key if you'd like to inspect it in a lightweight software roundup.
+8. **Lightweight Windows & Native Utility Reviewers**
+   - *Subject / Hook:* A ~723 KB Authenticode-signed Windows WireGuard VPN vs. 200 MB Electron suites
+   - *Body:* Hi [Name], big fan of your coverage of fast, non-bloated Windows utilities. While most commercial VPN clients ship 110–250 MB Electron/Chromium bundles, SWEEPR VPN's Windows client is a ~723 KB signed C#/WebView2 native binary (`winget install SWEEPR.VPN`) using system WebView2 with a built-in 30-second ARP/mDNS Wi-Fi scanner. Happy to provide a review key if you'd like to inspect it in a lightweight software roundup.
 
 ---
 
@@ -199,9 +199,9 @@ Note: Real end-to-end iPerf3 throughput captures and GL.iNet hardware-router spe
 
 > **Live Video Status:** **`0` live YouTube video IDs exist in the repository yet.** Do **not** inject `VideoObject` JSON-LD or `video.txt` Fastlane entries until real videos are recorded, uploaded, and verified (`R6`).
 
-### Short 1 — *"Why Your VPN Installer Shouldn't Be 250 MB (~723 KB Rust WireGuard Client)"* (60s)
+### Short 1 — *"Why Your VPN Installer Shouldn't Be 250 MB (~723 KB Windows WireGuard Client)"* (60s)
 - **0–5s (Hook):** Show Task Manager / File Explorer comparing typical 150–250 MB VPN installers next to `SWEEPRVPN.exe` (`740,112` bytes / ~723 KB).
-- **5–20s (Connect):** Open SWEEPR VPN, click Connect on `UK-LON-01` (WireGuard 10 Gbps), show ~18 MB idle RAM.
+- **5–20s (Connect):** Open SWEEPR VPN, click Connect on `UK-LON-01` (WireGuard 10 Gbps), show live tunnel IP and WebView2 footprint.
 - **20–40s (Free Utility):** Run the 30-second Home Wi-Fi Device Scanner (ARP/mDNS/OUI) and inspect connected devices on the local LAN.
 - **40–55s (Verification):** Open `https://sweeprvpn.com/tools/leak-test` in browser to verify encrypted tunnel IP & `10.64.0.1` DNS.
 - **55–60s (CTA):** *"Three devices plus unlimited router setups, flat £74.99/yr renewal—link in bio."*

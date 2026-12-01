@@ -1871,7 +1871,7 @@ export const tier1Tests = [
     id: 'F25-T1-04',
     feature: 'F25',
     tier: 1,
-    name: 'Verify all 93/93 indexable pages have < 15 footer links and include Google Preferred Sources badge',
+    name: 'Verify all 94/94 indexable pages have < 15 footer links and include Google Preferred Sources badge',
     async fn() {
       const htmlFiles = findHtmlFiles(WEBSITE_DIR, true);
       let indexableCount = 0;
@@ -1888,7 +1888,7 @@ export const tier1Tests = [
           `Footer in ${fp} missing Google Preferred Sources badge`
         );
       }
-      assertEqual(indexableCount, 93, `Expected 93 indexable HTML files, found ${indexableCount}`);
+      assertEqual(indexableCount, 94, `Expected 94 indexable HTML files, found ${indexableCount}`);
     }
   },
   {

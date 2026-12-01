@@ -12,9 +12,9 @@
 |---|---|
 | **Legal Entity & Publisher** | SWEEPR VPN (UK Sole Trader) / SWEEPR VPN Engineering (Independent UK Developer) |
 | **Simultaneous Seats** | **3 simultaneous VPN devices** (`MAX_DEVICES_PER_ACCOUNT = 3`) + **unlimited devices behind a WireGuard router** via `.conf` export |
-| **VPN Protocol Stack** | **WireGuard-only** (`ChaCha20-Poly1305` / `X25519`) + **AmneziaWG** stealth obfuscation (`UDP/TCP 443`); zero legacy OpenVPN server daemons |
+| **VPN Protocol Stack** | **Standard WireGuard-only** (`ChaCha20-Poly1305` / `X25519`) on `UDP 51820` + alternate `UDP 443` (`nftables` redirect); zero legacy OpenVPN server daemons |
 | **Inbound Port Forwarding** | **No** (outbound WireGuard & router `.conf` workflows only) |
-| **Server Fleet & Logging** | **8 live 10 Gbps bare-metal POPs**, 100% diskless RAM-only tunnel state, zero activity/DNS/traffic logging |
+| **Server Fleet & Logging** | **8 live 10 Gbps bare-metal POPs**, volatile `/run/sweepr` `tmpfs` peer state (`8h` TTL), volatile journald + disabled Unbound DNS logging (zero activity/DNS/traffic logs) |
 | **Web Analytics Disclosure** | **GA4 (`G-7D28EEMNXX`)** active on public `sweeprvpn.com` marketing/tool web pages only; stripped on `?app=1` and inside native apps |
 | **Verified Installer Weights** | Windows `.exe`: **~723 KB** (`740,112` bytes, v2.6.0, SHA-256 `B2D1A295FE0E96709787D52865028D0867663F3B69262368524C20DF8C4DAE1D`) · macOS `.dmg`: **~7.6 MB** (`7,960,172` bytes) · Android `.apk`: **~14.6 MB** (`15,266,108` bytes) |
 | **Store & Package IDs** | Microsoft Store: `XPFPBXXLLG7604` · Google Play: `com.sweepr.vpn` (Closed Testing) · Winget: `SWEEPR.VPN` (PR `#480736`) · Apple App Store (`apps/mobile-ios`): **PRE-LAUNCH / NOT YET LIVE** |
@@ -38,7 +38,7 @@
 
 ---
 
-## 3. 8 Live Bare-Metal WireGuard POPs (`wireguard-acr-pipeline-state.json`)
+## 3. 8 Live Bare-Metal WireGuard POPs (`/api/proof/live-stats`)
 
 All 8 POPs run 10 Gbps uplinks, `fq_codel` AQM, `tcpmss: 1340`, UDP ports `51820` & `443`, and MTU presets `1420` (standard), `1412` (PPPoE), and `1380` (CGNAT/mobile).
 
@@ -70,7 +70,7 @@ Vendor/chipset WireGuard ceilings documented on `/setup/gl-inet-travel-router` r
 
 | Provider | Year-1 Annual / Promo Rate | Year-2+ Renewal Trajectory | VPN Seats & Router `.conf` | Primary Protocol Stack | Inbound Port Forwarding | Windows Client Weight | Home Wi-Fi Radar & Smart-TV ACR |
 |---|---|---|---|---|---|---|---|
-| **SWEEPR VPN Pro** | **£74.99/yr (£6.25/mo eq)**; £48.99/6mo; £12.49/mo (£1.99 1st mo) | **£74.99/yr (0% Renewal Hike; £224.97 / 3-yr flat)** | **3 simultaneous VPN devices + unlimited via router `.conf`** | WireGuard-only + AmneziaWG Stealth (UDP/TCP 443) | No | **~723 KB `.exe`** (~7.6 MB `.dmg`, ~14.6 MB `.apk`) | Free 30s ARP/mDNS/SSDP Wi-Fi Scanner + ACR Shield (+£14.99/yr) |
+| **SWEEPR VPN Pro** | **£74.99/yr (£6.25/mo eq)**; £48.99/6mo; £12.49/mo (£1.99 1st mo) | **£74.99/yr (0% Renewal Hike; £224.97 / 3-yr flat)** | **3 simultaneous VPN devices + unlimited via router `.conf`** | Standard WireGuard-only (UDP 51820 / alt UDP 443) | No | **~723 KB `.exe`** (~7.6 MB `.dmg`, ~14.6 MB `.apk`) | Free 30s ARP/mDNS/SSDP Wi-Fi Scanner + ACR Shield (+£14.99/yr) |
 | **Total VPN (TotalAV)** | £19–£39 Year-1 promo | Jumps to £99–£119/yr (~£217–£277 / 3 yrs) | 3–6 devices; no native router `.conf` export | OpenVPN / proprietary wrapper | No | ~250 MB+ bundled Chromium/AV suite | None (VPN only) |
 | **NordVPN** | Promo teaser bundles | Spikes to £95–£139/yr auto-renewal | 10 devices; no official raw NordLynx `.conf` | Proprietary NordLynx double-NAT + OpenVPN | No | ~145–200+ MB suite | Endpoint URL/ad filter only; no LAN scanner |
 | **Surfshark** | ~£2.19/mo multi-year teaser | Surges to £50–£85+/yr (£85–£145/yr bundles) | Unlimited logins sharing Nexus SDN clusters | WireGuard / OpenVPN / IKEv2 | No | ~120–130 MB Electron-style client | CleanWeb DNS/browser toggle; no LAN scanner |

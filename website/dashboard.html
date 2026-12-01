@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Customer Portal Dashboard | SWEEPR VPN</title>
   <meta name="robots" content="noindex, nofollow">
@@ -21,12 +21,12 @@
     gtag('config', 'G-7D28EEMNXX');
   </script>
 </head>
-<body class="text-gray-800 min-h-screen flex flex-col">
+<body class="text-gray-800 min-h-screen flex flex-col overflow-x-hidden">
 
   <header class="bg-[var(--surface)] border-b border-[var(--border)] py-4 px-4 sm:px-6 flex justify-between items-center gap-2">
     <a href="/" class="flex items-center gap-2.5 sm:gap-3 min-w-0 text-inherit no-underline">
       <div class="logo-box text-sm w-8 h-8">S</div>
-      <span class="font-bold text-base sm:text-lg truncate">SWEEPR <span class="text-emerald-600">VPN</span> Portal</span>
+      <span class="font-bold text-base sm:text-lg truncate">SWEEPR <span class="text-emerald-700">VPN</span> Portal</span>
     </a>
     <div class="flex items-center gap-4">
       <span id="userEmail" class="text-sm text-gray-500 hidden sm:inline-block">Loading...</span>
@@ -58,15 +58,15 @@
             <p id="rescueSubheadline" class="text-xs sm:text-sm text-gray-300 mt-1 max-w-2xl">Scan an instant QR code on Android or WireGuard iOS, install a Safari Web App + Encrypted DNS .mobileconfig profile on iPhone/iPad (native iOS App Store client pre-launch), or generate a native .conf for GL.iNet &amp; routers.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
-            <button type="button" onclick="generatePortalPairingQr()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] transition-colors cursor-pointer">
+            <button type="button" onclick="generatePortalPairingQr()" class="inline-flex items-center justify-center min-h-[48px] gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] transition-colors cursor-pointer">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
               <span>Scan Mobile QR</span>
             </button>
-            <a href="/api/vpn/apple-mobileconfig" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white border border-white/15 no-underline">
+            <a href="/api/vpn/apple-mobileconfig" class="inline-flex items-center justify-center min-h-[48px] gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white border border-white/15 no-underline">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               <span>iOS Web App + DNS (.mobileconfig)</span>
             </a>
-            <a href="/setup" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white border border-white/15 no-underline">
+            <a href="/setup" class="inline-flex items-center justify-center min-h-[48px] gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white border border-white/15 no-underline">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span>Router .conf</span>
             </a>
@@ -86,7 +86,7 @@
             <p id="annualBridgeSubheadline" class="text-xs sm:text-sm text-gray-700 mt-1 max-w-2xl">Upgrade from Monthly (£12.49/mo) to the Annual Price-Lock Plan (£74.99/yr — Save 50%) in 1 click and receive SWEEPR Wi-Fi Radar &amp; Smart-TV Shield (£14.99/yr value) free for Year 1.</p>
           </div>
           <div class="shrink-0 w-full sm:w-auto">
-            <button type="button" id="annualBridgeCtaBtn" onclick="applySaveOffer('upgrade_annual_lock')" class="w-full sm:w-auto px-5 py-3 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all cursor-pointer">
+            <button type="button" id="annualBridgeCtaBtn" onclick="applySaveOffer('upgrade_annual_lock')" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-5 py-3 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all cursor-pointer">
               Upgrade to Annual (£74.99/yr) + Free Smart-TV Shield
             </button>
           </div>
@@ -121,7 +121,7 @@
       <!-- Pro License Key Card -->
       <div class="rack-card glass-card p-5 sm:p-6 bg-white shadow-sm rounded-2xl border border-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400">Pro License Key</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-600">Pro License Key</div>
           <div class="flex items-center gap-3 mt-1">
             <span id="licenseKeyText" class="font-mono text-lg sm:text-2xl font-bold text-emerald-700 tracking-wider tabular-nums">SWEEPR-VPN-PRO</span>
             <button type="button" id="copyCodeBtn" class="copy-spring-btn">
@@ -151,7 +151,7 @@
             type="button"
             id="activateWifiRadarAddonBtn"
             onclick="purchaseAddon('wifi_radar', 'activateWifiRadarAddonBtn')"
-            class="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition-all cursor-pointer"
+            class="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-sm text-white bg-emerald-700 hover:bg-emerald-800 shadow-sm transition-all cursor-pointer"
           >
             Add for <span id="portalWifiRadarAddonPrice">£14.99/yr</span>
           </button>
@@ -188,7 +188,7 @@
             <div id="portalQrDrawer" class="hidden mb-4 p-4 rounded-xl bg-gray-50 border border-emerald-200 text-center">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">One-Time Device Activation QR</span>
-                <button type="button" onclick="closePortalPairingQr()" class="text-xs font-bold text-gray-400 hover:text-gray-700 cursor-pointer">✕ Close</button>
+                <button type="button" onclick="closePortalPairingQr()" class="text-xs font-bold text-gray-600 hover:text-gray-800 cursor-pointer">✕ Close</button>
               </div>
               <div id="portalQrSvgBox" class="flex justify-center items-center py-2">
                 <span class="text-xs text-gray-500">Generating secure 120s pairing code…</span>
@@ -226,7 +226,7 @@
               <span>iOS Web App + DNS (.mobileconfig)</span>
             </a>
           </div>
-          <p class="text-xs text-gray-400 mt-3 max-w-xs leading-relaxed">
+          <p class="text-xs text-gray-600 mt-3 max-w-xs leading-relaxed">
             <strong>Windows:</strong> Click <strong>More info &rarr; Run anyway</strong> if SmartScreen appears.<br>
             <strong>macOS:</strong> Open <code>SWEEPRVPN.dmg</code> and drag <strong>SWEEPR VPN</strong> to Applications.<br>
             <strong>Android:</strong> Install from Google Play (<a href="/download/SWEEPRVPN.apk" download="SWEEPRVPN.apk" class="underline text-emerald-700 font-semibold">Direct .apk</a> fallback) and scan your pairing QR code.<br>
@@ -252,16 +252,16 @@
               Share your personal referral link below. Every time a friend activates SWEEPR VPN Pro, we automatically credit <strong>+30 extra days free</strong> to both of your accounts.
             </p>
             <div class="flex items-center gap-2 mb-3">
-              <input id="portalReferralLinkInput" type="text" readonly value="https://sweeprvpn.com/?ref=SWEEPR" class="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-mono font-bold text-gray-800 tabular-nums" />
-              <button type="button" id="portalReferralCopyBtn" class="copy-spring-btn shrink-0">
+              <input id="portalReferralLinkInput" type="text" readonly value="https://sweeprvpn.com/?ref=SWEEPR" class="w-full min-h-[48px] px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-mono font-bold text-gray-800 tabular-nums" />
+              <button type="button" id="portalReferralCopyBtn" class="copy-spring-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center shrink-0">
                 <span class="copy-icon-stack"><svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span class="copy-label">Copy Link</span>
               </button>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-emerald-200/60">
-            <a id="portalReferralWhatsappBtn" href="https://wa.me/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold no-underline">WhatsApp</a>
-            <a id="portalReferralTelegramBtn" href="https://t.me/share/url" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold no-underline">Telegram</a>
-            <a id="portalReferralEmailBtn" href="mailto:" class="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold no-underline">Email Invite</a>
+            <a id="portalReferralWhatsappBtn" href="https://wa.me/" target="_blank" rel="noopener" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold no-underline">WhatsApp</a>
+            <a id="portalReferralTelegramBtn" href="https://t.me/share/url" target="_blank" rel="noopener" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold no-underline">Telegram</a>
+            <a id="portalReferralEmailBtn" href="mailto:" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold no-underline">Email Invite</a>
           </div>
         </div>
 
@@ -276,12 +276,12 @@
             <p class="text-xs text-gray-500 mb-3 leading-relaxed">
               Tap a star rating below. 5-star ratings unlock an instant <strong>+7 Bonus Days credit</strong> on your subscription and help independent privacy buyers find us!
             </p>
-            <div id="portalStarButtonsRow" class="flex items-center gap-2 mb-3">
-              <button type="button" onclick="selectPortalReviewRating(1)" data-star="1" class="portal-star-btn px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">1 ★</button>
-              <button type="button" onclick="selectPortalReviewRating(2)" data-star="2" class="portal-star-btn px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">2 ★</button>
-              <button type="button" onclick="selectPortalReviewRating(3)" data-star="3" class="portal-star-btn px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">3 ★</button>
-              <button type="button" onclick="selectPortalReviewRating(4)" data-star="4" class="portal-star-btn px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">4 ★</button>
-              <button type="button" onclick="selectPortalReviewRating(5)" data-star="5" class="portal-star-btn px-3 py-1.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 text-sm font-extrabold cursor-pointer">5 ★ Love It</button>
+            <div id="portalStarButtonsRow" class="flex flex-wrap items-center gap-2 mb-3">
+              <button type="button" onclick="selectPortalReviewRating(1)" data-star="1" class="portal-star-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">1 ★</button>
+              <button type="button" onclick="selectPortalReviewRating(2)" data-star="2" class="portal-star-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">2 ★</button>
+              <button type="button" onclick="selectPortalReviewRating(3)" data-star="3" class="portal-star-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">3 ★</button>
+              <button type="button" onclick="selectPortalReviewRating(4)" data-star="4" class="portal-star-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">4 ★</button>
+              <button type="button" onclick="selectPortalReviewRating(5)" data-star="5" class="portal-star-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 text-sm font-extrabold cursor-pointer">5 ★ Love It</button>
             </div>
             <div id="portalReviewCommentWrap" class="hidden mb-3">
               <textarea id="portalReviewCommentInput" rows="2" placeholder="Tell our engineering team what we can improve or fix for you..." class="w-full p-2.5 rounded-xl border border-gray-200 text-xs"></textarea>
@@ -289,13 +289,13 @@
             <div id="portalReviewResultBox" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-2 mb-2"></div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
-            <button type="button" id="submitPortalReviewBtn" onclick="submitPortalReviewFeedback()" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-extrabold cursor-pointer">
+            <button type="button" id="submitPortalReviewBtn" onclick="submitPortalReviewFeedback()" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-extrabold cursor-pointer">
               Submit Rating &amp; Claim +7 Bonus Days
             </button>
             <div id="externalReviewLinksRow" class="hidden flex flex-wrap items-center gap-2">
-              <a href="https://uk.trustpilot.com/evaluate/sweeprvpn.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold no-underline">Review on Trustpilot &rarr;</a>
-              <a href="https://play.google.com/store/apps/details?id=com.sweepr.vpn" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold no-underline">Google Play</a>
-              <a href="https://alternativeto.net/software/sweepr-vpn/about/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold no-underline">AlternativeTo</a>
+              <a href="https://uk.trustpilot.com/evaluate/sweeprvpn.com" target="_blank" rel="noopener" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold no-underline">Review on Trustpilot &rarr;</a>
+              <a href="https://play.google.com/store/apps/details?id=com.sweepr.vpn" target="_blank" rel="noopener" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold no-underline">Google Play</a>
+              <a href="https://alternativeto.net/software/sweepr-vpn/about/" target="_blank" rel="noopener" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold no-underline">AlternativeTo</a>
             </div>
           </div>
         </div>
@@ -304,15 +304,15 @@
     </div>
   </main>
 
-  <footer class="mt-16 py-8 text-center text-gray-500 text-xs border-t border-gray-200/60">
+  <footer class="mt-16 py-8 text-center text-gray-600 text-xs border-t border-gray-200/60">
     <div class="flex flex-wrap justify-center gap-6 mb-3 font-medium">
       <a href="/refund" class="hover:text-emerald-700 transition-colors">Refund Policy</a>
       <a href="/terms" class="hover:text-emerald-700 transition-colors">Terms of Service</a>
       <a href="/privacy" class="hover:text-emerald-700 transition-colors">Privacy Policy</a>
       <a href="/support" class="hover:text-emerald-700 transition-colors">Support &amp; Help</a>
-      <a href="/delete-account" class="hover:text-red-600 transition-colors">Delete Account &amp; Data</a>
+      <a href="/delete-account" class="hover:text-red-700 transition-colors">Delete Account &amp; Data</a>
     </div>
-    <p class="text-gray-400">&copy; 2026 SWEEPR VPN (UK Sole Trader). All rights reserved.</p>
+    <p class="text-gray-600">&copy; 2026 SWEEPR VPN (UK Sole Trader). All rights reserved.</p>
   </footer>
 
   <script>
@@ -533,10 +533,10 @@
           deviceList.innerHTML = data.devices.map(d => `
             <li class="flex justify-between items-center p-3 rounded-lg bg-gray-50 border border-gray-100 gap-2">
               <div class="flex items-center gap-3 min-w-0">
-                <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <svg class="w-5 h-5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 <div class="min-w-0">
-                  <div class="text-sm font-semibold text-gray-800 truncate">${escapeHtml(d.name || 'SWEEPR VPN Device')} <span class="text-xs text-gray-400 font-normal uppercase">(${escapeHtml(d.os || 'device')})</span></div>
-                  <div class="text-xs text-gray-400 font-mono truncate">${escapeHtml(String(d.id ?? '').substring(0, 18))}</div>
+                  <div class="text-sm font-semibold text-gray-800 truncate">${escapeHtml(d.name || 'SWEEPR VPN Device')} <span class="text-xs text-gray-600 font-normal uppercase">(${escapeHtml(d.os || 'device')})</span></div>
+                  <div class="text-xs text-gray-600 font-mono truncate">${escapeHtml(String(d.id ?? '').substring(0, 18))}</div>
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
@@ -688,7 +688,7 @@
           <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-200">
             <div class="flex items-center justify-between mb-3">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold uppercase tracking-wider">1-Click Transparent Billing</span>
-              <button onclick="document.getElementById('cancelSaveModal').remove()" class="text-gray-400 hover:text-gray-600 text-lg font-bold">&times;</button>
+              <button onclick="document.getElementById('cancelSaveModal').remove()" class="text-gray-600 hover:text-gray-800 text-lg font-bold">&times;</button>
             </div>
             <h3 class="text-xl font-bold text-gray-900 mb-2">Before you cancel auto-renewal, how can we help?</h3>
             <p class="text-sm text-gray-600 mb-5">You can cancel immediately in one click below—or choose a tailored option to keep your devices protected:</p>
@@ -771,9 +771,9 @@
       document.querySelectorAll('.portal-star-btn').forEach((btn) => {
         const s = Number(btn.getAttribute('data-star'));
         if (s === selectedPortalRating) {
-          btn.className = 'portal-star-btn px-3 py-1.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 text-sm font-extrabold cursor-pointer';
+          btn.className = 'portal-star-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 text-sm font-extrabold cursor-pointer';
         } else {
-          btn.className = 'portal-star-btn px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer';
+          btn.className = 'portal-star-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer';
         }
       });
       const commentWrap = document.getElementById('portalReviewCommentWrap');

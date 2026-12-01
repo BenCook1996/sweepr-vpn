@@ -61,7 +61,7 @@ Generated with **`ui-ux-pro-max`** design intelligence and harmonized 1:1 with t
      - `WIFI DEVICES` (`4 Active on home LAN` · `DETECTED`)
      - `LIFETIME ENCRYPTED` (`18.40 GB (0 leaks)` · `TOTAL`)
 3. **Wi-Fi Radar & Auto-Shield View (2-Column Split matching Cleaner's Schedule Tab)**:
-   - **Left Card**: Background watcher toggle switch, scan frequency segmented control (`Real-Time | Every 15m | Hourly`), protocol selector (`WireGuard 10Gbps | AmneziaWG Stealth`), and selectable action cards with emerald border + `RECOMMENDED` badge.
+   - **Left Card**: Background watcher toggle switch, scan frequency segmented control (`Real-Time | Every 15m | Hourly`), protocol selector (`WireGuard 10Gbps | Alternate UDP 443`), and selectable action cards with emerald border + `RECOMMENDED` badge.
    - **Right Card (`PROTECTION SHIELDS INCLUDED`)**: Scrollable checklist of 4 security shields (Samsung/LG ACR blocker, Roku/Vizio sinkhole, Router UPnP port check, Kernel Kill Switch) with green checkmarks and `PRO` pills.
 
 ---

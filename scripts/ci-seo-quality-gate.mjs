@@ -235,6 +235,18 @@ for (const [cluster, entries] of Object.entries(clusterShingles)) {
   }
 }
 
+// 2b. Cross-cluster 5-gram near-dup guard (catches solutions vs guides overlap without self/intra-cluster repeat)
+const allClusterEntries = Object.entries(clusterShingles).flatMap(([c, arr]) => arr.map((e) => ({ c, ...e })));
+for (let i = 0; i < allClusterEntries.length; i++) {
+  for (let j = i + 1; j < allClusterEntries.length; j++) {
+    if (allClusterEntries[i].c === allClusterEntries[j].c) continue;
+    const sim = diceSimilarityPct(allClusterEntries[i].s, allClusterEntries[j].s);
+    if (sim >= 25.0) {
+      fail(`[cross-cluster] 5-gram overlap ${sim.toFixed(2)}% >= 25% (${allClusterEntries[i].f} vs ${allClusterEntries[j].f})`);
+    }
+  }
+}
+
 const localePairGroups = [
   ['index.html', 'de-index.html', 'fr-index.html', 'es-index.html'],
   ['pricing.html', 'de-pricing.html', 'fr-pricing.html', 'es-pricing.html'],
@@ -282,10 +294,14 @@ for (const file of checkedFiles.values()) {
     fail(`Missing <title> in website/${rel}`);
   } else {
     if (decodedTitle.length > maxTitleLen) maxTitleLen = decodedTitle.length;
-    if (decodedTitle.length > 65) {
-      fail(`Title exceeds 65 chars (${decodedTitle.length}): "${decodedTitle}" in website/${rel}`);
+    if (decodedTitle.length > 60) {
+      fail(`Title exceeds 60 chars (${decodedTitle.length}): "${decodedTitle}" in website/${rel}`);
     }
   }
+  const metaDesc = html.match(/<meta\s+name=["']description["']\s+content=(?:"([^"]*)"|'([^']*)')/i);
+  const decodedDesc = decodeHtmlEntities(metaDesc ? (metaDesc[1] ?? metaDesc[2] ?? '') : '');
+  if (decodedDesc.length > 160) fail(`Meta description exceeds 160 chars (${decodedDesc.length}) in website/${rel}`);
+  if (/^Guide for /i.test(decodedDesc)) fail(`Templated "Guide for..." meta description in website/${rel}`);
 
   for (const m of html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     jsonLdCount++;
@@ -368,6 +384,28 @@ for (const f of indexableHtmlMap.values()) {
   if (SITEPATENT_RE.test(f.raw)) {
     fail(`Forbidden sitepatent.com reference found in indexable HTML website/${f.rel}`);
   }
+  if (/\bamneziawg\b/i.test(f.raw)) {
+    fail(`Unshipped AmneziaWG reference found in indexable HTML website/${f.rel}`);
+  }
+  if (/wireguard-acr-pipeline-state\.json/i.test(f.raw) && /fetch\(/i.test(f.raw)) {
+    fail(`Blocked 404 fetch('/wireguard-acr-pipeline-state.json') found in website/${f.rel}`);
+  }
+  if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(f.raw.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/gi, '').replace(/<script[^>]*application\/ld\+json[\s\S]*?<\/script>/gi, ''))) {
+    fail(`Unprotected @ string (Cloudflare email-obfuscation 404 risk) in website/${f.rel}`);
+  }
+  const navSlice = (f.raw.match(/<nav\b[\s\S]*?<\/nav>/i) || [''])[0];
+  const downloadCtas = navSlice.match(/<a\b[^>]*href="\/download"[^>]*>/gi) || [];
+  for (const anchor of downloadCtas) {
+    if (/class="[^"]*\bbtn-go\b/i.test(anchor) && !/\bhidden\s+md:inline-flex\b/i.test(anchor)) {
+      fail(`Mobile nav CTA missing hidden md:inline-flex in website/${f.rel}`);
+    }
+  }
+  const bodyTag = (f.raw.match(/<body\b[^>]*>/i) || [''])[0];
+  const hasBodyOverflowClass = /overflow-x-hidden/i.test(bodyTag);
+  const hasInlineBodyOverflow = /<style\b[^>]*>[\s\S]*?body\s*\{[^}]*overflow-x\s*:\s*hidden/i.test(f.raw);
+  if (bodyTag && !hasBodyOverflowClass && !hasInlineBodyOverflow) {
+    fail(`<body> missing overflow-x-hidden or inline overflow-x: hidden in website/${f.rel}`);
+  }
   if (INC_ENTITY_RE.test(f.raw)) {
     fail(`Forbidden "SWEEPR VPN Inc." entity found in indexable HTML website/${f.rel}`);
   }
@@ -433,5 +471,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `✅ CI SEO Quality Gate PASSED: sitemap=${locs.length}/110, indexable_html=${indexableHtmlMap.size}/${allHtmlFiles.length}, max_html_kb=${(maxHtmlBytes / 1024).toFixed(1)}/1800, hreflang_groups=${hreflangGroups.size}, pillars=${pillarFiles.length}, json_ld=${jsonLdCount}, max_title=${maxTitleLen}/65, direct_answer_words=${minDirectWords}-${maxDirectWords}, max_overlap(solutions=${maxOverlapByCluster.solutions.toFixed(2)}%, vs=${maxOverlapByCluster.vs.toFixed(2)}%, guides=${maxOverlapByCluster.guides.toFixed(2)}%, setup=${maxOverlapByCluster.setup.toFixed(2)}%, locales=${maxOverlapByCluster.locales.toFixed(2)}%), mojibake=0, deprecated_schema=0`
+  `✅ CI SEO Quality Gate PASSED: sitemap=${locs.length}/110, indexable_html=${indexableHtmlMap.size}/${allHtmlFiles.length}, max_html_kb=${(maxHtmlBytes / 1024).toFixed(1)}/1800, hreflang_groups=${hreflangGroups.size}, pillars=${pillarFiles.length}, json_ld=${jsonLdCount}, max_title=${maxTitleLen}/60, direct_answer_words=${minDirectWords}-${maxDirectWords}, max_overlap(solutions=${maxOverlapByCluster.solutions.toFixed(2)}%, vs=${maxOverlapByCluster.vs.toFixed(2)}%, guides=${maxOverlapByCluster.guides.toFixed(2)}%, setup=${maxOverlapByCluster.setup.toFixed(2)}%, locales=${maxOverlapByCluster.locales.toFixed(2)}%), mojibake=0, deprecated_schema=0`
 );

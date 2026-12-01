@@ -22,7 +22,7 @@ TRANSPARENT ZERO-HIKE PRICING
 • Backed by a 14-day money-back guarantee.
 
 RAM-ONLY PRIVACY & FULL DATA CONTROL
-• Diskless RAM-only WireGuard server architecture—zero browsing activity, DNS query, or traffic payload logs inside the tunnel.
+• Volatile tmpfs peer state (/run/sweepr, 8h TTL) — zero browsing activity, DNS query, or traffic payload logs inside the tunnel.
 • Instant in-app Account & Data Deletion: Permanently delete your account and associated metadata directly from the Account tab at any time.
 • Operated by SWEEPR VPN (UK Sole Trader) / SWEEPR VPN Engineering (Independent UK Developer).
 

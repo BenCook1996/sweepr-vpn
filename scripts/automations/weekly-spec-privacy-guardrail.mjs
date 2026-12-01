@@ -106,6 +106,10 @@ async function main() {
 
   const htmlFiles = walkHtml(WEBSITE_DIR);
   const indexableFiles = htmlFiles.filter((f) => !NOINDEX_RE.test(f.raw));
+  const serverSrc = fs.existsSync(SERVER_PATH) ? fs.readFileSync(SERVER_PATH, 'utf8') : '';
+  const agentPath = path.join(VPN_ROOT, 'infra', 'node', 'sweepr_agent.py');
+  const agentSrc = fs.existsSync(agentPath) ? fs.readFileSync(agentPath, 'utf8') : '';
+  const peersOnDisk = /CONF_DIR,\s*["']peers\.json["']/.test(agentSrc) || (agentSrc.includes('peers.json') && !/\/run\/sweepr/.test(agentSrc));
 
   const checks = [];
   const addCheck = (name, status, detail) => checks.push({ name, status, detail });
@@ -155,6 +159,17 @@ async function main() {
     if (/\b(?:download|live)\s+(?:on\s+the\s+)?ios\s+app\s+store\b/i.test(f.raw) && !/pre-?launch|not\s+yet\s+live|pending/i.test(f.raw)) {
       specDriftHints.push(`${f.rel}:ios-app-store-live-claim`);
     }
+    if (/\bamneziawg\b/i.test(f.raw)) {
+      specDriftHints.push(`${f.rel}:unshipped-amneziawg`);
+    }
+    if (peersOnDisk) {
+      const cleanedForRamCheck = (f.rel === 'vs/mullvad.html' || f.rel === 'vs/windscribe.html')
+        ? f.raw.replace(/audited RAM-only fleet|audited diskless infrastructure|ephemeral diskless(?: boot)? servers|RAM-only servers/gi, '')
+        : f.raw;
+      if (/\b(?:tmpfs|ram-only|diskless)\b/i.test(cleanedForRamCheck)) {
+        specDriftHints.push(`${f.rel}:tmpfs-ram-only-diskless-vs-peers-json`);
+      }
+    }
   }
   for (const extraRel of ['pad.xml', 'llms.txt', 'llms-full.txt']) {
     const abs = path.join(WEBSITE_DIR, extraRel);
@@ -163,6 +178,22 @@ async function main() {
     if (SITEPATENT_RE.test(raw)) entityHits.push(`${extraRel}:sitepatent.com`);
     if (INC_ENTITY_RE.test(raw)) entityHits.push(`${extraRel}:SWEEPR VPN Inc.`);
     if (FOUNDER_NAME_RE.test(raw)) entityHits.push(`${extraRel}:founder-name`);
+    if (/\bamneziawg\b/i.test(raw)) specDriftHints.push(`${extraRel}:unshipped-amneziawg`);
+    if (peersOnDisk && /\b(?:tmpfs|ram-only|diskless)\b/i.test(raw)) {
+      specDriftHints.push(`${extraRel}:tmpfs-ram-only-diskless-vs-peers-json`);
+    }
+  }
+  const navJsRaw = fs.existsSync(path.join(WEBSITE_DIR, 'nav.js')) ? fs.readFileSync(path.join(WEBSITE_DIR, 'nav.js'), 'utf8') : '';
+  if (/\|\|\s*(?:418|139)\b/.test(navJsRaw)) {
+    specDriftHints.push('nav.js:falsy-zero-fallback-418-139');
+  }
+  const delIdx = serverSrc.indexOf("pathname === '/delete-account'");
+  const delEnd = delIdx >= 0 ? serverSrc.indexOf('sendHtml(', delIdx) : -1;
+  if (delIdx >= 0 && delEnd > delIdx) {
+    const delSlice = serverSrc.slice(delIdx, delEnd + 200);
+    if (!/noindex,\s*nofollow/i.test(delSlice) || !/'X-Robots-Tag'\s*:\s*'noindex,\s*nofollow'/i.test(delSlice)) {
+      specDriftHints.push('server.mjs:/delete-account-missing-noindex');
+    }
   }
   addCheck(
     'Entity & Tracker Hygiene (Zero sitepatent / Inc. / Founder Name / Pixels)',
@@ -196,7 +227,6 @@ async function main() {
   );
 
   // 4. Security Headers & CSP in website/server.mjs
-  const serverSrc = fs.existsSync(SERVER_PATH) ? fs.readFileSync(SERVER_PATH, 'utf8') : '';
   const requiredHeaders = ['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Content-Security-Policy'];
   const missingHeaders = requiredHeaders.filter((h) => !serverSrc.includes(h));
   const cspMatch = serverSrc.match(/['"]Content-Security-Policy['"]\s*:\s*(["'])([^\r\n]*?)\1/);

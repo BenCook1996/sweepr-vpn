@@ -313,8 +313,8 @@
       const isDarkHeader = mount.getAttribute('data-theme') === 'dark' || Boolean(mount.closest('header.bg-\\[\\#232931\\]'));
       const btnClasses = isDarkHeader
         ? 'text-xs flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 cursor-pointer font-medium text-white transition-colors'
-        : 'btn btn-ghost text-sm flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer font-medium text-gray-700 hover:text-emerald-600 transition-colors';
-      const chevronColor = isDarkHeader ? 'text-gray-300' : 'text-gray-400';
+        : 'btn btn-ghost text-sm flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer font-medium text-gray-700 hover:text-emerald-700 transition-colors';
+      const chevronColor = isDarkHeader ? 'text-gray-300' : 'text-gray-600';
 
       const routes = getLocalizedRoutesForPath(window.location.pathname);
       mount.innerHTML = `
@@ -331,19 +331,19 @@
             <div class="space-y-0.5 text-xs">
               <a href="${routes.en}" onclick="setLanguage('en')" hreflang="en" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-50 text-gray-800 hover:text-emerald-700 transition-colors font-medium no-underline">
                 <span class="flex items-center gap-2"><span>🇬🇧</span> <span>English</span></span>
-                <span class="text-[10px] text-gray-400 font-mono">EN</span>
+                <span class="text-[10px] text-gray-600 font-mono">EN</span>
               </a>
               <a href="${routes.de}" onclick="setLanguage('de')" hreflang="de" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-50 text-gray-800 hover:text-emerald-700 transition-colors font-medium no-underline">
                 <span class="flex items-center gap-2"><span>🇩🇪</span> <span>Deutsch</span></span>
-                <span class="text-[10px] text-gray-400 font-mono">DE</span>
+                <span class="text-[10px] text-gray-600 font-mono">DE</span>
               </a>
               <a href="${routes.fr}" onclick="setLanguage('fr')" hreflang="fr" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-50 text-gray-800 hover:text-emerald-700 transition-colors font-medium no-underline">
                 <span class="flex items-center gap-2"><span>🇫🇷</span> <span>Français</span></span>
-                <span class="text-[10px] text-gray-400 font-mono">FR</span>
+                <span class="text-[10px] text-gray-600 font-mono">FR</span>
               </a>
               <a href="${routes.es}" onclick="setLanguage('es')" hreflang="es" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-50 text-gray-800 hover:text-emerald-700 transition-colors font-medium no-underline">
                 <span class="flex items-center gap-2"><span>🇪🇸</span> <span>Español</span></span>
-                <span class="text-[10px] text-gray-400 font-mono">ES</span>
+                <span class="text-[10px] text-gray-600 font-mono">ES</span>
               </a>
             </div>
           </div>
@@ -497,8 +497,11 @@
           return { plan: currPlan, value: totalVal, currency: activePricing.code || 'GBP', addonActive, items };
         };
 
-        // Fire `begin_checkout` once initial plan state is settled
-        setTimeout(() => {
+        // Fire `begin_checkout` once on first real checkout intent (never passively on page load)
+        let beginCheckoutTracked = false;
+        window.sweeprTrackBeginCheckoutOnce = () => {
+          if (beginCheckoutTracked) return;
+          beginCheckoutTracked = true;
           const state = resolveOrderPlanAndValue();
           window.sweeprTrack('begin_checkout', {
             currency: state.currency,
@@ -507,7 +510,7 @@
             wifi_radar_addon: state.addonActive,
             items: state.items
           });
-        }, 250);
+        };
 
         // Plan Tab Selection -> `select_item`
         ['planTabAnnual', 'planTabSixMonth', 'planTabMonthly'].forEach((tabId) => {
@@ -567,6 +570,7 @@
 
         // Payment Initiation -> `add_payment_info`
         const trackPaymentAttempt = (paymentType) => {
+          window.sweeprTrackBeginCheckoutOnce?.();
           const state = resolveOrderPlanAndValue();
           window.sweeprTrack('add_payment_info', {
             currency: state.currency,
@@ -576,11 +580,10 @@
             items: state.items
           });
         };
+        window.sweeprTrackAddPaymentInfo = trackPaymentAttempt;
 
         document.getElementById('orderForm')?.addEventListener('submit', () => trackPaymentAttempt('card'));
         document.getElementById('paypalBtn')?.addEventListener('click', () => trackPaymentAttempt('paypal'));
-        document.getElementById('expressGPayBtn')?.addEventListener('click', () => trackPaymentAttempt('google_pay'));
-        document.getElementById('expressApplePayBtn')?.addEventListener('click', () => trackPaymentAttempt('apple_pay'));
       }
 
       // 2. Interactive Diagnostic Tools (/tools/leak-test & /tools/isp-throttling-test)

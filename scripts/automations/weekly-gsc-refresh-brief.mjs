@@ -92,11 +92,11 @@ function buildSurgicalDrafts(candidates) {
     const query = row.topQuery || row.urlPath.replace(/^\/(?:solutions|setup|guides|vs)\//, '').replace(/-/g, ' ');
     const capQuery = query.replace(/\b\w/g, (c) => c.toUpperCase());
     let proposedTitle = `${capQuery}: 10Gbps WireGuard Fix | SWEEPR VPN`;
-    if (proposedTitle.length > 65) {
-      proposedTitle = `${capQuery.slice(0, 38).trim()} | WireGuard | SWEEPR VPN`;
+    if (proposedTitle.length > 60) {
+      proposedTitle = `${capQuery.slice(0, 33).trim()} | WireGuard | SWEEPR VPN`;
     }
-    if (proposedTitle.length > 65) {
-      proposedTitle = `${proposedTitle.slice(0, 62).trim()}...`;
+    if (proposedTitle.length > 60) {
+      proposedTitle = `${proposedTitle.slice(0, 57).trim()}...`;
     }
     const proposedH2 = `How 10Gbps WireGuard Eliminates ${capQuery} Bottlenecks (3 Devices + Router)`;
     drafts.push({
@@ -233,7 +233,7 @@ async function main() {
     '',
     '## 4. Ready-to-Paste Surgical `<title>` & `<h2>` Refresh Drafts (Max 3, UK Sole Trader & Principle 2 Compliant)',
     '',
-    '> Guardrails: `SWEEPR VPN (UK Sole Trader)`, 3 simultaneous VPN devices (+ unlimited behind router), WireGuard-only, `<title>` <= 65 chars, zero geo-unblocking claims.',
+    '> Guardrails: `SWEEPR VPN (UK Sole Trader)`, 3 simultaneous VPN devices (+ unlimited behind router), WireGuard-only, `<title>` <= 60 chars, zero geo-unblocking claims.',
     ''
   ];
 
@@ -242,7 +242,7 @@ async function main() {
       `### Draft ${idx + 1}: \`${d.urlPath}\``,
       `- **Metrics**: Pos \`${d.avgPosition}\`, \`${d.impressions28d}\` 28d impressions, \`${d.ctrPct}%\` CTR | Top Query: \`${d.topQuery}\``,
       `- **Current \`<title>\`**: \`${d.currentTitle}\``,
-      `- **Proposed \`<title>\`** (${d.proposedTitle.length}/65 chars): \`${d.proposedTitle}\``,
+      `- **Proposed \`<title>\`** (${d.proposedTitle.length}/60 chars): \`${d.proposedTitle}\``,
       `- **Current \`<h1>\`**: \`${d.currentH1}\``,
       `- **Proposed \`<h2>\`**: \`${d.proposedH2}\``,
       ''

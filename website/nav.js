@@ -380,11 +380,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         @media (max-width: 767px) {
           nav.nav .nav-links { display: none !important; }
-          #mobileNavBtn { display: inline-flex !important; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #262b33; background: #181b1f; color: #f3f4f6; cursor: pointer; flex-shrink: 0; }
+          #mobileNavBtn { display: inline-flex !important; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; width: 48px; height: 48px; border-radius: 10px; border: 1px solid #262b33; background: #181b1f; color: #f3f4f6; cursor: pointer; flex-shrink: 0; }
           #mobileNavBackdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 9998; }
           #mobileNavDrawer, #mobileMenu { position: fixed; left: 0; right: 0; top: 64px; background: #ffffff; color: #0f172a; border-bottom: 1px solid #e2e8f0; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25); padding: 16px; max-height: calc(100vh - 64px); overflow-y: auto; z-index: 9999; }
           #mobileNavDrawer.hidden, #mobileNavBackdrop.hidden, #mobileMenu.hidden { display: none !important; }
-          #mobileNavDrawer a, #mobileMenu a { color: #0f172a; text-decoration: none; }
+          #mobileNavDrawer a, #mobileMenu a, #mobileNavDrawer .mobile-nav-link { color: #0f172a; text-decoration: none; min-height: 48px; min-width: 48px; display: flex; align-items: center; }
           #mobileNavIconClose.hidden, #mobileNavIconOpen.hidden { display: none !important; }
         }
       `;
@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileBtn.setAttribute('aria-expanded', 'false');
       mobileBtn.className = isDarkNav
         ? 'md:hidden inline-flex items-center justify-center'
-        : 'md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs';
+        : 'md:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] w-12 h-12 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs';
       mobileBtn.innerHTML =
         '<svg id="mobileNavIconOpen" width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>' +
         '<svg id="mobileNavIconClose" width="20" height="20" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>';
@@ -430,51 +430,51 @@ document.addEventListener('DOMContentLoaded', () => {
       drawer.innerHTML = `
         <div class="max-w-lg mx-auto space-y-3 text-left" style="background: var(--surface, #ffffff);">
           <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;">
-            <a href="/#features" class="mobile-nav-link flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-900 font-bold text-sm no-underline" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:14px;">
-              <svg class="w-4 h-4 text-emerald-600 shrink-0" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <a href="/#features" class="mobile-nav-link min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-900 font-bold text-sm no-underline" style="display:flex;align-items:center;min-height:48px;gap:8px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:14px;">
+              <svg class="w-4 h-4 text-emerald-700 shrink-0" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
               <span>Features</span>
             </a>
-            <a href="/pricing" class="mobile-nav-link flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-900 font-bold text-sm no-underline" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:14px;">
-              <svg class="w-4 h-4 text-emerald-600 shrink-0" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10l3 5-8 8-8-8 3-5z"/></svg>
+            <a href="/pricing" class="mobile-nav-link min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-900 font-bold text-sm no-underline" style="display:flex;align-items:center;min-height:48px;gap:8px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:14px;">
+              <svg class="w-4 h-4 text-emerald-700 shrink-0" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10l3 5-8 8-8-8 3-5z"/></svg>
               <span>Pricing</span>
             </a>
           </div>
 
           <div class="pt-1" style="margin-bottom:12px;">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5" style="font-size:11px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Free Privacy &amp; Speed Tools</div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5" style="font-size:11px;font-weight:800;text-transform:uppercase;color:#4b5563;margin-bottom:6px;">Free Privacy &amp; Speed Tools</div>
             <div class="space-y-1.5" style="display:flex;flex-direction:column;gap:6px;">
-              <a href="/tools/leak-test" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
+              <a href="/tools/leak-test" class="mobile-nav-link min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
                 <div>
                   <div class="text-sm font-bold" style="font-size:14px;font-weight:700;">Free IP, DNS &amp; WebRTC Leak Test</div>
-                  <div class="text-xs text-gray-500" style="font-size:12px;color:#64748b;">Check if your real IP is visible in 5 seconds</div>
+                  <div class="text-xs text-gray-600" style="font-size:12px;color:#4b5563;">Check if your real IP is visible in 5 seconds</div>
                 </div>
                 <span class="text-[10px] font-extrabold uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0" style="font-size:10px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 8px;border-radius:999px;">Free</span>
               </a>
-              <a href="/tools/isp-throttling-test" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
+              <a href="/tools/isp-throttling-test" class="mobile-nav-link min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
                 <div>
                   <div class="text-sm font-bold" style="font-size:14px;font-weight:700;">Free ISP Speed Slowdown Checker</div>
-                  <div class="text-xs text-gray-500" style="font-size:12px;color:#64748b;">Test if your provider throttles 4K streaming</div>
+                  <div class="text-xs text-gray-600" style="font-size:12px;color:#4b5563;">Test if your provider throttles 4K streaming</div>
                 </div>
                 <span class="text-[10px] font-extrabold uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0" style="font-size:10px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 8px;border-radius:999px;">Free</span>
               </a>
-              <a href="/tools/smart-tv-tracking-check" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
+              <a href="/tools/smart-tv-tracking-check" class="mobile-nav-link min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
                 <div>
                   <div class="text-sm font-bold" style="font-size:14px;font-weight:700;">Smart-TV ACR Tracker Check</div>
-                  <div class="text-xs text-gray-500" style="font-size:12px;color:#64748b;">Audit Samsung, LG, Roku &amp; Fire TV telemetry</div>
+                  <div class="text-xs text-gray-600" style="font-size:12px;color:#4b5563;">Audit Samsung, LG, Roku &amp; Fire TV telemetry</div>
                 </div>
                 <span class="text-[10px] font-extrabold uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0" style="font-size:10px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 8px;border-radius:999px;">Free</span>
               </a>
-              <a href="/tools/whats-on-my-wifi" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
+              <a href="/tools/whats-on-my-wifi" class="mobile-nav-link min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
                 <div>
                   <div class="text-sm font-bold" style="font-size:14px;font-weight:700;">What's on My Wi-Fi? Translator</div>
-                  <div class="text-xs text-gray-500" style="font-size:12px;color:#64748b;">Identify unknown devices &amp; hidden cameras</div>
+                  <div class="text-xs text-gray-600" style="font-size:12px;color:#4b5563;">Identify unknown devices &amp; hidden cameras</div>
                 </div>
                 <span class="text-[10px] font-extrabold uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0" style="font-size:10px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 8px;border-radius:999px;">Free</span>
               </a>
-              <a href="/tools/vpn-renewal-price-checker" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
+              <a href="/tools/vpn-renewal-price-checker" class="mobile-nav-link min-h-[48px] flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;">
                 <div>
                   <div class="text-sm font-bold" style="font-size:14px;font-weight:700;">VPN Renewal Price Calculator</div>
-                  <div class="text-xs text-gray-500" style="font-size:12px;color:#64748b;">Compare Year-2 renewal price hikes</div>
+                  <div class="text-xs text-gray-600" style="font-size:12px;color:#4b5563;">Compare Year-2 renewal price hikes</div>
                 </div>
                 <span class="text-[10px] font-extrabold uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0" style="font-size:10px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 8px;border-radius:999px;">Free</span>
               </a>
@@ -482,39 +482,39 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div class="pt-1" style="margin-bottom:12px;">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5" style="font-size:11px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Comparisons &amp; Guides</div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5" style="font-size:11px;font-weight:800;text-transform:uppercase;color:#4b5563;margin-bottom:6px;">Comparisons &amp; Guides</div>
             <div class="grid grid-cols-1 gap-1.5" style="display:flex;flex-direction:column;gap:6px;">
-              <a href="/alternatives/totalvpn" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;font-weight:700;">
+              <a href="/alternatives/totalvpn" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-3 py-2.5 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;font-weight:700;">
                 <span>Best Total VPN Alternatives (2026 Guide)</span>
-                <span class="text-emerald-600">&rarr;</span>
+                <span class="text-emerald-700">&rarr;</span>
               </a>
               <div class="grid grid-cols-2 gap-1.5" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
-                <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">
-                  <span>ISP Solutions</span><span class="text-emerald-600">&rarr;</span>
+                <a href="/solutions" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">
+                  <span>ISP Solutions</span><span class="text-emerald-700">&rarr;</span>
                 </a>
-                <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">
-                  <span>Router Setups</span><span class="text-emerald-600">&rarr;</span>
+                <a href="/setup" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">
+                  <span>Router Setups</span><span class="text-emerald-700">&rarr;</span>
                 </a>
-                <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">
-                  <span>Privacy Guides</span><span class="text-emerald-600">&rarr;</span>
+                <a href="/guides" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">
+                  <span>Privacy Guides</span><span class="text-emerald-700">&rarr;</span>
                 </a>
-                <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">
-                  <span>Comparisons</span><span class="text-emerald-600">&rarr;</span>
+                <a href="/vs" class="mobile-nav-link min-h-[48px] flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">
+                  <span>Comparisons</span><span class="text-emerald-700">&rarr;</span>
                 </a>
               </div>
             </div>
           </div>
 
           <div class="pt-2 border-t border-gray-100 flex flex-col gap-2" style="display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid #e2e8f0;">
-            <a href="/download" class="mobile-nav-link btn btn-go w-full justify-center py-3 text-sm font-extrabold" style="display:flex;align-items:center;justify-content:center;padding:12px;border-radius:10px;background:#10b981;color:#042f2e;font-weight:800;font-size:14px;">
+            <a href="/download" class="mobile-nav-link min-h-[48px] btn btn-go w-full justify-center py-3 text-sm font-extrabold" style="display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px;border-radius:10px;background:#10b981;color:#042f2e;font-weight:800;font-size:14px;">
               <span>Install Now</span>
             </a>
-            <a href="/order?plan=annual" class="mobile-nav-link flex items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 w-full py-2.5 px-4 text-xs font-extrabold no-underline transition-colors" style="display:flex;align-items:center;justify-content:center;padding:10px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-weight:800;font-size:12px;">
+            <a href="/order?plan=annual" class="mobile-nav-link min-h-[48px] flex items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 w-full py-2.5 px-4 text-xs font-extrabold no-underline transition-colors" style="display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-weight:800;font-size:12px;">
               <span>Get SWEEPR VPN Pro &mdash; Save 50%</span>
             </a>
             <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-              <a href="/login" class="mobile-nav-link flex items-center justify-center rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-800 w-full text-xs font-bold py-2.5 px-3 no-underline transition-colors" style="display:flex;align-items:center;justify-content:center;padding:10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">Customer Login</a>
-              <a href="/support" class="mobile-nav-link flex items-center justify-center rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-800 w-full text-xs font-bold py-2.5 px-3 no-underline transition-colors" style="display:flex;align-items:center;justify-content:center;padding:10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">Help &amp; Support</a>
+              <a href="/login" class="mobile-nav-link min-h-[48px] flex items-center justify-center rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-800 w-full text-xs font-bold py-2.5 px-3 no-underline transition-colors" style="display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">Customer Login</a>
+              <a href="/support" class="mobile-nav-link min-h-[48px] flex items-center justify-center rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-800 w-full text-xs font-bold py-2.5 px-3 no-underline transition-colors" style="display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;font-weight:700;">Help &amp; Support</a>
             </div>
           </div>
         </div>
@@ -660,7 +660,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span>iPhone &amp; iPad Setup (.mobileconfig + WireGuard)</span>
                   </div>
-                  <button type="button" id="closeMobileInstallSheet" class="text-xs font-bold text-gray-400 hover:text-gray-700 px-2 py-1 cursor-pointer">&#10005;</button>
+                  <button type="button" id="closeMobileInstallSheet" class="text-xs font-bold text-gray-600 hover:text-gray-900 min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-2 py-1 cursor-pointer">&#10005;</button>
                 </div>
                 <p class="text-xs text-gray-600 leading-relaxed">
                   Our native iOS App Store app is <strong>pre-launch (not yet live)</strong>.<br>
@@ -679,7 +679,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span>Install SWEEPR VPN on Android</span>
                   </div>
-                  <button type="button" id="closeMobileInstallSheet" class="text-xs font-bold text-gray-400 hover:text-gray-700 px-2 py-1 cursor-pointer">&#10005;</button>
+                  <button type="button" id="closeMobileInstallSheet" class="text-xs font-bold text-gray-600 hover:text-gray-900 min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-2 py-1 cursor-pointer">&#10005;</button>
                 </div>
                 <p class="text-xs text-gray-600 leading-relaxed">
                   Install from the official Google Play Store for automatic updates, or sideload the verified direct APK below:
@@ -768,13 +768,38 @@ document.addEventListener('DOMContentLoaded', () => {
           window.__SWEEPR_LIVE_PROOF__ = stats;
           document.querySelectorAll('[data-live-proof]').forEach((el) => {
             const key = el.getAttribute('data-live-proof');
-            if (key === 'london-latency' || key === 'london-rtt') el.textContent = `${stats.londonLatencyMs || 4}ms`;
-            else if (key === 'acr-domains') el.textContent = `${stats.acrDomainsBlockedCount || 65}`;
-            else if (key === 'scans-7d') el.textContent = `${stats.diagnosticScans7d || 418}`;
-            else if (key === 'online-pops' || key === 'online-nodes') el.textContent = `${stats.onlinePopsCount || 8}/${stats.totalPops || 8}`;
-            else if (key === 'connected-devices') el.textContent = `${stats.totalConnectedDevices || 139}`;
-            else if (key === 'summary-ticker') {
-              el.textContent = `All ${stats.onlinePopsCount || 8} Global VPN Locations Online • Instant 1-Click Setup • 14-Day Money-Back Guarantee`;
+            if (key === 'london-latency' || key === 'london-rtt') {
+              el.textContent = typeof stats.londonLatencyMs === 'number' ? `${stats.londonLatencyMs} ms` : 'Live check';
+            } else if (key === 'acr-domains') {
+              el.textContent = typeof stats.acrDomainsBlockedCount === 'number' ? `${stats.acrDomainsBlockedCount}` : '0';
+            } else if (key === 'scans-7d') {
+              const n = stats.diagnosticScans7d ?? null;
+              el.textContent = typeof n === 'number' && n > 0 ? `${n}` : 'Live';
+            } else if (key === 'online-pops' || key === 'online-nodes') {
+              const on = stats.onlinePopsCount ?? 0;
+              const tot = stats.totalPops ?? 0;
+              if (tot > 0) el.textContent = `${on}/${tot}`;
+            } else if (key === 'connected-devices') {
+              const d = stats.totalConnectedDevices ?? null;
+              if (typeof d === 'number') {
+                el.textContent = `${d}`;
+              } else {
+                const row = el.closest('[data-live-proof-row]');
+                if (row) {
+                  row.hidden = true;
+                  row.setAttribute('hidden', 'hidden');
+                } else {
+                  el.hidden = true;
+                  el.setAttribute('hidden', 'hidden');
+                  el.style.display = 'none';
+                }
+              }
+            } else if (key === 'summary-ticker') {
+              const on = stats.onlinePopsCount ?? 0;
+              const tot = stats.totalPops ?? 0;
+              if (tot > 0) {
+                el.textContent = `${on}/${tot} Global VPN Locations Online • Instant 1-Click Setup • 14-Day Money-Back Guarantee`;
+              }
             }
           });
         })
@@ -801,14 +826,14 @@ document.addEventListener('DOMContentLoaded', () => {
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button type="button" id="copyDiagMarkdownBtn" class="copy-spring-btn px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-emerald-500 text-white font-semibold text-xs cursor-pointer">
+              <button type="button" id="copyDiagMarkdownBtn" class="copy-spring-btn min-h-[48px] inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 border-emerald-700 text-white font-semibold text-xs cursor-pointer">
                 <span class="copy-icon-stack">
                   <svg class="icon-copy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                   <svg class="icon-check" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </span>
                 <span class="copy-btn-label">Copy Markdown Report</span>
               </button>
-              <button type="button" id="downloadDiagRunbookBtn" class="px-3.5 py-2.5 rounded-xl bg-[#1e2533] hover:bg-[#273042] border border-[#323d52] text-white font-semibold text-xs cursor-pointer transition-colors">
+              <button type="button" id="downloadDiagRunbookBtn" class="min-h-[48px] inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-[#1e2533] hover:bg-[#273042] border border-[#323d52] text-white font-semibold text-xs cursor-pointer transition-colors">
                 Download Runbook (.txt)
               </button>
             </div>
@@ -820,19 +845,22 @@ document.addEventListener('DOMContentLoaded', () => {
           const toolTitle = (document.querySelector('h1')?.textContent || document.title || 'SWEEPR Diagnostic Tool').trim();
           const proof = window.__SWEEPR_LIVE_PROOF__ || {};
           const nowIso = new Date().toISOString();
+          const londonLatencyVal = typeof proof.londonLatencyMs === 'number' ? proof.londonLatencyMs : null;
+          const londonLatencyText = londonLatencyVal !== null ? `${londonLatencyVal} ms` : 'Live check';
+          const acrDomainsCount = typeof proof.acrDomainsBlockedCount === 'number' ? proof.acrDomainsBlockedCount : 65;
           return {
             toolTitle,
             url: window.location.href,
             nowIso,
-            londonLatencyMs: proof.londonLatencyMs || 4,
-            acrDomains: proof.acrDomainsBlockedCount || 65,
+            londonLatencyMs: londonLatencyVal,
+            acrDomains: acrDomainsCount,
             markdown: [
               `### ${toolTitle} — Audit Snapshot`,
               `- **Tool URL**: ${window.location.origin}${window.location.pathname}`,
               `- **Timestamp (UTC)**: \`${nowIso}\``,
-              `- **Reference WireGuard Baseline**: UK-LON-01 \`${proof.londonLatencyMs || 4}ms\` IXP RTT (ChaCha20-Poly1305, 1380 MTU)`,
-              `- **Smart-TV ACR Telemetry Sinkhole**: \`${proof.acrDomainsBlockedCount || 65}\` ACR & ad-tracking domains blocked`,
-              `- **Recommended Fix**: Route traffic via a RAM-only WireGuard tunnel with a strict kernel kill-switch or verify free at https://sweeprvpn.com${window.location.pathname}`
+              `- **Reference WireGuard Baseline**: UK-LON-01 \`${londonLatencyText}\` IXP RTT (ChaCha20-Poly1305, 1380 MTU)`,
+              `- **Smart-TV ACR Telemetry Sinkhole**: \`${acrDomainsCount}\` ACR & ad-tracking domains blocked`,
+              `- **Recommended Fix**: Route traffic via a volatile tmpfs WireGuard tunnel with a strict kernel kill-switch or verify free at https://sweeprvpn.com${window.location.pathname}`
             ].join('\n'),
             runbookTxt: [
               `====================================================================`,
@@ -843,9 +871,9 @@ document.addEventListener('DOMContentLoaded', () => {
               `Generated At  : ${nowIso}`,
               ``,
               `1. BASELINE TELEMETRY VERIFICATION`,
-              `   - Nearest 10Gbps Bare-Metal POP : UK-LON-01 (${proof.londonLatencyMs || 4}ms IXP RTT)`,
+              `   - Nearest 10Gbps Bare-Metal POP : UK-LON-01 (${londonLatencyText} IXP RTT)`,
               `   - Recommended Tunnel MTU        : 1380 bytes (prevents PPPoE/mobile packet fragmentation)`,
-              `   - Smart-TV ACR Domains Blocked  : ${proof.acrDomainsBlockedCount || 65} domains sinkholed at DNS resolver`,
+              `   - Smart-TV ACR Domains Blocked  : ${acrDomainsCount} domains sinkholed at DNS resolver`,
               ``,
               `2. STEP-BY-STEP REMEDIATION CHECKLIST`,
               `   [Step A] Prevent IPv6 & WebRTC STUN Leaks:`,

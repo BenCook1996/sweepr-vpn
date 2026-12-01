@@ -22,7 +22,7 @@ TRANSPARENT FLAT-RATE PRICING (STOREKIT 2)
 • SWEEPR Wi-Fi Radar & TV Shield Add-On: £14.99/year.
 
 RAM-ONLY PRIVACY & ACCOUNT CONTROL
-• Diskless RAM-only server architecture: zero browsing activity, DNS query, or traffic payload logs inside the tunnel.
+• Volatile tmpfs peer state (/run/sweepr, 8h TTL): zero browsing activity, DNS query, or traffic payload logs inside the tunnel.
 • Includes permanent in-app Delete Account & Data inside the Account tab.
 • Operated by SWEEPR VPN (UK Sole Trader) / SWEEPR VPN Engineering (Independent UK Developer).
 

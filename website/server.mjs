@@ -898,7 +898,7 @@ async function runLifecycleAutomationSweeps({ dryRun = false } = {}) {
               `You started setting up SWEEPR VPN earlier, and we saved your cart so you can finish in 1 click:\n\n` +
               `• Resume Your Selected Plan (${pricing.annualFormatted}/yr Price-Lock — Save 50%): ${resumeAnnualUrl}\n` +
               `• Or test-drive SWEEPR VPN Pro for 30 days for just ${pricing.introMonthlyFormatted}: ${resumeTrialUrl}\n\n` +
-              `Every plan covers up to 3 devices (Windows, macOS, iOS, Android & WireGuard routers) and is backed by our 30-day 100% money-back guarantee.\n\n` +
+              `Every plan covers up to 3 devices (Windows, macOS, iOS, Android & WireGuard routers) and is backed by our 14-day 100% money-back guarantee.\n\n` +
               `— SWEEPR VPN Support (UK Sole Trader)\n` +
               `Unsubscribe from checkout reminders: ${unsubUrl}`
           }).catch(() => {});
@@ -2953,6 +2953,7 @@ const ROUTE_ALIASES = {
   '/vs': 'vs.html',
   '/vs/totalvpn': 'vs/totalvpn.html',
   '/alternatives/totalvpn': 'alternatives-totalvpn.html',
+  '/tools': 'tools.html',
   '/tools/leak-test': 'leak-test.html',
   '/tools/isp-throttling-test': 'isp-throttling-test.html',
   '/tools/vpn-renewal-price-checker': 'vpn-renewal-price-checker.html',
@@ -3143,15 +3144,456 @@ function sendJson(res, status, payload, extraHeaders = {}, req = null) {
   res.end(JSON.stringify(payload));
 }
 
+const SPECULATION_RULES_HTML = `<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>`;
+
+function prefersMarkdown(acceptHeader) {
+  const raw = String(acceptHeader || '').trim().toLowerCase();
+  if (!raw || !raw.includes('text/markdown')) return false;
+  let mdQ = 0;
+  let htmlQ = 0;
+  let hasHtml = false;
+  for (const part of raw.split(',')) {
+    const segs = part.split(';').map((s) => s.trim()).filter(Boolean);
+    if (!segs.length) continue;
+    const mime = segs[0];
+    let q = 1;
+    for (let i = 1; i < segs.length; i++) {
+      const m = segs[i].match(/^q\s*=\s*([0-9.]+)$/i);
+      if (m) {
+        const parsed = parseFloat(m[1]);
+        if (Number.isFinite(parsed)) q = Math.max(0, Math.min(1, parsed));
+      }
+    }
+    if (mime === 'text/markdown') mdQ = Math.max(mdQ, q);
+    else if (mime === 'text/html') {
+      hasHtml = true;
+      htmlQ = Math.max(htmlQ, q);
+    }
+  }
+  if (mdQ <= 0) return false;
+  return !hasHtml || mdQ >= htmlQ;
+}
+
+function decodeHtmlEntitiesForMd(str) {
+  const named = {
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+    nbsp: ' ',
+    mdash: '—',
+    ndash: '–',
+    rarr: '→',
+    larr: '←',
+    uarr: '↑',
+    darr: '↓',
+    rsaquo: '›',
+    lsaquo: '‹',
+    bull: '•',
+    middot: '·',
+    pound: '£',
+    euro: '€',
+    yen: '¥',
+    copy: '©',
+    reg: '®',
+    trade: '™',
+    deg: '°',
+    plusmn: '±',
+    times: '×',
+    hellip: '…',
+    rsquo: '’',
+    lsquo: '‘',
+    ldquo: '“',
+    rdquo: '”',
+    ccedil: 'ç',
+    ecirc: 'ê',
+    ntilde: 'ñ',
+    check: '✓'
+  };
+  return String(str || '')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const cp = parseInt(hex, 16);
+      return Number.isFinite(cp) ? String.fromCodePoint(cp) : _;
+    })
+    .replace(/&#([0-9]+);/g, (_, dec) => {
+      const cp = parseInt(dec, 10);
+      return Number.isFinite(cp) ? String.fromCodePoint(cp) : _;
+    })
+    .replace(/&([a-zA-Z]+);/g, (m, name) => (Object.prototype.hasOwnProperty.call(named, name) ? named[name] : m));
+}
+
+function findHtmlTagEnd(str, startIdx) {
+  let quote = null;
+  for (let i = startIdx + 1; i < str.length; i++) {
+    const ch = str[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === '>') {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function stripBalancedHtmlTags(str, tagName, shouldStripFn = null) {
+  const openRe = new RegExp(`<${tagName}(?=[\\s/>])`, 'gi');
+  const tokenRe = new RegExp(`<(/?)${tagName}(?=[\\s/>])`, 'gi');
+  let out = '';
+  let cursor = 0;
+
+  while (cursor < str.length) {
+    openRe.lastIndex = cursor;
+    const m = openRe.exec(str);
+    if (!m) {
+      out += str.slice(cursor);
+      break;
+    }
+    const startIdx = m.index;
+    const tagEnd = findHtmlTagEnd(str, startIdx);
+    if (tagEnd === -1) {
+      out += str.slice(cursor);
+      break;
+    }
+    const openTagText = str.slice(startIdx, tagEnd + 1);
+    const attrs = str.slice(startIdx + 1 + tagName.length, tagEnd);
+    const isSelfClosing = /\/\s*>$/.test(openTagText);
+
+    let closeEnd = tagEnd + 1;
+    let inner = '';
+    if (!isSelfClosing) {
+      let depth = 1;
+      tokenRe.lastIndex = tagEnd + 1;
+      while (depth > 0) {
+        const tm = tokenRe.exec(str);
+        if (!tm) {
+          closeEnd = str.length;
+          break;
+        }
+        const tEnd = findHtmlTagEnd(str, tm.index);
+        if (tEnd === -1) {
+          closeEnd = str.length;
+          break;
+        }
+        if (tm[1] === '/') {
+          depth--;
+          if (depth === 0) {
+            closeEnd = tEnd + 1;
+            inner = str.slice(tagEnd + 1, tm.index);
+          }
+        } else {
+          const nestedText = str.slice(tm.index, tEnd + 1);
+          if (!/\/\s*>$/.test(nestedText)) {
+            depth++;
+          }
+        }
+        tokenRe.lastIndex = tEnd + 1;
+      }
+      if (depth > 0 && closeEnd === str.length) {
+        inner = str.slice(tagEnd + 1);
+      }
+    }
+
+    const shouldStrip = shouldStripFn ? shouldStripFn(attrs, inner) : true;
+    if (shouldStrip) {
+      out += str.slice(cursor, startIdx);
+      cursor = closeEnd;
+    } else {
+      out += str.slice(cursor, tagEnd + 1);
+      cursor = tagEnd + 1;
+    }
+  }
+  return out;
+}
+
+function stripHtmlTagsQuoteAware(str, replacement = ' ') {
+  const input = String(str || '');
+  let out = '';
+  let i = 0;
+  while (i < input.length) {
+    const lt = input.indexOf('<', i);
+    if (lt === -1) {
+      out += input.slice(i);
+      break;
+    }
+    out += input.slice(i, lt);
+    const nextChar = input[lt + 1] || '';
+    if (/[a-zA-Z!/]/.test(nextChar)) {
+      const tagEnd = findHtmlTagEnd(input, lt);
+      if (tagEnd !== -1) {
+        out += replacement;
+        i = tagEnd + 1;
+        continue;
+      }
+    }
+    out += '<';
+    i = lt + 1;
+  }
+  return out;
+}
+
+function replaceOpenCloseTagQuoteAware(str, tagPattern, replacer) {
+  const input = String(str || '');
+  const openRe = new RegExp(`<(${tagPattern})(?=[\\s>/])`, 'gi');
+  let out = '';
+  let cursor = 0;
+  while (cursor < input.length) {
+    openRe.lastIndex = cursor;
+    const m = openRe.exec(input);
+    if (!m) {
+      out += input.slice(cursor);
+      break;
+    }
+    const startIdx = m.index;
+    const tagName = m[1];
+    const tagEnd = findHtmlTagEnd(input, startIdx);
+    if (tagEnd === -1) {
+      out += input.slice(cursor);
+      break;
+    }
+    const openTagText = input.slice(startIdx, tagEnd + 1);
+    if (/\/\s*>$/.test(openTagText)) {
+      out += input.slice(cursor, tagEnd + 1);
+      cursor = tagEnd + 1;
+      continue;
+    }
+    const attrs = input.slice(startIdx + 1 + tagName.length, tagEnd);
+    const closeRe = new RegExp(`<\\/${tagName}\\s*>`, 'gi');
+    closeRe.lastIndex = tagEnd + 1;
+    const cm = closeRe.exec(input);
+    if (!cm) {
+      out += input.slice(cursor, tagEnd + 1);
+      cursor = tagEnd + 1;
+      continue;
+    }
+    const inner = input.slice(tagEnd + 1, cm.index);
+    const replaced = replacer(attrs, inner, tagName);
+    if (replaced === null || replaced === undefined) {
+      out += input.slice(cursor, tagEnd + 1);
+      cursor = tagEnd + 1;
+      continue;
+    }
+    out += input.slice(cursor, startIdx) + replaced;
+    cursor = cm.index + cm[0].length;
+  }
+  return out;
+}
+
+function replaceVoidTagQuoteAware(str, tagName, replacement) {
+  const input = String(str || '');
+  const openRe = new RegExp(`<${tagName}(?=[\\s>/])`, 'gi');
+  let out = '';
+  let cursor = 0;
+  while (cursor < input.length) {
+    openRe.lastIndex = cursor;
+    const m = openRe.exec(input);
+    if (!m) {
+      out += input.slice(cursor);
+      break;
+    }
+    const tagEnd = findHtmlTagEnd(input, m.index);
+    if (tagEnd === -1) {
+      out += input.slice(cursor);
+      break;
+    }
+    out += input.slice(cursor, m.index) + replacement;
+    cursor = tagEnd + 1;
+  }
+  return out;
+}
+
+function htmlToMarkdown(rawHtml) {
+  const html = String(rawHtml || '');
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title = decodeHtmlEntitiesForMd(titleMatch ? stripHtmlTagsQuoteAware(titleMatch[1], '').trim() : '');
+  const descMatch = html.match(/<meta\s+name=["']description["']\s+content=(?:"([^"]*)"|'([^']*)')/i);
+  const description = decodeHtmlEntitiesForMd(descMatch ? (descMatch[1] ?? descMatch[2] ?? '').trim() : '');
+  const canonMatch = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
+  const canonical = canonMatch ? canonMatch[1].trim() : '';
+
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  let body = bodyMatch ? bodyMatch[1] : html;
+
+  body = body
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, '');
+
+  body = stripBalancedHtmlTags(body, 'svg');
+  body = stripBalancedHtmlTags(body, 'nav');
+  body = stripBalancedHtmlTags(body, 'header', (_attrs, inner) => /<nav\b/i.test(inner) || !/<h1\b/i.test(inner));
+  body = stripBalancedHtmlTags(body, 'footer');
+  body = stripBalancedHtmlTags(body, 'button');
+  body = stripBalancedHtmlTags(body, 'div', (attrs) => {
+    if (/\bid\s*=\s*["'](?:mobileNavDrawer|mobileNavBackdrop|langDropdownMenu|navDropdownMenu)["']/i.test(attrs)) {
+      return true;
+    }
+    const clsMatch = attrs.match(/\bclass\s*=\s*["']([^"']*)["']/i);
+    if (clsMatch) {
+      const cls = clsMatch[1];
+      if (/\bhidden\b/i.test(cls) && (/\bmd:hidden\b/i.test(cls) || /drawer|backdrop|dropdown/i.test(cls))) {
+        return true;
+      }
+    }
+    return false;
+  });
+
+  const codeBlocks = [];
+  body = replaceOpenCloseTagQuoteAware(body, 'pre', (_attrs, preInner) => {
+    let codeInner = preInner.trim();
+    if (/^<code(?=\s|>)/i.test(codeInner)) {
+      const codeOpenEnd = findHtmlTagEnd(codeInner, 0);
+      if (codeOpenEnd !== -1) {
+        codeInner = codeInner.slice(codeOpenEnd + 1).replace(/<\/code>\s*$/i, '');
+      }
+    }
+    const cleanCode = decodeHtmlEntitiesForMd(stripHtmlTagsQuoteAware(codeInner, '')).replace(/\r\n/g, '\n').trim();
+    const token = `\n\n@@SWEEPR_CODE_BLOCK_${codeBlocks.length}@@\n\n`;
+    codeBlocks.push('```\n' + cleanCode + '\n```');
+    return token;
+  });
+
+  const renderAnchor = (attrs, text) => {
+    const hrefMatch = attrs.match(/(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    if (!hrefMatch) return null;
+    const href = (hrefMatch[1] ?? hrefMatch[2] ?? '').trim();
+    const cleanText = stripHtmlTagsQuoteAware(text, ' ').replace(/\s+/g, ' ').trim();
+    if (!cleanText || !href || href === '#' || /^javascript:/i.test(href)) return cleanText;
+    return `[${cleanText}](${href})`;
+  };
+
+  const stripInline = (frag) => {
+    let s = String(frag || '');
+    s = replaceOpenCloseTagQuoteAware(s, 'a', renderAnchor);
+    s = replaceOpenCloseTagQuoteAware(s, 'code', (_attrs, c) => '`' + stripHtmlTagsQuoteAware(c, '').trim() + '`');
+    s = replaceOpenCloseTagQuoteAware(s, 'strong|b', (_attrs, b) => `**${stripHtmlTagsQuoteAware(b, ' ').replace(/\s+/g, ' ').trim()}**`);
+    s = replaceOpenCloseTagQuoteAware(s, 'em|i', (_attrs, e) => `*${stripHtmlTagsQuoteAware(e, ' ').replace(/\s+/g, ' ').trim()}*`);
+    return decodeHtmlEntitiesForMd(stripHtmlTagsQuoteAware(s, ' '))
+      .replace(/\|/g, '\\|')
+      .replace(/\s+/g, ' ')
+      .trim();
+  };
+
+  body = replaceOpenCloseTagQuoteAware(body, 'table', (_attrs, tblInner) => {
+    const rows = [];
+    replaceOpenCloseTagQuoteAware(tblInner, 'tr', (_trAttrs, trInner) => {
+      const cells = [];
+      replaceOpenCloseTagQuoteAware(trInner, 'th|td', (_cellAttrs, cellInner) => {
+        cells.push(stripInline(cellInner));
+        return '';
+      });
+      if (cells.length) rows.push(cells);
+      return '';
+    });
+    if (!rows.length) return '';
+    const colCount = Math.max(...rows.map((r) => r.length));
+    const padRow = (r) => {
+      const copy = r.slice();
+      while (copy.length < colCount) copy.push('');
+      return '| ' + copy.join(' | ') + ' |';
+    };
+    const out = [padRow(rows[0]), '| ' + Array(colCount).fill('---').join(' | ') + ' |'];
+    for (let i = 1; i < rows.length; i++) out.push(padRow(rows[i]));
+    return '\n\n' + out.join('\n') + '\n\n';
+  });
+
+  body = replaceOpenCloseTagQuoteAware(body, 'a', renderAnchor);
+  body = replaceOpenCloseTagQuoteAware(body, 'code', (_attrs, c) => '`' + stripHtmlTagsQuoteAware(c, '').trim() + '`');
+  body = replaceOpenCloseTagQuoteAware(body, 'h1', (_attrs, t) => `\n\n# ${stripHtmlTagsQuoteAware(t, ' ').replace(/\s+/g, ' ').trim()}\n\n`);
+  body = replaceOpenCloseTagQuoteAware(body, 'h2', (_attrs, t) => `\n\n## ${stripHtmlTagsQuoteAware(t, ' ').replace(/\s+/g, ' ').trim()}\n\n`);
+  body = replaceOpenCloseTagQuoteAware(body, 'h3', (_attrs, t) => `\n\n### ${stripHtmlTagsQuoteAware(t, ' ').replace(/\s+/g, ' ').trim()}\n\n`);
+  body = replaceOpenCloseTagQuoteAware(body, 'h4', (_attrs, t) => `\n\n#### ${stripHtmlTagsQuoteAware(t, ' ').replace(/\s+/g, ' ').trim()}\n\n`);
+  body = replaceOpenCloseTagQuoteAware(body, 'dt', (_attrs, t) => `\n\n**${stripHtmlTagsQuoteAware(t, ' ').replace(/\s+/g, ' ').trim()}**: `);
+  body = replaceOpenCloseTagQuoteAware(body, 'dd', (_attrs, t) => `${stripHtmlTagsQuoteAware(t, ' ').replace(/\s+/g, ' ').trim()}\n`);
+  body = replaceOpenCloseTagQuoteAware(body, 'li', (_attrs, t) => `\n- ${stripHtmlTagsQuoteAware(t, ' ').replace(/\s+/g, ' ').trim()}`);
+  body = replaceOpenCloseTagQuoteAware(body, 'strong|b', (_attrs, s) => `**${stripHtmlTagsQuoteAware(s, ' ').replace(/\s+/g, ' ').trim()}**`);
+  body = replaceOpenCloseTagQuoteAware(body, 'em|i', (_attrs, e) => `*${stripHtmlTagsQuoteAware(e, ' ').replace(/\s+/g, ' ').trim()}*`);
+  body = replaceVoidTagQuoteAware(body, 'hr', '\n\n---\n\n');
+  body = replaceVoidTagQuoteAware(body, 'br', '\n');
+  body = body.replace(/<\/(?:p|div|section|article|aside|header|main|ul|ol|dl|blockquote|tr|summary|details)>/gi, '\n\n');
+  body = stripHtmlTagsQuoteAware(body, ' ');
+
+  body = decodeHtmlEntitiesForMd(body)
+    .split('\n')
+    .map((line) => line.replace(/[ \t]{2,}/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  for (let i = 0; i < codeBlocks.length; i++) {
+    body = body.replace(`@@SWEEPR_CODE_BLOCK_${i}@@`, codeBlocks[i]);
+  }
+
+  const metaLines = [];
+  if (title && !/^#\s+/m.test(body)) metaLines.push(`# ${title}`);
+  if (canonical) metaLines.push(`> Canonical: ${canonical}`);
+  if (description) metaLines.push(`> Summary: ${description}`);
+  return (metaLines.length ? metaLines.join('\n') + '\n\n' : '') + body + '\n';
+}
+
 function sendHtml(res, statusCode, html, extraHeaders = {}, req = null) {
-  const buf = Buffer.isBuffer(html) ? html : Buffer.from(String(html || ''), 'utf8');
+  const isNegotiable = Boolean(
+    req &&
+      statusCode === 200 &&
+      (req.method === 'GET' || req.method === 'HEAD') &&
+      !/noindex/i.test(String(extraHeaders['X-Robots-Tag'] || '')) &&
+      !/^\/(?:ios-app|checkout|delete-account|api)\b/i.test(String(req.url || ''))
+  );
+  const serveMarkdown = isNegotiable && prefersMarkdown(req.headers?.accept);
+  const payloadStr = serveMarkdown ? htmlToMarkdown(html) : String(html || '');
+  const buf = Buffer.isBuffer(html) && !serveMarkdown ? html : Buffer.from(payloadStr, 'utf8');
   const headers = {
-    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Type': serveMarkdown ? 'text/markdown; charset=utf-8' : 'text/html; charset=utf-8',
     ...COMMON_SECURITY_HEADERS,
     ...extraHeaders
   };
+  if (isNegotiable) {
+    const existingVary = String(headers['Vary'] || '').trim();
+    const varyParts = existingVary ? existingVary.split(',').map((s) => s.trim()).filter(Boolean) : [];
+    if (!varyParts.some((v) => /^accept$/i.test(v))) varyParts.push('Accept');
+    if (!varyParts.some((v) => /^accept-encoding$/i.test(v))) varyParts.push('Accept-Encoding');
+    headers['Vary'] = varyParts.join(', ');
+  }
   if (req && statusCode === 200 && buf.length > 512) {
-    const etag = `W/"${buf.length.toString(16)}-${crypto.createHash('md5').update(buf).digest('hex').slice(0, 16)}"`;
+    const etagPrefix = serveMarkdown ? 'md-' : '';
+    const etag = `W/"${etagPrefix}${buf.length.toString(16)}-${crypto.createHash('md5').update(buf).digest('hex').slice(0, 16)}"`;
     headers['ETag'] = etag;
     const ifNoneMatch = req.headers?.['if-none-match'];
     if (ifNoneMatch && (ifNoneMatch === etag || ifNoneMatch === '*' || ifNoneMatch.includes(etag))) {
@@ -3419,8 +3861,8 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download SWEEPR VPN (Windows, macOS, Android &amp; iOS)</title>
   <meta name="description" content="Download official SWEEPR VPN v2.6.0 installers for Windows 10/11 (.exe), macOS (.dmg), Android (.apk) &amp; iOS with verified SHA-256 checksums.">
@@ -3487,7 +3929,7 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
   <div class="glass-card p-6 sm:p-10 w-full text-center">
     <a href="/" class="inline-flex items-center gap-2 text-inherit no-underline mb-4">
       <div class="logo-box">S</div>
-      <span class="font-extrabold text-xl tracking-tight text-gray-900">SWEEPR <span class="text-emerald-600">VPN</span></span>
+      <span class="font-extrabold text-xl tracking-tight text-gray-900">SWEEPR <span class="text-emerald-700">VPN</span></span>
     </a>
     <h1 class="text-2xl font-black text-gray-900 mb-2">Download SWEEPR VPN (v2.6.0)</h1>
     <p class="text-sm text-gray-600 mb-5 leading-relaxed">Select your device below to manually download and install the official SWEEPR VPN client by <strong>SWEEPR VPN (UK Sole Trader)</strong> (native ~${exeMeta.sizeLabel.replace(/\s*\(.*$/, '')} desktop installer with Free 30-Second Home Wi-Fi Device Scanner). No downloads start automatically without your explicit click.</p>
@@ -3497,7 +3939,7 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
     <div class="space-y-3 text-left mb-6">
       ${(osType === 'ios' || osType === 'mac') ? '' : `<a href="https://play.google.com/store/apps/details?id=com.sweepr.vpn&utm_source=sweeprvpn.com&utm_medium=download_hub&utm_campaign=storefront_cta" target="_blank" rel="noopener" data-store-cta="google_play" class="flex items-center justify-between gap-3 p-4 rounded-xl border ${osType === 'android' ? 'border-2 border-emerald-500 bg-emerald-50/60' : 'border-emerald-300 bg-emerald-50/40'} hover:border-emerald-500 transition-all no-underline text-gray-900">
         <div class="flex items-center gap-3">
-          <svg width="18" height="18" viewBox="0 0 24 24" class="shrink-0 text-emerald-600" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zM14.853 13.061l2.893 2.893-10.22 5.839 7.327-8.732zm3.922-2.24l2.444 1.396a1.25 1.25 0 0 1 0 2.166l-2.444 1.396-3.164-3.164 3.164-1.794zM7.526 2.207l10.22 5.839-2.893 2.893-7.327-8.732z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" class="shrink-0 text-emerald-700" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zM14.853 13.061l2.893 2.893-10.22 5.839 7.327-8.732zm3.922-2.24l2.444 1.396a1.25 1.25 0 0 1 0 2.166l-2.444 1.396-3.164-3.164 3.164-1.794zM7.526 2.207l10.22 5.839-2.893 2.893-7.327-8.732z"/></svg>
           <div>
             <div class="font-extrabold text-sm text-gray-900">Get it on Google Play (Android)</div>
             <div class="text-xs text-gray-600">Official Play Store Release &bull; Automatic Updates &amp; Play Protect</div>
@@ -3508,49 +3950,49 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
       <a href="/download/SWEEPRVPN.apk" download="SWEEPRVPN.apk" rel="nofollow" class="flex items-center justify-between gap-3 p-4 rounded-xl border border-gray-200 bg-white hover:border-emerald-400 transition-all no-underline text-gray-900">
         <div>
           <div class="font-bold text-sm text-gray-900">Direct Android Sideload (.apk)</div>
-          <div class="text-xs text-gray-500">v2.6.0 &bull; ${apkMeta.sizeLabel} &bull; SWEEPRVPN.apk (SHA-256 verified)</div>
+          <div class="text-xs text-gray-600">v2.5.3 &bull; ${apkMeta.sizeLabel} &bull; SWEEPRVPN.apk (SHA-256 verified)</div>
         </div>
         <span class="btn btn-go text-xs py-2 px-3 shrink-0">Download .apk</span>
       </a>`}
       <a href="/download/SWEEPRVPN.mobileconfig" rel="nofollow" data-store-cta="ios_mobileconfig" class="flex items-center justify-between gap-3 p-4 rounded-xl border ${osType === 'ios' ? 'border-2 border-emerald-500 bg-emerald-50/40' : 'border-gray-200 bg-white'} hover:border-emerald-400 transition-all no-underline text-gray-900">
         <div>
           <div class="font-bold text-sm text-gray-900">🍎 iPhone &amp; iPad Web App + Encrypted DNS Profile (.mobileconfig)</div>
-          <div class="text-xs text-gray-500">v2.6.0 &bull; ${mobileconfigMeta.sizeLabel} &bull; Safari Web App + Encrypted DoH DNS &bull; WireGuard iOS .conf in Portal (native App Store client pre-launch)</div>
+          <div class="text-xs text-gray-600">v2.6.0 &bull; ${mobileconfigMeta.sizeLabel} &bull; Safari Web App + Encrypted DoH DNS &bull; WireGuard iOS .conf in Portal (native App Store client pre-launch)</div>
         </div>
         <span class="btn btn-go text-xs py-2 px-3 shrink-0">Install Profile</span>
       </a>
       <a href="https://apps.microsoft.com/store/detail/XPFPBXXLLG7604?utm_source=sweeprvpn.com&utm_medium=download_hub&utm_campaign=storefront_cta" target="_blank" rel="noopener" data-store-cta="microsoft_store" class="flex items-center justify-between gap-3 p-4 rounded-xl border ${osType === 'windows' ? 'border-2 border-emerald-500 bg-emerald-50/40' : 'border-gray-200 bg-white'} hover:border-emerald-400 transition-all no-underline text-gray-900">
         <div>
           <div class="font-bold text-sm text-gray-900">🪟 Get it from Microsoft Store (Windows 10 &amp; 11)</div>
-          <div class="text-xs text-gray-500">Official Microsoft Store Listing (XPFPBXXLLG7604) &bull; Automatic Updates &amp; SmartScreen Verified</div>
+          <div class="text-xs text-gray-600">Official Microsoft Store Listing (XPFPBXXLLG7604) &bull; Automatic Updates &amp; SmartScreen Verified</div>
         </div>
         <span class="btn btn-go text-xs py-2 px-3 shrink-0">Microsoft Store &rarr;</span>
       </a>
       <a href="/download/SWEEPRVPN.exe" download="SWEEPRVPN.exe" rel="nofollow" class="flex items-center justify-between gap-3 p-4 rounded-xl border ${osType === 'windows' ? 'border-2 border-emerald-500 bg-emerald-50/40' : 'border-gray-200 bg-white'} hover:border-emerald-400 transition-all no-underline text-gray-900">
         <div>
           <div class="font-bold text-sm text-gray-900">💻 Windows 10 &amp; 11 Desktop Installer (.exe)</div>
-          <div class="text-xs text-gray-500">v2.6.0 &bull; ${exeMeta.sizeLabel} &bull; Authenticode Signed</div>
+          <div class="text-xs text-gray-600">v2.6.0 &bull; ${exeMeta.sizeLabel} &bull; Authenticode Signed</div>
         </div>
         <span class="btn btn-go text-xs py-2 px-3 shrink-0">Download .exe</span>
       </a>
       <a href="/download/SWEEPRVPN.dmg" download="SWEEPRVPN.dmg" rel="nofollow" class="flex items-center justify-between gap-3 p-4 rounded-xl border ${osType === 'mac' ? 'border-2 border-emerald-500 bg-emerald-50/40' : 'border-gray-200 bg-white'} hover:border-emerald-400 transition-all no-underline text-gray-900">
         <div>
           <div class="font-bold text-sm text-gray-900">🍏 macOS 12+ Universal Desktop Installer (.dmg)</div>
-          <div class="text-xs text-gray-500">v2.6.0 &bull; ${dmgMeta.sizeLabel} &bull; Apple Silicon &amp; Intel</div>
+          <div class="text-xs text-gray-600">v2.6.0 &bull; ${dmgMeta.sizeLabel} &bull; Apple Silicon &amp; Intel</div>
         </div>
         <span class="btn btn-go text-xs py-2 px-3 shrink-0">Download .dmg</span>
       </a>
       <a href="/login" rel="nofollow" class="flex items-center justify-between gap-3 p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:border-emerald-400 transition-all no-underline text-gray-900">
         <div>
           <div class="font-extrabold text-sm text-gray-900">Already Purchased? Activate via QR Code</div>
-          <div class="text-xs text-gray-500">Log in to your Customer Portal to scan or use your QR code on another device</div>
+          <div class="text-xs text-gray-600">Log in to your Customer Portal to scan or use your QR code on another device</div>
         </div>
         <span class="text-xs font-extrabold text-emerald-700 bg-white border border-emerald-200 px-3 py-1.5 rounded-full shrink-0">Customer Login &rarr;</span>
       </a>
       <a href="/order?plan=annual" rel="nofollow" class="flex items-center justify-between gap-3 p-4 rounded-xl border border-gray-200 bg-gray-50/80 hover:bg-white transition-all no-underline text-gray-900">
         <div>
           <div class="font-extrabold text-sm text-gray-900">Need a License Key? Get SWEEPR VPN Pro</div>
-          <div class="text-xs text-gray-500">Protects up to 3 simultaneous devices (+ router) &bull; Save 50% &bull; 14-Day Refund</div>
+          <div class="text-xs text-gray-600">Protects up to 3 simultaneous devices (+ router) &bull; Save 50% &bull; 14-Day Refund</div>
         </div>
         <span class="text-xs font-bold text-emerald-700 underline shrink-0">Get Pro &rarr;</span>
       </a>
@@ -3570,47 +4012,48 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
     <div class="flex justify-center pt-4 border-t border-gray-100">
       <a href="/" class="btn btn-ghost w-full justify-center">Back to Home</a>
     </div>
-    <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-500 space-y-2">
+    <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-600 space-y-2">
       <div class="flex flex-wrap justify-center gap-3 font-medium">
-        <a href="/pricing" class="hover:text-emerald-600">Pricing &amp; Plans</a>
+        <a href="/pricing" class="hover:text-emerald-700">Pricing &amp; Plans</a>
         <span>&bull;</span>
-        <a href="/tools/leak-test" class="hover:text-emerald-600">Free IP &amp; DNS Leak Test</a>
+        <a href="/tools/leak-test" class="hover:text-emerald-700">Free IP &amp; DNS Leak Test</a>
         <span>&bull;</span>
-        <a href="/tools/isp-throttling-test" class="hover:text-emerald-600">Free ISP Speed Checker</a>
+        <a href="/tools/isp-throttling-test" class="hover:text-emerald-700">Free ISP Speed Checker</a>
         <span>&bull;</span>
-        <a href="/tools/smart-tv-tracking-check" class="hover:text-emerald-600">Smart-TV ACR Checker</a>
+        <a href="/tools/smart-tv-tracking-check" class="hover:text-emerald-700">Smart-TV ACR Checker</a>
         <span>&bull;</span>
-        <a href="/tools/whats-on-my-wifi" class="hover:text-emerald-600">What's on My Wi-Fi?</a>
+        <a href="/tools/whats-on-my-wifi" class="hover:text-emerald-700">What's on My Wi-Fi?</a>
         <span>&bull;</span>
-        <a href="/tools/vpn-renewal-price-checker" class="hover:text-emerald-600">Renewal Price Calculator</a>
+        <a href="/tools/vpn-renewal-price-checker" class="hover:text-emerald-700">Renewal Price Calculator</a>
         <span>&bull;</span>
-        <a href="/setup" class="hover:text-emerald-600">Router &amp; Device Setup</a>
+        <a href="/setup" class="hover:text-emerald-700">Router &amp; Device Setup</a>
         <span>&bull;</span>
-        <a href="/guides" class="hover:text-emerald-600">Privacy Guides</a>
+        <a href="/guides" class="hover:text-emerald-700">Privacy Guides</a>
         <span>&bull;</span>
-        <a href="/solutions" class="hover:text-emerald-600">ISP Throttling Fixes</a>
+        <a href="/solutions" class="hover:text-emerald-700">ISP Throttling Fixes</a>
         <span>&bull;</span>
-        <a href="/vs" class="hover:text-emerald-600">VPN Comparisons</a>
+        <a href="/vs" class="hover:text-emerald-700">VPN Comparisons</a>
         <span>&bull;</span>
-        <a href="/support" class="hover:text-emerald-600">Support</a>
+        <a href="/support" class="hover:text-emerald-700">Support</a>
         <span>&bull;</span>
-        <a href="/warrant-canary" class="hover:text-emerald-600 font-semibold text-gray-700">Cryptographic Warrant Canary</a>
+        <a href="/warrant-canary" class="hover:text-emerald-700 font-semibold text-gray-700">Cryptographic Warrant Canary</a>
       </div>
-      <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-gray-400">
-        <a href="/setup/gl-inet-travel-router" class="hover:text-emerald-600">GL.iNet Router Setup</a>
-        <a href="/guides/stop-samsung-smart-tv-acr-tracking" class="hover:text-emerald-600">Block Samsung TV ACR</a>
-        <a href="/guides/stop-lg-smart-tv-acr-spying" class="hover:text-emerald-600">Stop LG TV Spying</a>
-        <a href="/setup/nvidia-shield-tv-pro-wireguard" class="hover:text-emerald-600">Nvidia Shield TV VPN</a>
-        <a href="/setup/steam-deck-vpn" class="hover:text-emerald-600">Steam Deck VPN</a>
-        <a href="/setup/synology-nas-docker-vpn" class="hover:text-emerald-600">Synology Docker VPN</a>
-        <a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" class="hover:text-emerald-600">Eduroam Gaming Fix</a>
-        <a href="/solutions/talktalk-fibre-wireguard-cgnat" class="hover:text-emerald-600">TalkTalk WireGuard Fix</a>
-        <a href="/vs/totalvpn" class="hover:text-emerald-600">SWEEPR vs Total VPN</a>
-        <a href="/alternatives/totalvpn" class="hover:text-emerald-600">TotalVPN Alternatives</a>
+      <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-gray-600">
+        <a href="/setup/gl-inet-travel-router" class="hover:text-emerald-700">GL.iNet Router Setup</a>
+        <a href="/guides/stop-samsung-smart-tv-acr-tracking" class="hover:text-emerald-700">Block Samsung TV ACR</a>
+        <a href="/guides/stop-lg-smart-tv-acr-spying" class="hover:text-emerald-700">Stop LG TV Spying</a>
+        <a href="/setup/nvidia-shield-tv-pro-wireguard" class="hover:text-emerald-700">Nvidia Shield TV VPN</a>
+        <a href="/setup/steam-deck-vpn" class="hover:text-emerald-700">Steam Deck VPN</a>
+        <a href="/setup/synology-nas-docker-vpn" class="hover:text-emerald-700">Synology Docker VPN</a>
+        <a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" class="hover:text-emerald-700">Eduroam Gaming Fix</a>
+        <a href="/solutions/talktalk-fibre-wireguard-cgnat" class="hover:text-emerald-700">TalkTalk WireGuard Fix</a>
+        <a href="/vs/totalvpn" class="hover:text-emerald-700">SWEEPR vs Total VPN</a>
+        <a href="/alternatives/totalvpn" class="hover:text-emerald-700">TotalVPN Alternatives</a>
       </div>
     </div>
   </div>
   </main>
+${SPECULATION_RULES_HTML}
 </body>
 </html>`;
 }
@@ -3667,9 +4110,13 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, isPopup = false) {
   const planLabel = escapeHtml(
     acc?.plan === 'annual' ? 'Annual Plan' : acc?.plan === 'six_month' ? '6-Month Plan' : 'Monthly Plan'
   );
+  const purchaseCurrency = escapeHtml(String(acc?.currency || 'GBP').toUpperCase());
+  const purchaseDigits = purchaseCurrency === 'JPY' ? 0 : 2;
   const purchaseValue =
-    (acc?.plan === 'annual' ? 74.99 : acc?.plan === 'six_month' ? 48.99 : 12.49) +
-    (acc?.wifiRadarAddon ? (acc?.plan === 'annual' ? 14.99 : acc?.plan === 'six_month' ? 9.99 : 1.99) : 0);
+    typeof acc?.paid_value === 'number' && acc.paid_value > 0
+      ? acc.paid_value
+      : (acc?.plan === 'annual' ? 74.99 : acc?.plan === 'six_month' ? 48.99 : 12.49) +
+        (acc?.wifiRadarAddon ? (acc?.plan === 'annual' ? 14.99 : acc?.plan === 'six_month' ? 9.99 : 1.99) : 0);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -3718,14 +4165,14 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, isPopup = false) {
           sessionStorage.setItem(dedupKey, '1');
           gtag('event', 'purchase', {
             transaction_id: txId,
-            value: Number(${purchaseValue.toFixed(2)}),
-            currency: 'GBP',
+            value: Number(${purchaseValue.toFixed(purchaseDigits)}),
+            currency: ${JSON.stringify(purchaseCurrency).replace(/</g, '\\u003c')},
             plan: ${safeJsPlan},
             items: [
               {
                 item_id: 'sweepr_vpn_' + ${safeJsPlan},
                 item_name: 'SWEEPR VPN Pro (' + ${safeJsPlanLabel} + ')',
-                price: Number(${purchaseValue.toFixed(2)}),
+                price: Number(${purchaseValue.toFixed(purchaseDigits)}),
                 quantity: 1
               }
             ]
@@ -4305,7 +4752,7 @@ self.addEventListener('fetch', e => {
         200,
         renderPlatformDownloadPicker(osType, ua, hostOrigin),
         {
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+          'Cache-Control': 'private, no-store',
           Vary: 'User-Agent, Sec-CH-UA-Platform'
         },
         req
@@ -4455,19 +4902,10 @@ self.addEventListener('fetch', e => {
   // API 0C: Live Social & Technical Proof Telemetry Aggregator (CMO Automation 3)
   if (pathname === '/api/proof/live-stats' && req.method === 'GET') {
     if (liveProofStatsCache.payload && Date.now() < liveProofStatsCache.expiresAt) {
-      return sendJson(res, 200, liveProofStatsCache.payload, { 'Cache-Control': 'public, max-age=120' }, req);
+      return sendJson(res, 200, liveProofStatsCache.payload, { 'Cache-Control': 'public, max-age=60' }, req);
     }
     try {
-      let pipelineState = null;
-      const statePath = path.join(__dirname, 'wireguard-acr-pipeline-state.json');
-      if (fs.existsSync(statePath)) {
-        pipelineState = JSON.parse(fs.readFileSync(statePath, 'utf8'));
-      }
-      let acrDomainsBlockedCount = Number(
-        pipelineState?.acrBlocklist?.totalDomains ||
-        pipelineState?.acr_blocklist?.total_domains ||
-        65
-      );
+      let acrDomainsBlockedCount = 0;
       const acrPath = path.join(__dirname, 'smart-tv-acr-blocklist.txt');
       if (fs.existsSync(acrPath)) {
         const lines = fs
@@ -4475,44 +4913,26 @@ self.addEventListener('fetch', e => {
           .split(/\r?\n/)
           .map((l) => l.trim())
           .filter((l) => l && !l.startsWith('#'));
-        if (lines.length > 0) acrDomainsBlockedCount = lines.length;
+        acrDomainsBlockedCount = lines.length;
       }
 
-      const defaultPops = [
-        { code: 'UK-LON-01', city: 'London', country: 'United Kingdom', flag: '🇬🇧', p99_ms: 4, load_pct: 0 },
-        { code: 'NL-AMS-01', city: 'Amsterdam', country: 'Netherlands', flag: '🇳🇱', p99_ms: 11, load_pct: 0 },
-        { code: 'DE-FRA-01', city: 'Frankfurt', country: 'Germany', flag: '🇩🇪', p99_ms: 14, load_pct: 0 },
-        { code: 'SE-STO-01', city: 'Stockholm', country: 'Sweden', flag: '🇸🇪', p99_ms: 16, load_pct: 0 },
-        { code: 'US-NYC-01', city: 'New York', country: 'United States', flag: '🇺🇸', p99_ms: 19, load_pct: 0 },
-        { code: 'US-LAX-01', city: 'Los Angeles', country: 'United States', flag: '🇺🇸', p99_ms: 115, load_pct: 0 },
-        { code: 'SG-SIN-01', city: 'Singapore', country: 'Singapore', flag: '🇸🇬', p99_ms: 142, load_pct: 0 },
-        { code: 'JP-TYO-01', city: 'Tokyo', country: 'Japan', flag: '🇯🇵', p99_ms: 138, load_pct: 0 }
-      ];
-      const wgNodeList = Array.isArray(pipelineState?.liveVpnServers)
-        ? pipelineState.liveVpnServers
-        : Array.isArray(pipelineState?.wireguardNodes)
-        ? pipelineState.wireguardNodes
-        : Array.isArray(pipelineState?.pops)
-        ? pipelineState.pops
-        : [];
-      const livePopsMap = new Map(
-        wgNodeList.map((p) => [String(p.id || p.code || '').toUpperCase(), p])
-      );
-      const wgConfigMap = new Map(
-        (Array.isArray(pipelineState?.wireguardNodes) ? pipelineState.wireguardNodes : []).map((p) => [
-          String(p.id || p.code || '').toUpperCase(),
-          p
-        ])
-      );
-      const pops = defaultPops.map((p) => {
-        const live = livePopsMap.get(p.code);
-        const cfg = wgConfigMap.get(p.code);
+      const nodes = loadVpnNodes();
+      const pops = await Promise.all(nodes.map(async (n) => {
+        const h = await nodeHealth(n);
+        const devices = h && typeof h.devices === 'number' ? h.devices : null;
         return {
-          ...p,
-          p99_ms: Number(live?.probe_ms ?? live?.p99_ms ?? cfg?.baselineRttMs ?? p.p99_ms),
-          load_pct: Number(live?.load_pct ?? live?.loadPct ?? (Number(live?.devices || 0) > 0 ? Math.min(100, Number(live.devices)) : 0))
+          code: n.code,
+          city: n.city,
+          country: n.country,
+          flag: n.flag,
+          online: Boolean(h),
+          endpoint_host: String(n.hostname || n.host || n.ip || '').trim() || null,
+          probe_ms: h?.probeMs ?? null,
+          p99_ms: h?.p99Ms ?? h?.probeMs ?? null,
+          devices,
+          load_pct: devices != null ? Math.min(100, devices) : null
         };
-      });
+      }));
 
       let recentTelemetryChecks = 0;
       if (fs.existsSync(TOOL_TELEMETRY_LOG_FILE)) {
@@ -4526,49 +4946,43 @@ self.addEventListener('fetch', e => {
         }
       }
       const diagnosticScans7d = recentTelemetryChecks;
-      const lonPop = pops.find((p) => p.code === 'UK-LON-01') || pops[0];
-      const fraPop = pops.find((p) => p.code === 'DE-FRA-01') || pops[2];
-      const nycPop = pops.find((p) => p.code === 'US-NYC-01') || pops[4];
-      const totalConnectedDevices = Number(
-        pipelineState?.liveVpnFleetSummary?.totalConnectedDevices ??
-          wgNodeList.reduce((acc, s) => acc + Number(s?.devices || 0), 0)
-      );
+      const onlinePops = pops.filter((p) => p.online);
+      const lonPop = pops.find((p) => p.code === 'UK-LON-01') || pops[0] || null;
+      const fraPop = pops.find((p) => p.code === 'DE-FRA-01') || null;
+      const nycPop = pops.find((p) => p.code === 'US-NYC-01') || null;
+      const hasDeviceTelemetry = onlinePops.some((p) => typeof p.devices === 'number');
+      const totalConnectedDevices = hasDeviceTelemetry
+        ? onlinePops.reduce((acc, p) => acc + Number(p.devices || 0), 0)
+        : null;
 
       const payload = {
         ok: true,
-        onlinePopsCount: Number(pipelineState?.liveVpnFleetSummary?.onlineServers ?? pops.length),
-        totalPops: 8,
-        londonLatencyMs: lonPop.p99_ms,
-        londonLoadPct: lonPop.load_pct,
-        frankfurtLatencyMs: fraPop.p99_ms,
-        newYorkLatencyMs: nycPop.p99_ms,
+        source: 'live_node_health',
+        onlinePopsCount: onlinePops.length,
+        totalPops: pops.length,
+        londonLatencyMs: lonPop?.probe_ms ?? null,
+        londonLoadPct: lonPop?.load_pct ?? null,
+        frankfurtLatencyMs: fraPop?.probe_ms ?? null,
+        newYorkLatencyMs: nycPop?.probe_ms ?? null,
         acrDomainsBlockedCount,
         diagnosticScans7d,
         totalConnectedDevices,
         priceLockGuarantee: '£6.25/mo (£74.99/yr) • 0% Year-2 Renewal Hike',
         pops,
-        updatedAt: pipelineState?.lastRunAt || new Date().toISOString()
+        updatedAt: new Date().toISOString()
       };
-      liveProofStatsCache = { expiresAt: Date.now() + 5 * 60 * 1000, payload };
-      return sendJson(res, 200, payload, { 'Cache-Control': 'public, max-age=120' }, req);
+      liveProofStatsCache = { expiresAt: Date.now() + 60 * 1000, payload };
+      return sendJson(res, 200, payload, { 'Cache-Control': 'public, max-age=60' }, req);
     } catch {
       return sendJson(
         res,
         200,
         {
-          ok: true,
-          onlinePopsCount: 8,
-          totalPops: 8,
-          londonLatencyMs: 4,
-          londonLoadPct: 0,
-          frankfurtLatencyMs: 14,
-          newYorkLatencyMs: 19,
-          acrDomainsBlockedCount: 65,
-          diagnosticScans7d: 0,
-          totalConnectedDevices: 0,
-          priceLockGuarantee: '£6.25/mo (£74.99/yr) • 0% Year-2 Renewal Hike'
+          ok: false,
+          source: 'unavailable',
+          error: 'live_probe_unavailable'
         },
-        { 'Cache-Control': 'public, max-age=120' },
+        { 'Cache-Control': 'no-store' },
         req
       );
     }
@@ -4755,6 +5169,7 @@ self.addEventListener('fetch', e => {
       wifiRadarAddon: includeWifiRadar,
       status: 'pending'
     });
+    acc.currency = String(localizedPricing.currency || 'gbp').toUpperCase();
     const refCode = extractAffiliateRef(req, urlObj, body);
     if (refCode) acc.ref = refCode;
 
@@ -5283,14 +5698,22 @@ self.addEventListener('fetch', e => {
       acc.current_period_end = sub.current_period_end
         ? sub.current_period_end * 1000
         : Date.now() + fallbackDays * 86400 * 1000;
-      scheduleSaveRuntimeStateToDisk();
-
-      await syncPayPalCustomerEmail(sub, acc, checkoutSessionObj);
-
-      const totalAmount = (sub.items?.data || []).reduce(
+      const itemsTotal = (sub.items?.data || []).reduce(
         (sum, it) => sum + (it.price?.unit_amount || 0) * (it.quantity || 1),
         0
       );
+      const totalAmount =
+        typeof checkoutSessionObj?.amount_total === 'number' && checkoutSessionObj.amount_total > 0
+          ? checkoutSessionObj.amount_total
+          : typeof sub.latest_invoice?.amount_paid === 'number' && sub.latest_invoice.amount_paid > 0
+          ? sub.latest_invoice.amount_paid
+          : itemsTotal;
+      acc.currency = String(checkoutSessionObj?.currency || sub.currency || acc.currency || 'GBP').toUpperCase();
+      const minorDiv = acc.currency === 'JPY' ? 1 : 100;
+      if (totalAmount > 0) acc.paid_value = Number((totalAmount / minorDiv).toFixed(acc.currency === 'JPY' ? 0 : 2));
+      scheduleSaveRuntimeStateToDisk();
+
+      await syncPayPalCustomerEmail(sub, acc, checkoutSessionObj);
 
       try {
         const refCode = sub.metadata?.ref || acc.ref || extractAffiliateRef(req, urlObj, body);
@@ -5717,6 +6140,7 @@ self.addEventListener('fetch', e => {
         }
         acc = upsertLocalAccount({
           email: acc?.email || sub.metadata?.email || 'customer@sweeprvpn.com',
+          country: sub.metadata?.country || acc?.country || 'GB',
           plan: sub.metadata?.plan || acc?.plan || 'annual',
           wifiRadarAddon: sub.metadata?.wifi_radar === 'true' || acc?.wifiRadarAddon,
           stripeCustomerId: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id,
@@ -5724,6 +6148,20 @@ self.addEventListener('fetch', e => {
           status: 'active'
         });
         await syncPayPalCustomerEmail(sub, acc, checkoutSessionObj);
+        const itemsTotal = (sub.items?.data || []).reduce(
+          (sum, it) => sum + (it.price?.unit_amount || 0) * (it.quantity || 1),
+          0
+        );
+        const totalAmount =
+          typeof checkoutSessionObj?.amount_total === 'number' && checkoutSessionObj.amount_total > 0
+            ? checkoutSessionObj.amount_total
+            : typeof sub.latest_invoice?.amount_paid === 'number' && sub.latest_invoice.amount_paid > 0
+            ? sub.latest_invoice.amount_paid
+            : itemsTotal;
+        acc.currency = String(checkoutSessionObj?.currency || sub.currency || acc.currency || 'GBP').toUpperCase();
+        const minorDiv = acc.currency === 'JPY' ? 1 : 100;
+        if (totalAmount > 0) acc.paid_value = Number((totalAmount / minorDiv).toFixed(acc.currency === 'JPY' ? 0 : 2));
+        scheduleSaveRuntimeStateToDisk();
         try {
           const refCode = sub.metadata?.ref || acc.ref || extractAffiliateRef(req, urlObj, {});
           if (refCode) {
@@ -5775,7 +6213,7 @@ self.addEventListener('fetch', e => {
     });
   }
 
-  // VPN Device Licensing (Ed25519 signed tokens for WireGuard/AmneziaWG + Wi-Fi Radar)
+  // VPN Device Licensing (Ed25519 signed tokens for standard WireGuard + Wi-Fi Radar)
   // Authoritatively backed by centralized sweepr_crm (with local cache fallback)
   if ((pathname === '/api/vpn/activate' || pathname === '/v1/license/activate' || pathname === '/v1/license/refresh') && req.method === 'POST') {
     if (!checkRateLimit(req, 'vpn_activate', 20, 60000)) {
@@ -7412,6 +7850,7 @@ self.addEventListener('fetch', e => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Delete Account &amp; Data | SWEEPR VPN</title>
   <meta name="description" content="Permanently delete your SWEEPR VPN account, linked devices, and subscription records.">
   <style>
@@ -7424,8 +7863,8 @@ self.addEventListener('fetch', e => {
     ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
     .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
     label{font-size:12px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.04em}
-    .input{width:100%;padding:11px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px}
-    .btn{width:100%;padding:13px 16px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
+    .input{width:100%;min-height:48px;padding:11px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px}
+    .btn{width:100%;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:13px 16px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
     .btn-danger{background:#dc2626;color:#fff;box-shadow:0 6px 18px -4px rgba(220,38,38,.35)}
     .btn-soft{background:#f1f5f9;color:#0f172a;border:1px solid #e2e8f0}
     .msg{font-size:13.5px;font-weight:700;display:none;padding:12px;border-radius:12px}
@@ -7506,7 +7945,7 @@ self.addEventListener('fetch', e => {
   </script>
 </body>
 </html>`;
-    return sendHtml(res, 200, html, { 'Cache-Control': 'no-store' });
+    return sendHtml(res, 200, html, { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
   }
 
   // Customer Portal Login & OTP Verification
@@ -8428,10 +8867,10 @@ self.addEventListener('fetch', e => {
     };
     const rawPlatform = String(urlObj.searchParams.get('platform') || 'windows').trim().toLowerCase();
     const currentVersion = String(urlObj.searchParams.get('current_version') || urlObj.searchParams.get('version') || '').trim();
-    const desktopLatest = String(process.env.LATEST_VPN_DESKTOP_VERSION || process.env.LATEST_APP_VERSION || '0.1.0').trim();
-    const desktopMin = String(process.env.MIN_VPN_DESKTOP_VERSION || process.env.MIN_APP_VERSION || '0.1.0').trim();
-    const androidLatest = String(process.env.LATEST_VPN_ANDROID_VERSION || process.env.LATEST_ANDROID_VERSION || '2.4.0').trim();
-    const androidMin = String(process.env.MIN_VPN_ANDROID_VERSION || process.env.MIN_ANDROID_VERSION || '2.4.0').trim();
+    const desktopLatest = String(process.env.LATEST_VPN_DESKTOP_VERSION || process.env.LATEST_APP_VERSION || '2.6.0').trim();
+    const desktopMin = String(process.env.MIN_VPN_DESKTOP_VERSION || process.env.MIN_APP_VERSION || '2.6.0').trim();
+    const androidLatest = String(process.env.LATEST_VPN_ANDROID_VERSION || process.env.LATEST_ANDROID_VERSION || '2.5.3').trim();
+    const androidMin = String(process.env.MIN_VPN_ANDROID_VERSION || process.env.MIN_ANDROID_VERSION || '2.5.3').trim();
     const forceEnv = process.env.FORCE_VPN_UPDATE === 'true' || process.env.FORCE_APP_UPDATE === 'true';
 
     const isAndroid = rawPlatform === 'android';
@@ -9287,10 +9726,33 @@ self.addEventListener('fetch', e => {
         }
       }
 
+      const isNegotiableHtml =
+        ext === '.html' &&
+        !isOrderRoute &&
+        !isLoginRoute &&
+        !isNoIndexUtilityRoute &&
+        !isAppEmbed &&
+        !redirectLocation &&
+        !/^(prototype-|sweepr-motion-review|sweepr-vpn-scorecard|popup-alternatives|ui-ux-audit-mockups)/i.test(baseName) &&
+        (req.method === 'GET' || req.method === 'HEAD');
+      const serveMarkdown = isNegotiableHtml && prefersMarkdown(req.headers['accept']);
+
+      if (serveMarkdown) {
+        if (cacheEntry && cacheEntry.mdRaw) {
+          content = cacheEntry.mdRaw;
+        } else {
+          content = Buffer.from(htmlToMarkdown(rawBuf.toString('utf8')), 'utf8');
+          if (cacheEntry) cacheEntry.mdRaw = content;
+        }
+      }
+
       const headers = {
-        'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+        'Content-Type': serveMarkdown ? 'text/markdown; charset=utf-8' : MIME_TYPES[ext] || 'application/octet-stream',
         ...COMMON_SECURITY_HEADERS
       };
+      if (isNegotiableHtml) {
+        headers['Vary'] = 'Accept, Accept-Encoding';
+      }
       if (isAppEmbed) {
         headers['X-Robots-Tag'] = 'noindex, nofollow';
         headers['Cache-Control'] = 'no-store, no-cache, must-revalidate';
@@ -9313,14 +9775,19 @@ self.addEventListener('fetch', e => {
         headers['Cache-Control'] = 'public, max-age=3600, stale-while-revalidate=86400';
         if (baseName === 'pad.xml') headers['X-Robots-Tag'] = 'noindex, follow';
       } else if (ext === '.html') {
-        headers['Cache-Control'] = 'public, max-age=300, stale-while-revalidate=3600';
+        headers['Cache-Control'] = 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400';
       }
 
       // Conditional HTTP ETag (304 Not Modified)
+      const cachedEtag = serveMarkdown ? cacheEntry?.mdEtag : cacheEntry?.etag;
+      const etagPrefix = serveMarkdown ? 'md-' : '';
       const etag =
-        (!isAppEmbed && cacheEntry?.etag) ||
-        `W/"${content.length.toString(16)}-${crypto.createHash('md5').update(content).digest('hex').slice(0, 16)}"`;
-      if (!isAppEmbed && cacheEntry && !cacheEntry.etag) cacheEntry.etag = etag;
+        (!isAppEmbed && cachedEtag) ||
+        `W/"${etagPrefix}${content.length.toString(16)}-${crypto.createHash('md5').update(content).digest('hex').slice(0, 16)}"`;
+      if (!isAppEmbed && cacheEntry) {
+        if (serveMarkdown && !cacheEntry.mdEtag) cacheEntry.mdEtag = etag;
+        else if (!serveMarkdown && !cacheEntry.etag) cacheEntry.etag = etag;
+      }
       headers['ETag'] = etag;
 
       const ifNoneMatch = req.headers['if-none-match'];
@@ -9336,15 +9803,18 @@ self.addEventListener('fetch', e => {
       const acceptEncoding = String(req.headers['accept-encoding'] || '');
 
       if (compressible && content.length > 512) {
-        headers['Vary'] = 'Accept-Encoding';
+        if (!headers['Vary']) headers['Vary'] = 'Accept-Encoding';
         if (/\bbr\b/i.test(acceptEncoding)) {
           try {
-            let compressed = !isAppEmbed ? cacheEntry?.br : null;
+            let compressed = !isAppEmbed ? (serveMarkdown ? cacheEntry?.mdBr : cacheEntry?.br) : null;
             if (!compressed) {
               compressed = zlib.brotliCompressSync(content, {
                 params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 }
               });
-              if (!isAppEmbed && cacheEntry) cacheEntry.br = compressed;
+              if (!isAppEmbed && cacheEntry) {
+                if (serveMarkdown) cacheEntry.mdBr = compressed;
+                else cacheEntry.br = compressed;
+              }
             }
             headers['Content-Encoding'] = 'br';
             headers['Content-Length'] = compressed.length;
@@ -9354,10 +9824,13 @@ self.addEventListener('fetch', e => {
           } catch {}
         } else if (/\bgzip\b/i.test(acceptEncoding)) {
           try {
-            let compressed = !isAppEmbed ? cacheEntry?.gz : null;
+            let compressed = !isAppEmbed ? (serveMarkdown ? cacheEntry?.mdGz : cacheEntry?.gz) : null;
             if (!compressed) {
               compressed = zlib.gzipSync(content, { level: 6 });
-              if (!isAppEmbed && cacheEntry) cacheEntry.gz = compressed;
+              if (!isAppEmbed && cacheEntry) {
+                if (serveMarkdown) cacheEntry.mdGz = compressed;
+                else cacheEntry.gz = compressed;
+              }
             }
             headers['Content-Encoding'] = 'gzip';
             headers['Content-Length'] = compressed.length;
@@ -9384,7 +9857,7 @@ self.addEventListener('fetch', e => {
         res.end('<h1>404 - Page Not Found</h1><p><a href="/">Return to SWEEPR VPN Home</a></p>');
         return;
       }
-      const entry = { raw: rawContent, etag: '', br: null, gz: null, redirect301: null };
+      const entry = { raw: rawContent, etag: '', br: null, gz: null, mdRaw: null, mdEtag: '', mdBr: null, mdGz: null, redirect301: null };
       if (
         ext === '.html' &&
         !isOrderRoute &&

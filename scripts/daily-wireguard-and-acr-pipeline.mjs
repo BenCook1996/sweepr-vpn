@@ -451,7 +451,7 @@ async function runDailyWireGuardAndAcrPipeline() {
       `Missing required WireGuard POP ${popId} in WIREGUARD_FLEET_NODES`
     );
   }
-  console.log(`🔌  Reference Bare-Metal WireGuard POPs: ${WIREGUARD_FLEET_NODES.length} live POPs configured with dual-port UDP 51820 & TCP/UDP 443 fallback`);
+  console.log(`🔌  Reference Bare-Metal WireGuard POPs: ${WIREGUARD_FLEET_NODES.length} live POPs configured with dual-port UDP 51820 & UDP 443 fallback`);
   for (const node of WIREGUARD_FLEET_NODES) {
     console.log(`    • [${node.id}] ${node.city} (${node.country}): baseline=${node.baselineRttMs}ms | MTU presets=[std:${node.mtuPresets.standard}, pppoe:${node.mtuPresets.pppoe}, cgnat:${node.mtuPresets.cgnat}]`);
   }

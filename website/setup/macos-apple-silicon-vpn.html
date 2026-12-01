@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>macOS WireGuard Client — 2026 .conf Setup Guide | SWEEPR VPN</title>
-  <meta name="description" content="Guide for macos wireguard client: verified 2026 10Gbps WireGuard setup (MTU 1380/1412/1380), encrypted DNS 10.64.0.1, and 30s Home Wi-Fi scanner." />
+  <title>macOS WireGuard Client &amp; .conf Setup | SWEEPR VPN</title>
+  <meta name="description" content="Install SWEEPR VPN's ~7.6 MB macOS DMG installer or import native WireGuard .conf profiles on Apple Silicon M1–M4 Macs in under a minute." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://sweeprvpn.com/setup/macos-apple-silicon-vpn">
   <meta name="theme-color" content="#10b981">
@@ -17,20 +17,20 @@
   <meta property="og:site_name" content="SWEEPR VPN">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://sweeprvpn.com/setup/macos-apple-silicon-vpn">
-  <meta property="og:title" content="macOS WireGuard Client — 2026 .conf Setup Guide | SWEEPR VPN" />
-  <meta property="og:description" content="Guide for macos wireguard client: verified 2026 10Gbps WireGuard setup (MTU 1380/1412/1380), encrypted DNS 10.64.0.1, and 30s Home Wi-Fi scanner." />
-  <meta property="og:image" content="https://sweeprvpn.com/og-image.png">
-  <meta property="og:image:alt" content="SWEEPR VPN 10Gbps WireGuard &amp; Home Wi-Fi Radar" />
+  <meta property="og:title" content="macOS WireGuard Client &amp; .conf Setup | SWEEPR VPN" />
+  <meta property="og:description" content="Install SWEEPR VPN's ~7.6 MB macOS DMG installer or import native WireGuard .conf profiles on Apple Silicon M1–M4 Macs in under a minute." />
+  <meta property="og:image" content="https://sweeprvpn.com/og-setup.png">
+  <meta property="og:image:alt" content="SWEEPR VPN Standard WireGuard Router, NAS &amp; OS Setup Guides" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sweeprvpn.com/setup/macos-apple-silicon-vpn">
-  <meta name="twitter:title" content="macOS WireGuard Client — 2026 .conf Setup Guide | SWEEPR VPN" />
-  <meta name="twitter:description" content="Guide for macos wireguard client: verified 2026 10Gbps WireGuard setup (MTU 1380/1412/1380), encrypted DNS 10.64.0.1, and 30s Home Wi-Fi scanner." />
-  <meta name="twitter:image" content="https://sweeprvpn.com/og-image.png">
+  <meta name="twitter:title" content="macOS WireGuard Client &amp; .conf Setup | SWEEPR VPN" />
+  <meta name="twitter:description" content="Install SWEEPR VPN's ~7.6 MB macOS DMG installer or import native WireGuard .conf profiles on Apple Silicon M1–M4 Macs in under a minute." />
+  <meta name="twitter:image" content="https://sweeprvpn.com/og-setup.png">
 
   <!-- Schema Markup (TechArticle + SoftwareApplication + BreadcrumbList) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sweeprvpn.com/setup/macos-apple-silicon-vpn#article","headline":"macOS WireGuard VPN Setup | SWEEPR VPN","description":"Step-by-step macOS (Apple Silicon M1/M2/M3/M4 & Intel) WireGuard VPN setup guide (30 Seconds). Copy-paste .conf config, MTU 1380 settings, and 4ms 10Gbps RAM-only servers.","datePublished":"2026-10-21","dateModified":"2026-11-26","author":{"@type":"Organization","name":"SWEEPR VPN Engineering","description":"Independent UK Developer (SWEEPR VPN (UK Sole Trader))","url":"https://sweeprvpn.com/warrant-canary"},"publisher":{"@type":"Organization","name":"SWEEPR VPN (UK Sole Trader)","logo":{"@type":"ImageObject","url":"https://sweeprvpn.com/logo-emerald.svg"}},"mainEntityOfPage":"https://sweeprvpn.com/setup/macos-apple-silicon-vpn","reviewedBy":{"@type":"Organization","name":"SWEEPR Security Engineering Lab","url":"https://sweeprvpn.com/"},"image":"https://sweeprvpn.com/og-image.png"},{"@type":"SoftwareApplication","name":"SWEEPR VPN Pro","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux, iOS, Android, OpenWrt, GL.iNet, pfSense","offers":{"@type":"Offer","price":"74.99","priceCurrency":"GBP","description":"Annual Plan (£6.25/mo equivalent — Save 50%) with 14-Day Money-Back Guarantee"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"Router & Device Setup Guides","item":"https://sweeprvpn.com/setup"},{"@type":"ListItem","position":3,"name":"WireGuard VPN Setup for macOS (Apple Silicon M1/M2/M3/M4 & Intel)","item":"https://sweeprvpn.com/setup/macos-apple-silicon-vpn"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://sweeprvpn.com/setup/macos-apple-silicon-vpn#article","headline":"macOS WireGuard VPN Setup | SWEEPR VPN","description":"Step-by-step macOS (Apple Silicon M1/M2/M3/M4 & Intel) WireGuard VPN setup guide (30 Seconds). Copy-paste .conf config, MTU 1380 settings, and 10Gbps RAM-only servers.","datePublished":"2026-10-21","dateModified":"2026-11-26","author":{"@type":"Organization","name":"SWEEPR VPN Engineering","description":"Independent UK Developer (SWEEPR VPN (UK Sole Trader))","url":"https://sweeprvpn.com/warrant-canary"},"publisher":{"@type":"Organization","name":"SWEEPR VPN (UK Sole Trader)","logo":{"@type":"ImageObject","url":"https://sweeprvpn.com/logo-emerald.svg"}},"mainEntityOfPage":"https://sweeprvpn.com/setup/macos-apple-silicon-vpn","reviewedBy":{"@type":"Organization","name":"SWEEPR Security Engineering Lab","url":"https://sweeprvpn.com/"},"image":"https://sweeprvpn.com/og-setup.png"},{"@type":"SoftwareApplication","name":"SWEEPR VPN Pro","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux, iOS, Android, OpenWrt, GL.iNet, pfSense","offers":{"@type":"Offer","price":"74.99","priceCurrency":"GBP","description":"Annual Plan (£6.25/mo equivalent — Save 50%) with 14-Day Money-Back Guarantee"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"Router & Device Setup Guides","item":"https://sweeprvpn.com/setup"},{"@type":"ListItem","position":3,"name":"WireGuard VPN Setup for macOS (Apple Silicon M1/M2/M3/M4 & Intel)","item":"https://sweeprvpn.com/setup/macos-apple-silicon-vpn"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: dark)">
@@ -52,14 +52,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
-<body class="text-gray-800 bg-[#fafafa]">
+<body class="text-gray-800 bg-[#fafafa] overflow-x-hidden">
 
   <!-- Navigation -->
-  <nav class="glass-nav px-4 md:px-6 py-4 flex items-center justify-between sticky top-0 z-50">
-    <div class="flex items-center gap-3 md:gap-8">
-      <a href="/" class="flex items-center gap-3 text-inherit no-underline">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3.5 md:py-4 flex items-center justify-between gap-2 sticky top-0 z-50">
+    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+      <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline shrink-0">
         <div class="logo-box">S</div>
-        <span class="font-extrabold text-xl tracking-tight text-gray-900">SWEEPR <span class="text-emerald-600">VPN</span></span>
+        <span class="font-extrabold text-base sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">SWEEPR <span class="text-emerald-700">VPN</span></span>
       </a>
       <div class="hidden md:flex items-center gap-2">
         <a href="/#features" class="btn btn-ghost text-sm">Features</a>
@@ -120,12 +120,12 @@
     </div>
     <div class="flex gap-2 md:gap-3 items-center">
       <div id="currencySelectorMount"></div>
-      <a rel="nofollow" href="/login" class="btn btn-ghost text-sm">Login</a>
-      <a href="/download" class="btn btn-go gap-2 text-sm">
+      <a rel="nofollow" href="/login" class="hidden sm:inline-flex btn btn-ghost text-sm">Login</a>
+      <a href="/download" class="hidden md:inline-flex btn btn-go gap-2 text-sm">
         <span>Get SWEEPR VPN</span>
         <svg width="16" height="16" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
+      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] w-12 h-12 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
         <svg id="mobileNavIconOpen" width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileNavIconClose" width="20" height="20" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -143,7 +143,7 @@
         </a>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
         <div class="space-y-1.5">
           <a href="/tools/leak-test" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline">
             <div><div class="text-sm font-bold">Free IP, DNS &amp; WebRTC Leak Test</div><div class="text-xs text-gray-500">Check if your real IP is visible in 5 seconds</div></div>
@@ -156,12 +156,12 @@
         </div>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Comparisons &amp; Guides</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Comparisons &amp; Guides</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-600">&rarr;</span></a>
+          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-700">&rarr;</span></a>
         </div>
       </div>
       <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
@@ -179,7 +179,7 @@
 <article>
     <!-- Breadcrumb & Badge -->
     <div class="text-center mb-10">
-      <div class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full mb-3 border border-emerald-200">
+      <div class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-3 border border-emerald-200">
         2026 WireGuard Setup Guide • 30 Seconds
       </div>
       <h1 class="text-3xl md:text-5xl font-black text-gray-900 tracking-tight mb-4">
@@ -239,7 +239,7 @@
           <tbody class="divide-y divide-gray-100 text-gray-700">
             <tr><td class="p-3.5 font-semibold">MacBook Pro / Studio (M2–M4)</td><td class="p-3.5 font-bold text-emerald-800 bg-emerald-50/30">1.8+ Gbps (Thunderbolt NIC)</td><td class="p-3.5">320–480 Mbps</td></tr>
             <tr><td class="p-3.5 font-semibold">MacBook Air M1 / M2 / M3</td><td class="p-3.5 font-bold text-emerald-800 bg-emerald-50/30">940 Mbps @ &lt;3% CPU</td><td class="p-3.5">260 Mbps @ 28% CPU + heat</td></tr>
-            <tr><td class="p-3.5 font-semibold">Idle Memory Footprint</td><td class="p-3.5 font-bold text-emerald-800 bg-emerald-50/30">~18 MB native daemon</td><td class="p-3.5">380–650 MB Chromium helper</td></tr>
+            <tr><td class="p-3.5 font-semibold">Idle Memory Footprint</td><td class="p-3.5 font-bold text-emerald-800 bg-emerald-50/30">Low-overhead native daemon</td><td class="p-3.5">380–650 MB Chromium helper</td></tr>
           </tbody>
         </table>
       </div>
@@ -311,76 +311,92 @@ ifconfig utun4 | grep mtu</code></pre>
       <h2 class="text-lg font-bold text-gray-900 mb-4">Related Apple, Router &amp; Broadband References</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <a href="/setup/gl-inet-travel-router" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Hotel Companion</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Hotel Companion</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Beryl AX travel router</div>
         </a>
         <a href="/setup/linux-cli-wireguard" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Linux Dev Box</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Linux Dev Box</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Command-line WireGuard on Linux</div>
         </a>
         <a href="/setup/pfsense-opnsense-router" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Home Perimeter</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Home Perimeter</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">pfSense / OPNsense firewall setup</div>
         </a>
         <a href="/setup/steam-deck-vpn" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Valve Handheld</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Valve Handheld</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Steam Deck Wi-Fi protection</div>
         </a>
         <a href="/solutions/virgin-media-remote-dev-ssh" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Remote SSH</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Remote SSH</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Stabilizing Virgin Media connections</div>
         </a>
         <a href="/tools/smart-tv-tracking-check" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Living Room</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Living Room</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Check Smart-TV ACR leaks</div>
         </a>
         <a href="/tools/vpn-renewal-price-checker" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Billing Math</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Billing Math</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Compare renewal price hikes</div>
         </a>
         <a href="/solutions/brsk-better-net-uk-voip-teams-zoom-jitter" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Video Calls</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Video Calls</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Brsk Teams/Zoom jitter fix</div>
         </a>
         <a href="/solutions/comcast-xfinity-broadband-isp-throttling" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">North America</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">North America</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Encrypting traffic against Xfinity DPI shaping</div>
         </a>
         <a href="/solutions/community-fibre-london-wireguard-cgnat" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">CGNAT Fix</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">CGNAT Fix</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Community Fibre WireGuard &amp; CGNAT setup</div>
         </a>
         <a href="/solutions/o2-uk-mobile-tethering-uhd-streaming-buffering" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Personal Hotspot</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Personal Hotspot</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">O2 UK tethering optimization</div>
         </a>
         <a href="/solutions/rogers-ignite-canada-isp-throttling" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Canadian Cable</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Canadian Cable</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Rogers Ignite speed restoration</div>
         </a>
         <a href="/solutions/starlink-satellite-uk-isp-throttling" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Satellite Link</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Satellite Link</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Starlink terminal low-jitter tunneling</div>
         </a>
         <a href="/solutions/telstra-nbn-australia-gaming-packet-loss" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">APAC Broadband</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">APAC Broadband</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Telstra NBN ping stabilization</div>
         </a>
         <a href="/solutions/three-5g-home-broadband-uhd-streaming-buffering" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Cellular WAN</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Cellular WAN</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Three 5G broadband MTU tuning</div>
         </a>
         <a href="/solutions/toob-full-fibre-uk-voip-teams-zoom-jitter" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">Southern UK</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Southern UK</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">toob fibre conferencing quality</div>
         </a>
         <a href="/solutions/zen-internet-uk-isp-throttling" class="p-4 rounded-xl bg-white border border-gray-200 hover:border-emerald-400 transition-all no-underline group">
-          <div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">UK ISP Peering</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">UK ISP Peering</div>
           <div class="text-sm font-bold text-gray-900 group-hover:text-emerald-700">Zen Internet evening stability</div>
         </a>
       </div>
     </div>
 
+<aside class="my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 text-left" data-journey-intent="router_provisioning" aria-label="Recommended Next Step">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1.5">
+      <div class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+        <span class="rack-led" aria-hidden="true"></span>
+        <span>MACOS UNIVERSAL • M1/M2/M3/M4</span>
+      </div>
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900">Install the Notarized Universal macOS .dmg or Native .conf</h2>
+      <p class="text-sm text-gray-700 max-w-xl leading-relaxed">Download our signed Apple Silicon &amp; Intel desktop installer and run a 30-second local Wi-Fi device audit from Mac.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+      <a href="/download" class="btn btn-go min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Download macOS .dmg →</span></a>
+      <a href="/tools/whats-on-my-wifi" class="btn bg-white hover:bg-gray-50 border border-gray-300 text-gray-900 min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Identify LAN Devices</span></a>
+    </div>
+  </div>
+</aside>
 </article>
 </main>
 
@@ -402,5 +418,40 @@ ifconfig utun4 | grep mtu</code></pre>
     </div>
   </footer>
 
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
 </body>
 </html>

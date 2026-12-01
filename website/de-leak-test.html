@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kostenloser IP-, DNS- &amp; WebRTC-Leak-Test | SWEEPR VPN</title>
+  <title>IP-, DNS- &amp; WebRTC-Lecks prüfen | SWEEPR VPN</title>
   <meta name="description" content="Kostenloser IP-, DNS- &amp; WebRTC-Leak-Test (5 Sek.). Prüfen Sie Telekom-, Vodafone-DS-Lite- &amp; 1&amp;1-IPv6-Lecks ohne Anmeldung im Browser." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://sweeprvpn.com/de/tools/leak-test">
@@ -23,16 +23,16 @@
   <meta property="og:site_name" content="SWEEPR VPN">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://sweeprvpn.com/de/tools/leak-test">
-  <meta property="og:title" content="Kostenloser WebRTC-, IPv6- &amp; DNS-Leak-Test Online | SWEEPR VPN" />
+  <meta property="og:title" content="IP-, DNS- &amp; WebRTC-Lecks prüfen | SWEEPR VPN" />
   <meta property="og:description" content="Prüfen Sie in 5 Sekunden kostenlos, ob Ihre echte IP-Adresse, WebRTC oder DNS-Anfragen im Browser ungeschützt sind." />
-  <meta property="og:image" content="https://sweeprvpn.com/og-image.png">
-  <meta property="og:image:alt" content="SWEEPR VPN Kostenloser IP-, DNS- und WebRTC-Leak-Test">
+  <meta property="og:image" content="https://sweeprvpn.com/og-tools.png">
+  <meta property="og:image:alt" content="SWEEPR VPN Free Privacy &amp; Network Diagnostic Tools (Leak, Speed, ACR &amp; Wi-Fi)">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sweeprvpn.com/de/tools/leak-test">
-  <meta name="twitter:title" content="Kostenloser WebRTC-, IPv6- &amp; DNS-Leak-Test Online | SWEEPR VPN" />
+  <meta name="twitter:title" content="IP-, DNS- &amp; WebRTC-Lecks prüfen | SWEEPR VPN" />
   <meta name="twitter:description" content="Prüfen Sie in 5 Sekunden kostenlos, ob Ihre echte IP-Adresse, WebRTC oder DNS-Anfragen sichtbar sind." />
-  <meta name="twitter:image" content="https://sweeprvpn.com/og-image.png">
+  <meta name="twitter:image" content="https://sweeprvpn.com/og-tools.png">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://sweeprvpn.com/de/tools/leak-test#app","name":"SWEEPR Kostenloser IP-, DNS- & WebRTC-Leak-Test (Deutsch)","url":"https://sweeprvpn.com/de/tools/leak-test","inLanguage":"de","applicationCategory":"SecurityApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0.00","priceCurrency":"EUR","validFrom":"2026-01-01"},"description":"Kostenloser Browser-Sicherheitstest zur Erkennung von IPv4-, IPv6-, DNS- und WebRTC-STUN-Leaks auf Anschlüssen der Deutschen Telekom, Vodafone Kabel (DS-Lite), 1&1 und O2."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://sweeprvpn.com/de"},{"@type":"ListItem","position":2,"name":"IP & DNS Leak-Test","item":"https://sweeprvpn.com/de/tools/leak-test"}]}]}</script>
 
@@ -57,11 +57,11 @@
   </script>
 </head>
 <body class="text-gray-800 bg-[#fafafa] overflow-x-hidden">
-  <nav class="glass-nav px-4 md:px-6 py-4 flex items-center justify-between sticky top-0 z-50">
-    <div class="flex items-center gap-3 md:gap-8">
-      <a href="/de" class="flex items-center gap-3 text-inherit no-underline">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3.5 md:py-4 flex items-center justify-between gap-2 sticky top-0 z-50">
+    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+      <a href="/de" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline shrink-0">
         <div class="logo-box">S</div>
-        <span class="font-extrabold text-xl tracking-tight text-gray-900">SWEEPR <span class="text-emerald-600">VPN</span></span>
+        <span class="font-extrabold text-base sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">SWEEPR <span class="text-emerald-700">VPN</span></span>
       </a>
       <div class="hidden md:flex items-center gap-2">
         <a href="/public-wifi" class="btn btn-ghost text-sm">WLAN-Sicherheit</a>
@@ -69,9 +69,9 @@
       </div>
     </div>
     <div class="flex gap-2 md:gap-3 items-center">
-      <a href="/tools/leak-test" class="text-xs font-bold text-gray-500 hover:text-emerald-600 px-2">🇬🇧 EN</a>
-      <a href="/download" class="btn btn-go gap-2 text-sm"><span>SWEEPR VPN Laden</span></a>
-      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
+      <a href="/tools/leak-test" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center text-xs font-bold text-gray-600 hover:text-emerald-700 px-2">🇬🇧 EN</a>
+      <a href="/download" class="hidden md:inline-flex btn btn-go gap-2 text-sm"><span>SWEEPR VPN Laden</span></a>
+      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] w-12 h-12 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
         <svg id="mobileNavIconOpen" width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileNavIconClose" width="20" height="20" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -89,7 +89,7 @@
         </a>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
         <div class="space-y-1.5">
           <a href="/tools/leak-test" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline">
             <div><div class="text-sm font-bold">Free IP, DNS &amp; WebRTC Leak Test</div><div class="text-xs text-gray-500">Check if your real IP is visible in 5 seconds</div></div>
@@ -102,12 +102,12 @@
         </div>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Comparisons &amp; Guides</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Comparisons &amp; Guides</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-600">&rarr;</span></a>
+          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-700">&rarr;</span></a>
         </div>
       </div>
       <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
@@ -126,26 +126,26 @@
         🇩🇪 Kostenloser 5-Sekunden-Datenschutzcheck &bull; Keine Anmeldung erforderlich
       </span>
       <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-gray-900 mb-4">
-        IP-, DNS- &amp; WebRTC-Leak-Test Online
+        IP-, DNS- &amp; WebRTC-Lecks im Browser prüfen
       </h1>
       <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
-        Prüfen Sie sofort im Browser, ob Ihre öffentliche IPv4/IPv6-Adresse, Ihr Internetanbieter (Deutsche Telekom, Vodafone Kabel DS-Lite, 1&amp;1, O2) oder WebRTC-STUN-Anfragen unverschlüsselt sichtbar sind.
+        Prüfen Sie in 5 Sekunden ohne Anmeldung, ob Ihre öffentliche IPv4-/IPv6-Adresse, DNS-Abfragen oder WebRTC-STUN-Anfragen an Telekom-, Vodafone-DS-Lite- oder 1&amp;1-Anschlüssen sichtbar bleiben.
       </p>
     </div>
 
     <div class="glass-card p-6 sm:p-8 mb-8 bg-white border-2 border-emerald-500/70 rounded-3xl shadow-lg">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Sichtbare IP-Adresse</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Sichtbare IP-Adresse</div>
           <div id="deIp" class="text-lg font-black text-gray-900 font-mono">Prüfe...</div>
         </div>
         <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Erkannter Standort &amp; ISP</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Erkannter Standort &amp; ISP</div>
           <div id="deIsp" class="text-lg font-black text-gray-900">Prüfe...</div>
         </div>
         <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Frankfurt WireGuard-Gateway</div>
-          <div class="text-lg font-black text-emerald-700">DE-FRA-01 (16 ms)</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Frankfurt WireGuard-Gateway</div>
+          <div class="text-lg font-black text-emerald-700">DE-FRA-01 (Live-Check)</div>
         </div>
       </div>
 
@@ -191,30 +191,46 @@
       <div class="border-t border-gray-200 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-3 font-bold">
           <a href="/de" class="text-emerald-700 hover:underline">SWEEPR VPN (Deutsch)</a>
-          <span class="text-gray-300">|</span>
+          <span class="text-gray-500" aria-hidden="true">|</span>
           <a href="/de/pricing" class="text-emerald-700 hover:underline">Tarife &amp; 2,99 € Testmonat</a>
         </div>
         <div class="flex flex-wrap items-center gap-2 font-semibold text-gray-600">
           <span>Sprachen:</span>
-          <a href="/tools/leak-test" hreflang="en" class="hover:text-emerald-700 underline">EN</a>
-          <a href="/fr/tools/leak-test" hreflang="fr" class="hover:text-emerald-700 underline">FR</a>
-          <a href="/es/tools/leak-test" hreflang="es" class="hover:text-emerald-700 underline">ES</a>
-          <a href="/pt-br/tools/leak-test" hreflang="pt-BR" class="hover:text-emerald-700 underline">PT-BR</a>
-          <a href="/sv/tools/leak-test" hreflang="sv" class="hover:text-emerald-700 underline">SV</a>
+          <a href="/tools/leak-test" hreflang="en" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-800 no-underline">EN</a>
+          <a href="/fr/tools/leak-test" hreflang="fr" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-800 no-underline">FR</a>
+          <a href="/es/tools/leak-test" hreflang="es" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-800 no-underline">ES</a>
+          <a href="/pt-br/tools/leak-test" hreflang="pt-BR" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-800 no-underline">PT-BR</a>
+          <a href="/sv/tools/leak-test" hreflang="sv" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-800 no-underline">SV</a>
         </div>
       </div>
     </section>
-  </main>
+  <aside class="my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 text-left" data-journey-intent="tool_to_protection" aria-label="Recommended Next Step">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1.5">
+      <div class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+        <span class="rack-led" aria-hidden="true"></span>
+        <span>NÄCHSTER SCHRITT • LEAKS SCHLIESSEN</span>
+      </div>
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900">IP-, DNS- &amp; WebRTC-Lecks in 30 Sekunden dauerhaft beheben</h2>
+      <p class="text-sm text-gray-700 max-w-xl leading-relaxed">Installieren Sie die ~723 KB Windows-App oder exportieren Sie ein WireGuard-.conf-Profil für FRITZ!Box &amp; GL.iNet mit Festpreis.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+      <a href="/download" class="btn btn-go min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>SWEEPR VPN herunterladen →</span></a>
+      <a href="/de/pricing" class="btn bg-white hover:bg-gray-50 border border-gray-300 text-gray-900 min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Tarife ansehen (2,99 € Test)</span></a>
+    </div>
+  </div>
+</aside>
+</main>
 
   <footer class="border-t border-gray-200 py-8 text-center text-sm text-gray-500">
     <div class="max-w-4xl mx-auto px-6 flex flex-wrap justify-center gap-6 mb-4">
-      <a href="/tools/leak-test" class="hover:text-emerald-600">English</a>
+      <a href="/tools/leak-test" class="hover:text-emerald-700">English</a>
       <a href="/de/tools/leak-test" class="font-bold text-emerald-700">Deutsch</a>
-      <a href="/fr/tools/leak-test" class="hover:text-emerald-600">Français</a>
-      <a href="/es/tools/leak-test" class="hover:text-emerald-600">Español</a>
-      <a href="/pt-br/tools/leak-test" class="hover:text-emerald-600">Português (BR)</a>
-      <a href="/sv/tools/leak-test" class="hover:text-emerald-600">Svenska</a>
-      <a href="/public-wifi" class="hover:text-emerald-600">Public Wi-Fi Hub</a>
+      <a href="/fr/tools/leak-test" class="hover:text-emerald-700">Français</a>
+      <a href="/es/tools/leak-test" class="hover:text-emerald-700">Español</a>
+      <a href="/pt-br/tools/leak-test" class="hover:text-emerald-700">Português (BR)</a>
+      <a href="/sv/tools/leak-test" class="hover:text-emerald-700">Svenska</a>
+      <a href="/public-wifi" class="hover:text-emerald-700">Public Wi-Fi Hub</a>
     </div>
     <p>&copy; 2026 SWEEPR VPN (UK Sole Trader).</p>
     <div class="mt-3"><a href="https://www.google.com/preferences/source?q=sweeprvpn.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold no-underline transition-colors">&#9733; Google Preferred Sources</a></div>
@@ -230,5 +246,40 @@
       } catch {}
     });
   </script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free ISP Throttling Test (HTTP RTT &amp; Jitter Check) | SWEEPR VPN</title>
+  <title>Free ISP Throttling &amp; Jitter Speed Test | SWEEPR VPN</title>
   <meta name="description" content="Run a free 10-second ISP throttling test in your browser. Detect evening speed shaping on Virgin Media, BT, Sky, TalkTalk, Comcast, or Rogers instantly." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://sweeprvpn.com/tools/isp-throttling-test">
@@ -17,17 +17,17 @@
   <meta property="og:site_name" content="SWEEPR VPN">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://sweeprvpn.com/tools/isp-throttling-test">
-  <meta property="og:title" content="Free ISP Throttling Test (HTTP RTT &amp; Jitter Check) | SWEEPR VPN" />
+  <meta property="og:title" content="Free ISP Throttling &amp; Jitter Speed Test | SWEEPR VPN" />
   <meta property="og:description" content="Run a free 10-second ISP throttling test in your browser. Detect evening speed shaping on Virgin Media, BT, Sky, TalkTalk, Comcast, or Rogers instantly." />
-  <meta property="og:image" content="https://sweeprvpn.com/og-image.png">
-  <meta property="og:image:alt" content="SWEEPR VPN Free ISP Speed Slowdown Checker">
+  <meta property="og:image" content="https://sweeprvpn.com/og-tools.png">
+  <meta property="og:image:alt" content="SWEEPR VPN Free Privacy &amp; Network Diagnostic Tools (Leak, Speed, ACR &amp; Wi-Fi)">
 
   <!-- Twitter Meta -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sweeprvpn.com/tools/isp-throttling-test">
-  <meta name="twitter:title" content="Free ISP Throttling Test (HTTP RTT &amp; Jitter Check) | SWEEPR VPN" />
+  <meta name="twitter:title" content="Free ISP Throttling &amp; Jitter Speed Test | SWEEPR VPN" />
   <meta name="twitter:description" content="Run a free 10-second ISP throttling test in your browser. Detect evening speed shaping on Virgin Media, BT, Sky, TalkTalk, Comcast, or Rogers instantly." />
-  <meta name="twitter:image" content="https://sweeprvpn.com/og-image.png">
+  <meta name="twitter:image" content="https://sweeprvpn.com/og-tools.png">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://sweeprvpn.com/tools/isp-throttling-test#app","name":"SWEEPR Free ISP Throttling Test & Speed Checker","url":"https://sweeprvpn.com/tools/isp-throttling-test","applicationCategory":"UtilitiesApplication","operatingSystem":"All (Browser-based)","offers":{"@type":"Offer","price":"0.00","priceCurrency":"GBP"},"description":"Free interactive browser ISP throttling test that measures ping, jitter, and streaming responsiveness to detect peak-hour broadband shaping on BT, Virgin Media, Sky, TalkTalk, Comcast, or Rogers."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"ISP Throttling Test","item":"https://sweeprvpn.com/tools/isp-throttling-test"}]}]}</script>
@@ -56,11 +56,11 @@
 <body class="text-gray-800 overflow-x-hidden">
 
   <!-- Navigation -->
-  <nav class="glass-nav px-4 md:px-6 py-4 flex items-center justify-between">
-    <div class="flex items-center gap-3 md:gap-8">
-      <a href="/" class="flex items-center gap-3 text-inherit no-underline">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3.5 md:py-4 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+      <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline shrink-0">
         <div class="logo-box">S</div>
-        <span class="font-extrabold text-xl tracking-tight text-gray-900">SWEEPR <span class="text-emerald-600">VPN</span></span>
+        <span class="font-extrabold text-base sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">SWEEPR <span class="text-emerald-700">VPN</span></span>
       </a>
       <div class="hidden md:flex items-center gap-2">
         <a href="/#features" class="btn btn-ghost text-sm">Features</a>
@@ -129,7 +129,7 @@
     </div>
     <div class="flex gap-2 md:gap-3 items-center">
       <div class="relative inline-block text-left" id="langDropdownContainer">
-        <button type="button" id="langDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer font-medium text-gray-700 hover:text-emerald-600 transition-colors" aria-expanded="false" aria-label="Select Language">
+        <button type="button" id="langDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer font-medium text-gray-700 hover:text-emerald-700 transition-colors" aria-expanded="false" aria-label="Select Language">
           <span class="text-base" id="currentLangFlag">🇬🇧</span>
           <span class="text-xs font-bold tracking-wide" id="currentLangCode">EN</span>
           <svg width="12" height="12" id="langDropdownChevron" class="w-3 h-3 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -157,12 +157,12 @@
           </div>
         </div>
       </div>
-      <a rel="nofollow" href="/login" class="btn btn-ghost text-sm">Login</a>
+      <a rel="nofollow" href="/login" class="hidden sm:inline-flex btn btn-ghost text-sm">Login</a>
       <a href="/download" class="hidden md:inline-flex btn btn-go gap-2">
         <span>Get SWEEPR VPN</span>
         <svg width="16" height="16" class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
+      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] w-12 h-12 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
         <svg id="mobileNavIconOpen" width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileNavIconClose" width="20" height="20" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -180,7 +180,7 @@
         </a>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
         <div class="space-y-1.5">
           <a href="/tools/leak-test" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline">
             <div><div class="text-sm font-bold">Free IP, DNS &amp; WebRTC Leak Test</div><div class="text-xs text-gray-500">Check if your real IP is visible in 5 seconds</div></div>
@@ -193,12 +193,12 @@
         </div>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Comparisons &amp; Guides</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Comparisons &amp; Guides</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-600">&rarr;</span></a>
+          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-700">&rarr;</span></a>
         </div>
       </div>
       <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
@@ -218,13 +218,13 @@
         <span>BENCH // ISP THROTTLING & RTT JITTER PROBE</span>
       </div>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums">
-        <span>LONDON IXP: <strong data-live-proof="london-latency" class="text-emerald-400">4ms</strong></span><span>ENGINE: <strong>5-SAMPLE HTTP RTT PROBE</strong></span>
+        <span data-live-proof-row>LONDON IXP: <strong data-live-proof="london-latency" class="text-emerald-700">Live check</strong></span><span>ENGINE: <strong>5-SAMPLE HTTP RTT PROBE</strong></span>
       </div>
     </div>
     <!-- Answer-First Header Block -->
     <div class="text-center max-w-3xl mx-auto mb-10">
       <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3">
-        Free 5-Sample HTTP RTT &amp; Jitter Probe &bull; Zero Signup &bull; <span data-live-proof="london-latency">4ms</span> London IXP
+        Free 5-Sample HTTP RTT &amp; Jitter Probe &bull; Zero Signup &bull; <span data-live-proof="london-latency">Live check</span> London IXP
       </span>
       <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-gray-900 mb-4">
         Free ISP Throttling Test &amp; Speed Checker
@@ -256,30 +256,30 @@
           </div>
         </div>
         <button type="button" onclick="runThrottlingProbe()" id="runProbeBtn" class="btn bg-white border border-gray-200 hover:border-emerald-400 text-sm font-bold shrink-0 gap-2">
-          <svg width="16" height="16" class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <svg width="16" height="16" class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           <span>Run Speed Probe Again</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
         <div class="bg-white/90 border border-gray-100 rounded-2xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Average Response Ping</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Average Response Ping</div>
           <div id="metricPing" class="text-2xl font-bold font-mono tabular-nums text-gray-900">-- ms</div>
-          <div id="metricPingNote" class="text-xs font-semibold text-emerald-600 mt-1">Measuring 5 samples...</div>
+          <div id="metricPingNote" class="text-xs font-semibold text-emerald-700 mt-1">Measuring 5 samples...</div>
         </div>
         <div class="bg-white/90 border border-gray-100 rounded-2xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Connection Jitter</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Connection Jitter</div>
           <div id="metricJitter" class="text-2xl font-bold font-mono tabular-nums text-gray-900">-- ms</div>
-          <div id="metricJitterNote" class="text-xs font-semibold text-gray-500 mt-1">Streaming stability</div>
+          <div id="metricJitterNote" class="text-xs font-semibold text-gray-600 mt-1">Streaming stability</div>
         </div>
         <div class="bg-white/90 border border-gray-100 rounded-2xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Route Status</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">Route Status</div>
           <div id="metricVisibility" class="text-xl font-bold tabular-nums text-gray-800">Checking...</div>
-          <div id="metricVisibilityNote" class="text-xs font-semibold text-gray-500 mt-1">Inspecting tunnel egress</div>
+          <div id="metricVisibilityNote" class="text-xs font-semibold text-gray-600 mt-1">Inspecting tunnel egress</div>
         </div>
         <div class="bg-white/90 border border-gray-100 rounded-2xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">1-Click Speed Boost</div>
-          <div class="text-xl font-bold text-emerald-600">Available</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">1-Click Speed Boost</div>
+          <div class="text-xl font-bold text-emerald-700">Available</div>
           <div class="text-xs font-semibold text-emerald-700 mt-1">Stop ISP traffic shaping</div>
         </div>
       </div>
@@ -324,14 +324,14 @@
       <div class="mb-4">
         <span class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-2">Quick-Select Your Broadband Provider (1-Click Chips)</span>
         <div class="flex flex-wrap gap-1.5" id="ispQuickChipBar" role="group" aria-label="Quick select internet provider">
-          <button type="button" onclick="selectWebIspChip('Virgin Media (UK)', this)" class="isp-chip px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">Virgin Media</button>
-          <button type="button" onclick="selectWebIspChip('BT / EE Broadband (UK)', this)" class="isp-chip px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">BT / EE</button>
-          <button type="button" onclick="selectWebIspChip('Sky Broadband (UK)', this)" class="isp-chip px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">Sky</button>
-          <button type="button" onclick="selectWebIspChip('TalkTalk / Vodafone (UK)', this)" class="isp-chip px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">TalkTalk / Vodafone</button>
-          <button type="button" onclick="selectWebIspChip('Spectrum', this)" class="isp-chip px-3 py-1.5 rounded-lg border border-emerald-500 bg-emerald-50 text-xs font-extrabold text-emerald-800 cursor-pointer transition-all">Spectrum</button>
-          <button type="button" onclick="selectWebIspChip('Comcast Xfinity', this)" class="isp-chip px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">Xfinity</button>
-          <button type="button" onclick="selectWebIspChip('AT&T Fiber', this)" class="isp-chip px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">AT&amp;T Fiber</button>
-          <button type="button" onclick="selectWebIspChip('Rogers / Bell (CA)', this)" class="isp-chip px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">Rogers / Bell</button>
+          <button type="button" onclick="selectWebIspChip('Virgin Media (UK)', this)" class="isp-chip min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">Virgin Media</button>
+          <button type="button" onclick="selectWebIspChip('BT / EE Broadband (UK)', this)" class="isp-chip min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">BT / EE</button>
+          <button type="button" onclick="selectWebIspChip('Sky Broadband (UK)', this)" class="isp-chip min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">Sky</button>
+          <button type="button" onclick="selectWebIspChip('TalkTalk / Vodafone (UK)', this)" class="isp-chip min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">TalkTalk / Vodafone</button>
+          <button type="button" onclick="selectWebIspChip('Spectrum', this)" class="isp-chip min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-emerald-500 bg-emerald-50 text-xs font-extrabold text-emerald-800 cursor-pointer transition-all">Spectrum</button>
+          <button type="button" onclick="selectWebIspChip('Comcast Xfinity', this)" class="isp-chip min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">Xfinity</button>
+          <button type="button" onclick="selectWebIspChip('AT&T Fiber', this)" class="isp-chip min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">AT&amp;T Fiber</button>
+          <button type="button" onclick="selectWebIspChip('Rogers / Bell (CA)', this)" class="isp-chip min-w-[48px] min-h-[48px] inline-flex items-center justify-center px-3 py-2 rounded-lg border border-gray-300 bg-white hover:border-emerald-500 text-xs font-bold text-gray-700 cursor-pointer transition-all">Rogers / Bell</button>
         </div>
       </div>
 
@@ -456,7 +456,7 @@
         </div>
         <div class="bg-white/90 border border-gray-100 rounded-xl p-4">
           <h3 class="font-bold text-gray-900 text-sm mb-1">2. CGNAT &amp; UDP Queue Starvation</h3>
-          <p>Broadband and 5G providers using Carrier-Grade NAT (<code>100.64.x.x</code>) deprioritize high-packet-rate UDP gaming and WebRTC calls. Tunneling over SWEEPR VPN's <code>4ms UK-LON-01</code> or <code>8ms NL-AMS-01</code> nodes avoids retail CGNAT queue starvation.</p>
+          <p>Broadband and 5G providers using Carrier-Grade NAT (<code>100.64.x.x</code>) deprioritize high-packet-rate UDP gaming and WebRTC calls. Tunneling over SWEEPR VPN's <code>UK-LON-01</code> or <code>NL-AMS-01</code> 10 Gbps nodes avoids retail CGNAT queue starvation.</p>
         </div>
         <div class="bg-white/90 border border-gray-100 rounded-xl p-4">
           <h3 class="font-bold text-gray-900 text-sm mb-1">3. Calibrated MTU (1420 / 1412 / 1380)</h3>
@@ -486,7 +486,7 @@
       <h2 class="text-2xl font-bold text-gray-900">ISP Throttling &amp; Speed Shaping FAQ</h2>
       <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
         <div class="p-4 rounded-xl bg-gray-50 border border-gray-200"><h3 class="font-bold text-gray-900 mb-1">How do ISPs detect and throttle 4K streams?</h3><p>Broadband providers inspect unencrypted DNS lookups, TLS SNI hostnames, and high-bitrate UDP signatures during 18:00–23:00 peak hours to deprioritize video, P2P, and gaming flows.</p></div>
-        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200"><h3 class="font-bold text-gray-900 mb-1">Does WireGuard stop ISP bandwidth shaping?</h3><p>When all DNS queries and payloads travel inside an encrypted WireGuard interface with <code>fq_codel</code> pacing and Stealth UDP 443 fallback, your ISP sees only opaque UDP packets.</p></div>
+        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200"><h3 class="font-bold text-gray-900 mb-1">Does WireGuard stop ISP bandwidth shaping?</h3><p>When all DNS queries and payloads travel inside an encrypted WireGuard interface with <code>fq_codel</code> pacing and alternate UDP 443 fallback, your ISP sees only opaque UDP packets.</p></div>
         <div class="p-4 rounded-xl bg-gray-50 border border-gray-200"><h3 class="font-bold text-gray-900 mb-1">How does this ISP throttling test compare unencrypted vs VPN speeds?</h3><p>Compare your ping and throughput first on raw broadband and again immediately after connecting to SWEEPR VPN — a jitter drop proves middlebox DPI prioritization was active.</p></div>
         <div class="p-4 rounded-xl bg-gray-50 border border-gray-200"><h3 class="font-bold text-gray-900 mb-1">Which MTU stops bufferbloat during uploads?</h3><p>Set <code>MTU = 1412</code> on PPPoE fibre (BT/Sky/Plusnet), <code>1420</code> on DOCSIS/DHCP cable (Virgin Media), or <code>1380</code> on 5G/Starlink CGNAT.</p></div>
       </div>
@@ -532,7 +532,7 @@
         </a>
       </div>
       <div class="mt-3 pt-3 border-t border-gray-100 flex flex-wrap gap-3 text-xs font-bold">
-        <span class="text-gray-500">More Free Tools:</span>
+        <span class="text-gray-500">More Free Tools:</span> <a href="/tools" class="text-emerald-700 hover:underline">All 5 Free Tools Hub</a>
         <a href="/tools/smart-tv-tracking-check" class="text-emerald-700 hover:underline">Smart-TV ACR Tracker Checker</a>
         <a href="/tools/whats-on-my-wifi" class="text-emerald-700 hover:underline">What's on My Wi-Fi?</a>
         <a href="/tools/vpn-renewal-price-checker" class="text-emerald-700 hover:underline">VPN Renewal Price Calculator</a>
@@ -547,7 +547,23 @@
       <a href="/pt-br/tools/leak-test" class="text-emerald-700 font-semibold hover:underline mx-1">Portugu&ecirc;s</a> ·
       <a href="/sv/tools/leak-test" class="text-emerald-700 font-semibold hover:underline mx-1">Svenska</a>
     </div>
-  </main>
+  <aside class="my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 text-left" data-journey-intent="tool_to_protection" aria-label="Recommended Next Step">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1.5">
+      <div class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+        <span class="rack-led" aria-hidden="true"></span>
+        <span>STOP EVENING SHAPING • UDP 443</span>
+      </div>
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900">Bypass Broadband Video &amp; Gaming Throttling With Encrypted WireGuard</h2>
+      <p class="text-sm text-gray-700 max-w-xl leading-relaxed">Hide SNI hostnames and DNS lookups from ISP middleboxes across 8 bare-metal 10 Gbps locations with zero renewal hikes.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+      <a href="/order?plan=monthly&offer=intro" class="btn btn-go min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Start £1.99 1st-Month Test →</span></a>
+      <a href="/download" class="btn bg-white hover:bg-gray-50 border border-gray-300 text-gray-900 min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Download Desktop Client</span></a>
+    </div>
+  </div>
+</aside>
+</main>
 
     <section id="sweepr-share-diagnostic-badge" class="max-w-5xl mx-auto px-6 pb-8">
       <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -556,39 +572,39 @@
           <p class="text-xs text-slate-300 m-0">Sharing a router setup guide on Reddit, GitHub, or a broadband forum? Copy a 1-click verification link or HTML badge:</p>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
-          <button type="button" onclick="window.sweeprSpringCopy(this, 'https://sweeprvpn.com/tools/isp-throttling-test', 'Copied Link!')" class="copy-spring-btn px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition-all cursor-pointer">
+          <button type="button" onclick="window.sweeprSpringCopy(this, 'https://sweeprvpn.com/tools/isp-throttling-test', 'Copied Link!')" class="copy-spring-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition-all cursor-pointer">
           <span class="copy-icon-stack" aria-hidden="true">
             <svg height="12" class="icon-copy w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             <svg height="12" class="icon-check w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
           </span>
           <span class="copy-btn-label">Copy Tool URL</span>
         </button>
-          <button type="button" onclick="window.sweeprSpringCopy(this, '<a href=\'https://sweeprvpn.com/tools/isp-throttling-test\' target=\'_blank\' rel=\'noopener\'>Free ISP Speed Slowdown & Throttling Checker — Verified by SWEEPR VPN</a>', 'Copied HTML!')" class="copy-spring-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-bold text-xs transition-all cursor-pointer">
+          <button type="button" onclick="window.sweeprSpringCopy(this, '<a href=\'https://sweeprvpn.com/tools/isp-throttling-test\' target=\'_blank\' rel=\'noopener\'>Free ISP Speed Slowdown & Throttling Checker — Verified by SWEEPR VPN</a>', 'Copied HTML!')" class="copy-spring-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-bold text-xs transition-all cursor-pointer">
           <span class="copy-icon-stack" aria-hidden="true">
             <svg height="12" class="icon-copy w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             <svg height="12" class="icon-check w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
           </span>
           <span class="copy-btn-label">&lt;/&gt; Copy HTML Embed Badge</span>
         </button>
-          <a href="/smart-tv-acr-blocklist.txt" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs no-underline"><svg height="12" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>Smart-TV ACR Blocklist (.txt)</span></a>
+          <a href="/smart-tv-acr-blocklist.txt" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs no-underline"><svg height="12" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>Smart-TV ACR Blocklist (.txt)</span></a>
         </div>
       </div>
     </section>
   <footer class="mt-auto py-8 text-center text-gray-500 text-sm border-t border-gray-100">
     <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-center gap-x-5 gap-y-2 mb-4 text-xs font-medium">
-      <a href="/solutions" class="hover:text-emerald-600 transition-colors">ISP Solutions</a>
-      <a href="/setup" class="hover:text-emerald-600 transition-colors">Router Setup</a>
-      <a href="/guides" class="hover:text-emerald-600 transition-colors">Privacy Guides</a>
-      <a href="/vs" class="hover:text-emerald-600 transition-colors">VPN Comparisons</a>
-      <a href="/pricing" class="hover:text-emerald-600 transition-colors">Pricing</a>
-      <a href="/download" class="hover:text-emerald-600 transition-colors">Download</a>
-      <a href="/tools/leak-test" class="hover:text-emerald-600 transition-colors">Leak Test</a>
-      <a href="/tools/isp-throttling-test" class="hover:text-emerald-600 transition-colors">ISP Speed Test</a>
-      <a href="/faq" class="hover:text-emerald-600 transition-colors">Technical FAQ</a>
-      <a href="/ai-info" class="hover:text-emerald-600 transition-colors">Brand Fact Sheet</a>
-      <a href="/privacy" class="hover:text-emerald-600 transition-colors">Privacy Policy</a>
-      <a href="/refund" class="hover:text-emerald-600 transition-colors">Refund Policy</a>
-      <a href="/terms" class="hover:text-emerald-600 transition-colors">Terms of Service</a>
+      <a href="/solutions" class="hover:text-emerald-700 transition-colors">ISP Solutions</a>
+      <a href="/setup" class="hover:text-emerald-700 transition-colors">Router Setup</a>
+      <a href="/guides" class="hover:text-emerald-700 transition-colors">Privacy Guides</a>
+      <a href="/vs" class="hover:text-emerald-700 transition-colors">VPN Comparisons</a>
+      <a href="/pricing" class="hover:text-emerald-700 transition-colors">Pricing</a>
+      <a href="/download" class="hover:text-emerald-700 transition-colors">Download</a>
+      <a href="/tools/leak-test" class="hover:text-emerald-700 transition-colors">Leak Test</a>
+      <a href="/tools/isp-throttling-test" class="hover:text-emerald-700 transition-colors">ISP Speed Test</a>
+      <a href="/faq" class="hover:text-emerald-700 transition-colors">Technical FAQ</a>
+      <a href="/ai-info" class="hover:text-emerald-700 transition-colors">Brand Fact Sheet</a>
+      <a href="/privacy" class="hover:text-emerald-700 transition-colors">Privacy Policy</a>
+      <a href="/refund" class="hover:text-emerald-700 transition-colors">Refund Policy</a>
+      <a href="/terms" class="hover:text-emerald-700 transition-colors">Terms of Service</a>
     </div>
     <div class="mb-3">
       <a href="https://www.google.com/preferences/source?q=sweeprvpn.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold no-underline transition-colors">&#9733; Add SWEEPR VPN to Google Preferred Sources</a>
@@ -652,14 +668,14 @@
       if (visEl && visNote) {
         if (isEncrypted) {
           visEl.textContent = 'Encrypted Tunnel';
-          visEl.className = 'text-xl font-bold tabular-nums text-emerald-600';
+          visEl.className = 'text-xl font-bold tabular-nums text-emerald-700';
           visNote.textContent = 'SWEEPR WireGuard route active';
           visNote.className = 'text-xs font-semibold text-emerald-700 mt-1';
         } else {
           visEl.textContent = 'Direct ISP Route';
-          visEl.className = 'text-xl font-bold tabular-nums text-amber-600';
+          visEl.className = 'text-xl font-bold tabular-nums text-amber-800';
           visNote.textContent = 'Not routed via SWEEPR VPN';
-          visNote.className = 'text-xs font-semibold text-amber-600 mt-1';
+          visNote.className = 'text-xs font-semibold text-amber-800 mt-1';
         }
       }
 
@@ -749,5 +765,40 @@
       runThrottlingProbe();
     });
   </script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
 </body>
 </html>

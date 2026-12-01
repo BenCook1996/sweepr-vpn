@@ -24,11 +24,11 @@
   Most consumer VPNs spend 80% of their revenue on celebrity YouTube sponsorships and dark-pattern renewal traps. We built **[Brand] VPN** specifically for engineers, homelabbers, and privacy purists who just want clean packet routing:
 
   * **Native WireGuard & OpenVPN `.conf` Generator:** Drop directly into GL.iNet routers, pfSense, OPNsense, or Linux CLI (`wg-quick`) in 15 seconds.
-  * **10Gbps RAM-Only Servers:** Diskless infrastructure — nothing can be written to disk.
+  * **10Gbps Volatile-tmpfs Servers:** Peer state held strictly in RAM (`/run/sweepr`) — zero traffic logs written to disk.
   * **Zero Renewal Price Hikes:** £1.99/mo (2-yr) or £2.99/mo (1-yr), locked in permanently.
   * **Optional Anonymous Signup:** Generate an account ID with zero email required.
 
-  We're leaving comments open on this ad. Test our free IP/DNS/WebRTC Leak Checker or grab a 30-day risk-free pass here: [UTM Link]
+  We're leaving comments open on this ad. Test our free IP/DNS/WebRTC Leak Checker or grab a 14-day risk-free pass here: [UTM Link]
   ```
 
 ### Template 2: Exact-Match Search Ad (Google / Microsoft / DuckDuckGo Ads)
@@ -38,7 +38,7 @@
 - **Headline 2 (30 chars):** `Native .conf & Port Forwarding`
 - **Headline 3 (30 chars):** `£1.99/Mo — No Renewal Hikes`
 - **Description 1 (90 chars):** `Stop peak-hour ISP throttling & packet loss. 10Gbps RAM-only servers. Setup in 30 seconds.`
-- **Description 2 (90 chars):** `Works natively on Windows, Mac, iOS, Android, Linux & GL.iNet routers. 30-Day Refund Guarantee.`
+- **Description 2 (90 chars):** `Works natively on Windows, Mac, iOS, Android, Linux & GL.iNet routers. 14-Day Refund Guarantee.`
 
 ### Template 3: Pre-Lander Retargeting / Push Notification Ad
 - **Title (30 chars):** `ISP DNS Exposure Detected`

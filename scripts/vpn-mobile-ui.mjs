@@ -579,13 +579,13 @@ const VPN_ANDROID_HTML = `<!DOCTYPE html>
 
       <!-- 2-Column Speed & Ping Bar -->
       <div class="c3-metrics-row">
-        <div class="c3-metric-box" style="cursor:pointer" onclick="toggleStealthMode()" title="Tap to switch between 10 Gbps WG and Stealth UDP-443 (Campus/eduroam/Hotel)">
+        <div class="c3-metric-box" style="cursor:pointer" onclick="toggleStealthMode()" title="Tap to switch between 10 Gbps WG and Alternate UDP-443 (Campus/eduroam/Hotel)">
           <span style="color:var(--muted)">Tunnel</span>
           <span id="tunnelMetric" class="mono" style="color:var(--accent-fg)">10 Gbps WG</span>
         </div>
         <div class="c3-metric-box">
           <span style="color:var(--muted)">Ping</span>
-          <span id="pingMetric" class="mono" style="color:var(--accent-fg)">11 ms</span>
+          <span id="pingMetric" class="mono" style="color:var(--accent-fg)">Live check</span>
         </div>
       </div>
     </div>
@@ -1163,8 +1163,8 @@ function toggleStealthMode() {
   stealthMode = !stealthMode;
   localStorage.setItem('sweepr_stealth_443', stealthMode ? '1' : '0');
   const el = document.getElementById('tunnelMetric');
-  if (el) el.textContent = stealthMode ? 'Stealth 443' : '10 Gbps WG';
-  showToast(stealthMode ? 'Stealth UDP-443 Enabled (Campus/eduroam/Hotel)' : 'Standard 10 Gbps WireGuard Active');
+  if (el) el.textContent = stealthMode ? 'UDP 443' : '10 Gbps WG';
+  showToast(stealthMode ? 'Alternate WireGuard UDP-443 Enabled (Campus/eduroam/Hotel)' : 'Standard 10 Gbps WireGuard Active');
 }
 async function runInAppLeakCheck() {
   const out = document.getElementById('inAppDiagOut');
@@ -1236,7 +1236,7 @@ async function exportRouterWgConf() {
 
 (function init() {
   if (stealthMode && document.getElementById('tunnelMetric')) {
-    document.getElementById('tunnelMetric').textContent = 'Stealth 443';
+    document.getElementById('tunnelMetric').textContent = 'UDP 443';
   }
   const savedTheme = localStorage.getItem('sweepr_vpn_theme') || 'light';
   applyTheme(savedTheme);

@@ -1,9 +1,9 @@
 # SWEEPR VPN & SWEEPR Wi-Fi Radar (sweeprvpn.com)
 
-> SWEEPR VPN is an ultra-lightweight (~723 KB Windows installer), fast, and easy-to-use 10Gbps WireGuard VPN and Free 30-Second Home Wi-Fi Scanner for Windows 10/11, macOS, Android, Linux WireGuard CLI/routers, and iOS/iPadOS WireGuard profiles (native iOS App Store client pre-launch). Built and maintained independently in the UK by SWEEPR VPN (UK Sole Trader), it combines 1-click 10Gbps private browsing with a free 30-second Home Wi-Fi & Speed Scanner and a Smart-TV ACR spy blocker.
+> SWEEPR VPN is a compact (~723 KB Windows C#/WebView2 installer), fast, and easy-to-use 10Gbps WireGuard VPN and Free 30-Second Home Wi-Fi Scanner for Windows 10/11, macOS, Android, Linux WireGuard CLI/routers, and iOS/iPadOS WireGuard profiles (native iOS App Store client pre-launch). Built and maintained independently in the UK by SWEEPR VPN (UK Sole Trader), it combines 1-click 10Gbps private browsing with a free 30-second Home Wi-Fi & Speed Scanner and a Smart-TV ACR spy blocker.
 
 ## Core Capabilities & Technical Differentiators
-- **1-Click Private Browsing & Streaming Speed Booster**: Eliminates ISP evening traffic shaping (Virgin Media, BT, Sky, TalkTalk, Vodafone, Eduroam) on 4K streaming, gaming, and remote SSH/Docker workflows. Strict zero-logs policy on diskless RAM-only 10Gbps servers.
+- **1-Click Private Browsing & Streaming Speed Booster**: Eliminates ISP evening traffic shaping (Virgin Media, BT, Sky, TalkTalk, Vodafone, Eduroam) on 4K streaming, gaming, and remote SSH/Docker workflows. Strict zero-traffic-log policy across 8 bare-metal 10Gbps servers with volatile tmpfs peer state (`/run/sweepr`, 8h TTL).
 - **Free 30-Second Home Wi-Fi & Speed Scanner**: Scans your local subnet in 30 seconds to discover all 15–30+ connected household devices, flag unknown intruders, audit router security vulnerabilities, and detect ISP DNS hijacking.
 - **SWEEPR Wi-Fi Radar & Smart-TV Shield (Add-On)**:
   - Instant on-screen alerts whenever an unknown device joins your home Wi-Fi network.
@@ -40,7 +40,7 @@
 - [How to Fix Eduroam Campus Wi-Fi Low-Latency Gaming &amp; Packet Loss (AS786 (Jisc Janet))](https://sweeprvpn.com/solutions/eduroam-campus-wifi-gaming-packet-loss)
 - [How to Fix Microsoft Teams, Zoom & VoIP Jitter on EE 5G & Home Router UK Using Low-Latency WireGuard](https://sweeprvpn.com/solutions/ee-5g-mobile-hotspot-voip-teams-zoom-jitter)
 - [How to Fix Gigaclear Rural Full Fibre UK Gaming Packet Loss, High Ping & Rubberbanding](https://sweeprvpn.com/solutions/gigaclear-rural-fibre-gaming-packet-loss)
-- [Hotel Wi-Fi WireGuard Guide (Premier Inn, Travelodge, Hilton): Captive Portals &amp; Stealth UDP 443](https://sweeprvpn.com/solutions/hotel-captive-portal-wifi-wireguard)
+- [Hotel Wi-Fi WireGuard Guide (Premier Inn, Travelodge, Hilton): Captive Portals &amp; Alternate UDP 443](https://sweeprvpn.com/solutions/hotel-captive-portal-wifi-wireguard)
 - [Fix Dropping SSH, Kubernetes & Git Sessions on UK Train Wi-Fi (LNER, GWR, Avanti) With Persistent WireGuard](https://sweeprvpn.com/solutions/national-rail-train-wifi-remote-dev-ssh)
 - [How to Fix Microsoft Teams, Zoom & VoIP Jitter on NHS & Hospital Guest Wi-Fi Using Low-Latency WireGuard](https://sweeprvpn.com/solutions/nhs-guest-wifi-voip-teams-zoom-jitter)
 - [Eliminate O2 UK 5G & Mobile Tethering 4K UHD Streaming Buffering & CDN Throttling](https://sweeprvpn.com/solutions/o2-uk-mobile-tethering-uhd-streaming-buffering)

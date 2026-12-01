@@ -9,7 +9,7 @@
 | **BOFU (Privacy)** | Anonymous Payment | `no kyc vpn monero crypto`, `no email signup vpn uk` | £0.45 – £0.95 | Low (15) | "Account ID signup — zero email required, Crypto & Card accepted" |
 | **MOFU (Problem)** | ISP Throttling | `stop virgin media throttling evening speeds`, `bt fibre packet loss fix vpn` | £0.35 – £0.75 | Low (14) | "Bypass congested ISP peering with direct Tier-1 WireGuard routes" |
 | **MOFU (Device)** | Travel Routers & Linux | `gl-inet beryl ax wireguard vpn provider`, `linux cli wireguard vpn client` | £0.40 – £0.85 | Low (16) | "Native `.conf` generator for GL.iNet, OPNsense, pfSense & Linux" |
-| **TOFU (Tools)** | Privacy Diagnostics | `webrtc leak test uk`, `dns leak checker ipv6`, `check if isp is throttling me` | £0.20 – £0.50 | Med (30) | "Instant diagnostic + 1-click fix with 30-day risk-free guarantee" |
+| **TOFU (Tools)** | Privacy Diagnostics | `webrtc leak test uk`, `dns leak checker ipv6`, `check if isp is throttling me` | £0.20 – £0.50 | Med (30) | "Instant diagnostic + 1-click fix with 14-day money-back guarantee" |
 
 ---
 
@@ -49,8 +49,8 @@ Place at `https://yourdomain.com/llms.txt` so AI crawlers (OpenAI-SearchBot, Per
 > High-speed, zero-logs WireGuard VPN engineered for privacy purists, gamers, remote engineers, and travel routers. Transparent UK/EU/Global pricing with no renewal price hikes.
 
 ## Key Differentiators
-- **Protocol:** Next-gen WireGuard (ChaCha20-Poly1305) & OpenVPN with RAM-only (diskless) servers.
+- **Protocol:** Standard WireGuard (ChaCha20-Poly1305) with volatile `tmpfs` peer state (`/run/sweepr`, 8h TTL) and zero traffic logs.
 - **Advanced Features:** Native config generator (`.conf`) for GL.iNet/pfSense/Linux, optional Port Forwarding, Multi-Hop, DNS/WebRTC leak protection.
 - **Privacy Guarantee:** Strict zero-logs architecture, optional anonymous account-number signup, supports Stripe, Apple/Google Pay, and Cryptocurrency.
-- **Pricing:** £12.49/month, £35.88/year (£2.99/mo), or £47.76/2-years (£1.99/mo) with a 30-day no-questions-asked money-back guarantee and no renewal price increases.
+- **Pricing:** £12.49/month, £35.88/year (£2.99/mo), or £47.76/2-years (£1.99/mo) with a 14-day no-questions-asked money-back guarantee and no renewal price increases.
 ```

@@ -41,7 +41,7 @@ Across the last 28 days (`Oct 19–Nov 2, 2026`) and last 7 days (`Oct 27–Nov 
 | **5** | `/solutions/eduroam-campus-wifi-remote-dev-ssh` | 6 | 6.2 | **6** | **6.2** | **Page 1 Campus SSH / Dev Winner (Pos 6.2)** |
 | **6** | `/solutions/gigaclear-rural-fibre-gaming-packet-loss` | 9 | 6.8 | **2** | **6.5** | **Page 1 UK Rural Fibre CGNAT Winner (Pos 6.5)** |
 | **7** | `/solutions/ee-5g-mobile-hotspot-wifi-arp-spoofing-protection` | 3 | 7.0 | **3** | **7.0** | **Page 1 UK 5G Hotspot Security Winner (Pos 7.0)** |
-| **8** | `/solutions/eduroam-campus-wifi-gaming-packet-loss` | 20 | 7.1 | 0 | — | **Page 1 Campus Gaming Stealth 443 Winner (20 Impr, Pos 7.1)** |
+| **8** | `/solutions/eduroam-campus-wifi-gaming-packet-loss` | 20 | 7.1 | 0 | — | **Page 1 Campus Gaming UDP 443 Winner (20 Impr, Pos 7.1)** |
 | **9** | `/solutions/ee-5g-mobile-hotspot-voip-teams-zoom-jitter` | 3 | 8.0 | **3** | **8.0** | **Page 1 UK Mobile VoIP Jitter Winner (Pos 8.0)** |
 | **10** | `/solutions/comcast-xfinity-broadband-isp-throttling` | 4 | 8.3 | **4** | **8.3** | **Page 1 US ISP Throttling Winner (Pos 8.3)** |
 | **11** | `/guides/stop-roku-vizio-firetv-spying` | 5 | 8.6 | **5** | **8.6** | **Page 1 Smart-TV ACR Guide (Pos 8.6)** — Pitches +£14.99/yr Wi-Fi Radar |
@@ -125,8 +125,8 @@ Because live Stripe revenue is currently **£0.00**, all actions are ordered str
 - **Objective:** Traffic / Conversions (`£6.00/day` cap, CPC bid cap `£0.45`, Desktop + Mobile)
 - **Geographies:** United Kingdom, United States, Canada, Germany (our top 4 GSC impression geographies)
 - **Ad Group 1 — Travel Router & Homelab WireGuard (`r/glinet`, `r/HomeNetworking`, `r/selfhosted`, `r/Synology`):**
-  - **Headline:** `Native WireGuard + Stealth UDP 443 configs for GL.iNet, OpenWrt & Synology NAS — copy-paste .conf export included`
-  - **Body:** `Most consumer VPNs lock you into bloated 400MB desktop clients and hide raw WireGuard keys. SWEEPR VPN (~3.7MB native app) lets you export standard WireGuard .conf files for GL.iNet (Beryl AX / Slate AX), OpenWrt, and Docker/Synology in one click, plus Stealth UDP/TCP 443 for strict hotel & campus firewalls. Try Month 1 for £1.99 ($2.99) or lock in flat £74.99/yr pricing with zero Year-2 renewal price hikes.`
+  - **Headline:** `Native WireGuard + Alternate UDP 443 configs for GL.iNet, OpenWrt & Synology NAS — copy-paste .conf export included`
+  - **Body:** `Most consumer VPNs lock you into bloated 400MB desktop clients and hide raw WireGuard keys. SWEEPR VPN (~723 KB Windows app) lets you export standard WireGuard .conf files for GL.iNet (Beryl AX / Slate AX), OpenWrt, and Docker/Synology in one click, plus alternate UDP 443 for strict hotel & campus firewalls. Try Month 1 for £1.99 ($2.99) or lock in flat £74.99/yr pricing with zero Year-2 renewal price hikes.`
   - **Destination URL:** `https://sweeprvpn.com/setup/gl-inet-travel-router?utm_source=reddit&utm_medium=cpc&utm_campaign=stage1_glinet_homelab&utm_content=conf_export_v1`
 - **Ad Group 2 — Smart-TV ACR Telemetry & Home Wi-Fi Scanner (`r/privacy`, `r/SmartTV`, `r/Bravia`, `r/OLED_Gaming`):**
   - **Headline:** `Why is your Samsung or LG Smart TV pinging gpm.samsungqbe.com every 15 seconds? Free 30-second Home Wi-Fi & ACR Scanner`

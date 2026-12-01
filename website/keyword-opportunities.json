@@ -889,7 +889,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -1468,9 +1468,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Bitdefender VPN Renewal Alternative Renewal Price Hike & Cancellation Comparison (Bitdefender VPN WireGuard Config File)",
         "answerFirstSummary": "Users searching for \"bitdefender vpn wireguard config file\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a Bitdefender VPN Renewal Alternative alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -1814,7 +1814,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -1822,10 +1822,10 @@
         "subSlug": "ofcom-broadband-speed-guarantee-compensation",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Broadband Speed Guarantee Compensation",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband speed guarantee compensation\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband speed guarantee compensation\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Broadband Speed Guarantee Compensation using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -2278,7 +2278,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -2286,10 +2286,10 @@
         "subSlug": "virgin-media-minimum-speed-guarantee",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Virgin Media Minimum Speed Guarantee",
-        "answerFirstSummary": "For subscribers experiencing \"virgin media minimum speed guarantee\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"virgin media minimum speed guarantee\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Virgin Media Minimum Speed Guarantee using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -2626,7 +2626,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -2634,10 +2634,10 @@
         "subSlug": "ofcom-minimum-speed-guarantee",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Minimum Speed Guarantee",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom minimum speed guarantee\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom minimum speed guarantee\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Minimum Speed Guarantee using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -2854,12 +2854,12 @@
           }
         ],
         "title": "Kaspersky VPN Secure Connection Alternative: 2026 WireGuard & Pri",
-        "description": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps RAM-only WireGuard endpoints, ~680 KB native.",
-        "h1": "Best Kaspersky VPN Alternative in 2026: SWEEPR VPN (~680 KB Native Rust + WireGuard)",
-        "summary": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps RAM-only WireGuard endpoints, ~680 KB native Rust/Tauri client, router .conf export, and flat £74.99/yr price lock.",
+        "description": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps volatile tmpfs WireGuard endpoints, lightweight native.",
+        "h1": "Best Kaspersky VPN Alternative in 2026: SWEEPR VPN (Clean WireGuard Client)",
+        "summary": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps volatile tmpfs WireGuard endpoints, clean native desktop client, router .conf export, and flat £74.99/yr price lock.",
         "commands": [
           "# 1. Uninstall legacy Kaspersky VPN / UltraAV background services",
-          "# 2. Reset Windows 11 Winsock & DNS cache before installing SWEEPR VPN (~680 KB):",
+          "# 2. Reset Windows 11 Winsock & DNS cache before installing SWEEPR VPN:",
           "netsh winsock reset && ipconfig /flushdns",
           "# 3. Download SWEEPR VPN or export standard WireGuard .conf from https://sweeprvpn.com/dashboard"
         ]
@@ -3315,7 +3315,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -3323,10 +3323,10 @@
         "subSlug": "ofcom-broadband-compensation-scheme",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Broadband Compensation Scheme",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband compensation scheme\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband compensation scheme\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Broadband Compensation Scheme using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -3432,7 +3432,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -3440,10 +3440,10 @@
         "subSlug": "virgin-media-speed-guarantee",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Virgin Media Speed Guarantee",
-        "answerFirstSummary": "For subscribers experiencing \"virgin media speed guarantee\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"virgin media speed guarantee\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Virgin Media Speed Guarantee using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -4003,12 +4003,12 @@
           }
         ],
         "title": "Kaspersky VPN Secure Connection Alternative: 2026 WireGuard & Pri",
-        "description": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps RAM-only WireGuard endpoints, ~680 KB native.",
-        "h1": "Best Kaspersky VPN Alternative in 2026: SWEEPR VPN (~680 KB Native Rust + WireGuard)",
-        "summary": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps RAM-only WireGuard endpoints, ~680 KB native Rust/Tauri client, router .conf export, and flat £74.99/yr price lock.",
+        "description": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps volatile tmpfs WireGuard endpoints, lightweight native.",
+        "h1": "Best Kaspersky VPN Alternative in 2026: SWEEPR VPN (Clean WireGuard Client)",
+        "summary": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps volatile tmpfs WireGuard endpoints, clean native desktop client, router .conf export, and flat £74.99/yr price lock.",
         "commands": [
           "# 1. Uninstall legacy Kaspersky VPN / UltraAV background services",
-          "# 2. Reset Windows 11 Winsock & DNS cache before installing SWEEPR VPN (~680 KB):",
+          "# 2. Reset Windows 11 Winsock & DNS cache before installing SWEEPR VPN:",
           "netsh winsock reset && ipconfig /flushdns",
           "# 3. Download SWEEPR VPN or export standard WireGuard .conf from https://sweeprvpn.com/dashboard"
         ]
@@ -4018,9 +4018,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Kaspersky VPN Alternative WireGuard Renewal Price Hike & Cancellation Comparison (Kaspersky VPN Alternative)",
         "answerFirstSummary": "Users searching for \"kaspersky vpn alternative\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a Kaspersky VPN Alternative WireGuard alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -4129,7 +4129,7 @@
         "title": "Lenovo Legion Go & Legion Go S (SteamOS / Windows 11) WireGuard S",
         "description": "Eliminate hotel Wi-Fi packet loss, Eduroam UDP blocks, and ISP CGNAT jitter on Lenovo Legion Go and Legion Go S (SteamOS 3.6+ & Windows 11) using native.",
         "h1": "Lenovo Legion Go & Legion Go S: Low-Latency WireGuard Gaming VPN Setup Guide",
-        "summary": "Eliminate hotel Wi-Fi packet loss, Eduroam UDP blocks, and ISP CGNAT jitter on Lenovo Legion Go and Legion Go S (SteamOS 3.6+ & Windows 11) using native NetworkManager nmcli or SWEEPR VPN (~680 KB) with MTU 1380.",
+        "summary": "Eliminate hotel Wi-Fi packet loss, Eduroam UDP blocks, and ISP CGNAT jitter on Lenovo Legion Go and Legion Go S (SteamOS 3.6+ & Windows 11) using native NetworkManager nmcli or SWEEPR VPN with MTU 1380.",
         "commands": [
           "# Import SWEEPR VPN WireGuard profile via NetworkManager CLI on Legion Go (SteamOS / Bazzite):",
           "nmcli connection import type wireguard file ~/Downloads/sweepr-uk-lon01.conf",
@@ -4704,7 +4704,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -4712,10 +4712,10 @@
         "subSlug": "virgin-media-broadband-speed-guarantee",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Virgin Media Broadband Speed Guarantee",
-        "answerFirstSummary": "For subscribers experiencing \"virgin media broadband speed guarantee\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"virgin media broadband speed guarantee\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Virgin Media Broadband Speed Guarantee using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -5842,7 +5842,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -5850,10 +5850,10 @@
         "subSlug": "ofcom-broadband-outage-compensation",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Broadband Outage Compensation",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband outage compensation\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband outage compensation\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Broadband Outage Compensation using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -5935,9 +5935,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Mullvad Renewal Price Hike & Cancellation Comparison (Mullvad Port Forwarding Alternative)",
         "answerFirstSummary": "Users searching for \"mullvad port forwarding alternative\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a Mullvad alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -6159,13 +6159,13 @@
           }
         ],
         "title": "McAfee Safe Connect VPN Alternative: 2026 WireGuard & Price Compa",
-        "description": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a ~680 KB native Rust/Tauri.",
-        "h1": "How to Replace McAfee Safe Connect VPN in 2026: SWEEPR VPN (~680 KB Bloat-Free WireGuard)",
-        "summary": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a ~680 KB native Rust/Tauri client, 10Gbps WireGuard, and locked £74.99/yr pricing.",
+        "description": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a lightweight native desktop.",
+        "h1": "How to Replace McAfee Safe Connect VPN in 2026: SWEEPR VPN (~Bloat-Free WireGuard)",
+        "summary": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a clean native desktop client, 10Gbps WireGuard, and locked £74.99/yr pricing.",
         "commands": [
-          "# Verify zero background bloatware processes with SWEEPR VPN (~680 KB Native Rust/Tauri v2):",
+          "# Verify zero background bloatware processes with SWEEPR VPN (lightweight native desktop v2):",
           "tasklist /FI \"IMAGENAME eq SWEEPRVPN.exe\"",
-          "# Memory Footprint: < 12 MB RAM (vs 350+ MB legacy antivirus suites)",
+          "# Kernel-Space Tunnel: wireguard-nt driver (vs 350+ MB legacy antivirus suites)",
           "wg show"
         ]
       },
@@ -6517,9 +6517,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Bitdefender VPN Renewal Alternative Renewal Price Hike & Cancellation Comparison (Does Bitdefender VPN Use WireGuard)",
         "answerFirstSummary": "Users searching for \"does bitdefender vpn use wireguard\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a Bitdefender VPN Renewal Alternative alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -6860,9 +6860,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Bitdefender VPN Renewal Alternative Renewal Price Hike & Cancellation Comparison (Bitdefender VPN WireGuard Configuration)",
         "answerFirstSummary": "Users searching for \"bitdefender vpn wireguard configuration\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a Bitdefender VPN Renewal Alternative alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -7430,7 +7430,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -7438,10 +7438,10 @@
         "subSlug": "ofcom-minimum-broadband-speed",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Minimum Broadband Speed",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom minimum broadband speed\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom minimum broadband speed\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Minimum Broadband Speed using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -7547,7 +7547,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -7555,10 +7555,10 @@
         "subSlug": "ofcom-broadband-speed-test",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Broadband Speed Test",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband speed test\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband speed test\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Broadband Speed Test using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -8354,9 +8354,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Bitdefender VPN Renewal Alternative Renewal Price Hike & Cancellation Comparison (Cost of Bitdefender VPN)",
         "answerFirstSummary": "Users searching for \"cost of bitdefender vpn\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare to Bitdefender VPN Renewal Alternative's Year-2 renewal price?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -9400,7 +9400,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -9408,10 +9408,10 @@
         "subSlug": "ofcom-broadband-pricing-rules",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Broadband Pricing Rules",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband pricing rules\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband pricing rules\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Broadband Pricing Rules using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -9765,13 +9765,13 @@
           }
         ],
         "title": "McAfee Safe Connect VPN Alternative: 2026 WireGuard & Price Compa",
-        "description": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a ~680 KB native Rust/Tauri.",
-        "h1": "How to Replace McAfee Safe Connect VPN in 2026: SWEEPR VPN (~680 KB Bloat-Free WireGuard)",
-        "summary": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a ~680 KB native Rust/Tauri client, 10Gbps WireGuard, and locked £74.99/yr pricing.",
+        "description": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a lightweight native desktop.",
+        "h1": "How to Replace McAfee Safe Connect VPN in 2026: SWEEPR VPN (~Bloat-Free WireGuard)",
+        "summary": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a clean native desktop client, 10Gbps WireGuard, and locked £74.99/yr pricing.",
         "commands": [
-          "# Verify zero background bloatware processes with SWEEPR VPN (~680 KB Native Rust/Tauri v2):",
+          "# Verify zero background bloatware processes with SWEEPR VPN (lightweight native desktop v2):",
           "tasklist /FI \"IMAGENAME eq SWEEPRVPN.exe\"",
-          "# Memory Footprint: < 12 MB RAM (vs 350+ MB legacy antivirus suites)",
+          "# Kernel-Space Tunnel: wireguard-nt driver (vs 350+ MB legacy antivirus suites)",
           "wg show"
         ]
       },
@@ -9780,9 +9780,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 McAfee Safe Connect Auto Renewal Alternative Renewal Price Hike & Cancellation Comparison (McAfee Safe Connect Alternatives)",
         "answerFirstSummary": "Users searching for \"mcafee safe connect alternatives\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a McAfee Safe Connect Auto Renewal Alternative alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -9888,7 +9888,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -9896,10 +9896,10 @@
         "subSlug": "ofcom-broadband-speeds-code-of-practice",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Broadband Speeds Code of Practice",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband speeds code of practice\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom broadband speeds code of practice\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Broadband Speeds Code of Practice using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -11389,9 +11389,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Bitdefender VPN Renewal Alternative Renewal Price Hike & Cancellation Comparison (How Much Does Bitdefender VPN Cost)",
         "answerFirstSummary": "Users searching for \"how much does bitdefender vpn cost\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare to Bitdefender VPN Renewal Alternative's Year-2 renewal price?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -11502,9 +11502,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Bitdefender VPN Renewal Alternative Renewal Price Hike & Cancellation Comparison (Bitdefender VPN Renewal Price Alternative)",
         "answerFirstSummary": "Users searching for \"bitdefender vpn renewal price alternative\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare to Bitdefender VPN Renewal Alternative's Year-2 renewal price?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -11601,13 +11601,13 @@
           }
         ],
         "title": "McAfee Safe Connect VPN Alternative: 2026 WireGuard & Price Compa",
-        "description": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a ~680 KB native Rust/Tauri.",
-        "h1": "How to Replace McAfee Safe Connect VPN in 2026: SWEEPR VPN (~680 KB Bloat-Free WireGuard)",
-        "summary": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a ~680 KB native Rust/Tauri client, 10Gbps WireGuard, and locked £74.99/yr pricing.",
+        "description": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a lightweight native desktop.",
+        "h1": "How to Replace McAfee Safe Connect VPN in 2026: SWEEPR VPN (~Bloat-Free WireGuard)",
+        "summary": "Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a clean native desktop client, 10Gbps WireGuard, and locked £74.99/yr pricing.",
         "commands": [
-          "# Verify zero background bloatware processes with SWEEPR VPN (~680 KB Native Rust/Tauri v2):",
+          "# Verify zero background bloatware processes with SWEEPR VPN (lightweight native desktop v2):",
           "tasklist /FI \"IMAGENAME eq SWEEPRVPN.exe\"",
-          "# Memory Footprint: < 12 MB RAM (vs 350+ MB legacy antivirus suites)",
+          "# Kernel-Space Tunnel: wireguard-nt driver (vs 350+ MB legacy antivirus suites)",
           "wg show"
         ]
       },
@@ -11616,9 +11616,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 McAfee Safe Connect Auto Renewal Alternative Renewal Price Hike & Cancellation Comparison (Cancel McAfee VPN Auto Renewal)",
         "answerFirstSummary": "Users searching for \"cancel mcafee vpn auto renewal\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How do I cancel McAfee Safe Connect Auto Renewal Alternative and switch to SWEEPR VPN's flat-rate price lock?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -12710,9 +12710,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Bitdefender VPN Renewal Alternative Renewal Price Hike & Cancellation Comparison (Is Bitdefender VPN Worth It)",
         "answerFirstSummary": "Users searching for \"is bitdefender vpn worth it\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a Bitdefender VPN Renewal Alternative alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -13847,11 +13847,11 @@
           }
         ],
         "title": "MSI Claw 8 AI+ & Claw A1M (Windows 11 Handheld) WireGuard Setup (",
-        "description": "Eliminate background RAM bloat on the MSI Claw 8 AI+ and Claw A1M using SWEEPR VPN (~680 KB native Rust + Tauri v2 client, <12 MB RAM) to bypass hotel.",
-        "h1": "MSI Claw 8 AI+ & Claw A1M: Featherlight (~680 KB) WireGuard Gaming VPN Setup",
-        "summary": "Eliminate background RAM bloat on the MSI Claw 8 AI+ and Claw A1M using SWEEPR VPN (~680 KB native Rust + Tauri v2 client, <12 MB RAM) to bypass hotel Wi-Fi throttling and campus UDP blocks.",
+        "description": "Eliminate background RAM bloat on the MSI Claw 8 AI+ and Claw A1M using SWEEPR VPN (clean native desktop client) to bypass hotel.",
+        "h1": "MSI Claw 8 AI+ & Claw A1M: Lightweight WireGuard Gaming VPN Setup",
+        "summary": "Eliminate background RAM bloat on the MSI Claw 8 AI+ and Claw A1M using SWEEPR VPN (clean native desktop client) to bypass hotel Wi-Fi throttling and campus UDP blocks.",
         "commands": [
-          "# Install SWEEPR VPN (~680 KB native Rust/Tauri client) or import WireGuard tunnel service:",
+          "# Install SWEEPR VPN (clean native desktop client) or import WireGuard tunnel service:",
           "wireguard.exe /installtunnelservice \"C:\\Users\\Gamer\\Downloads\\sweepr-uk-lon01.conf\"",
           "netsh interface ipv4 set subinterface \"sweepr-uk-lon01\" mtu=1380 store=persistent",
           "wg show sweepr-uk-lon01"
@@ -14640,7 +14640,7 @@
           "# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):",
           "#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day",
           "#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit",
-          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):",
+          "# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:",
           "wg-quick up sweepr-uk-lon01"
         ]
       },
@@ -14648,10 +14648,10 @@
         "subSlug": "ofcom-check-broadband-speed",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Ofcom Check Broadband Speed",
-        "answerFirstSummary": "For subscribers experiencing \"ofcom check broadband speed\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"ofcom check broadband speed\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Ofcom Check Broadband Speed using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -15082,10 +15082,10 @@
         "subSlug": "gigaclear-cgnat-port-forwarding",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Gigaclear CGNAT Port Forwarding",
-        "answerFirstSummary": "For subscribers experiencing \"gigaclear cgnat port forwarding\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"gigaclear cgnat port forwarding\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Gigaclear CGNAT Port Forwarding using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": true,
@@ -15170,9 +15170,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 NordVPN Renewal Price Hike & Cancellation Comparison (NordVPN Renewal Price)",
         "answerFirstSummary": "Users searching for \"nordvpn renewal price\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare to NordVPN's Year-2 renewal price?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -15257,9 +15257,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Surfshark Renewal Price Hike & Cancellation Comparison (Surfshark Renewal Price)",
         "answerFirstSummary": "Users searching for \"surfshark renewal price\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare to Surfshark's Year-2 renewal price?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -15344,9 +15344,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 ExpressVPN Renewal Price Hike & Cancellation Comparison (ExpressVPN Renewal Price)",
         "answerFirstSummary": "Users searching for \"expressvpn renewal price\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare to ExpressVPN's Year-2 renewal price?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -15431,9 +15431,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 CyberGhost Renewal Price Hike & Cancellation Comparison (CyberGhost Renewal Price)",
         "answerFirstSummary": "Users searching for \"cyberghost renewal price\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare to CyberGhost's Year-2 renewal price?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -15548,9 +15548,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Fing Network Scanner Alternative Plain English Renewal Price Hike & Cancellation Comparison (Best Fing Alternative No Subscription)",
         "answerFirstSummary": "Users searching for \"best fing alternative no subscription\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a Fing Network Scanner Alternative Plain English alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -16084,12 +16084,12 @@
           }
         ],
         "title": "Kaspersky VPN Secure Connection Alternative: 2026 WireGuard & Pri",
-        "description": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps RAM-only WireGuard endpoints, ~680 KB native.",
-        "h1": "Best Kaspersky VPN Alternative in 2026: SWEEPR VPN (~680 KB Native Rust + WireGuard)",
-        "summary": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps RAM-only WireGuard endpoints, ~680 KB native Rust/Tauri client, router .conf export, and flat £74.99/yr price lock.",
+        "description": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps volatile tmpfs WireGuard endpoints, lightweight native.",
+        "h1": "Best Kaspersky VPN Alternative in 2026: SWEEPR VPN (Clean WireGuard Client)",
+        "summary": "Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps volatile tmpfs WireGuard endpoints, clean native desktop client, router .conf export, and flat £74.99/yr price lock.",
         "commands": [
           "# 1. Uninstall legacy Kaspersky VPN / UltraAV background services",
-          "# 2. Reset Windows 11 Winsock & DNS cache before installing SWEEPR VPN (~680 KB):",
+          "# 2. Reset Windows 11 Winsock & DNS cache before installing SWEEPR VPN:",
           "netsh winsock reset && ipconfig /flushdns",
           "# 3. Download SWEEPR VPN or export standard WireGuard .conf from https://sweeprvpn.com/dashboard"
         ]
@@ -16099,9 +16099,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 Kaspersky VPN Alternative WireGuard Renewal Price Hike & Cancellation Comparison (Kaspersky VPN on Router)",
         "answerFirstSummary": "Users searching for \"how to install kaspersky vpn on router\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a Kaspersky VPN Alternative WireGuard alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": null,
       "createdAt": "2026-11-24T05:31:41.550Z",
@@ -16799,9 +16799,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 ProtonVPN Renewal Price Hike & Cancellation Comparison (ProtonVPN WireGuard Router)",
         "answerFirstSummary": "Users searching for \"protonvpn wireguard router\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare as a ProtonVPN alternative in 2026?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -17840,9 +17840,9 @@
         "framingType": "BOFU_COMPETITOR_SWITCHER",
         "generatedH2": "2026 TotalVPN Renewal Price Hike & Cancellation Comparison (TotalVPN Renewal)",
         "answerFirstSummary": "Users searching for \"totalvpn renewal\" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.",
-        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
+        "technicalConfigSnippet": "SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Client: Clean Desktop App + Router .conf Export (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner",
         "faqQuestion": "How does SWEEPR VPN compare to TotalVPN's Year-2 renewal price?",
-        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
+        "faqAnswer": "SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean native desktop client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -18386,10 +18386,10 @@
         "subSlug": "talktalk-throttling-evening",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Talktalk Throttling Evening",
-        "answerFirstSummary": "For subscribers experiencing \"talktalk throttling evening\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"talktalk throttling evening\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Talktalk Throttling Evening using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -18945,10 +18945,10 @@
         "subSlug": "xfinity-evening-throttling-vpn",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Xfinity Evening Throttling VPN",
-        "answerFirstSummary": "For subscribers experiencing \"xfinity evening throttling vpn\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"xfinity evening throttling vpn\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Xfinity Evening Throttling VPN using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,
@@ -19032,10 +19032,10 @@
         "subSlug": "rogers-ignite-throttling-evening",
         "framingType": "ISP_THROTTLING_AND_LATENCY_FIX",
         "generatedH2": "Network Engineering Fix: Rogers Ignite Throttling Evening",
-        "answerFirstSummary": "For subscribers experiencing \"rogers ignite throttling evening\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.",
-        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
+        "answerFirstSummary": "For subscribers experiencing \"rogers ignite throttling evening\", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.",
+        "technicalConfigSnippet": "Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming",
         "faqQuestion": "How do I fix Rogers Ignite Throttling Evening using WireGuard?",
-        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
+        "faqAnswer": "Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or Alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive."
       },
       "ctrUpgradeBrief": {
         "isLockedByGsc14DayCooldown": false,

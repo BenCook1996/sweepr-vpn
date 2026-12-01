@@ -15,13 +15,14 @@ import hashlib, hmac, ipaddress, json, os, re, subprocess, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 CONF_DIR = "/etc/sweepr"
-STATE = os.path.join(CONF_DIR, "peers.json")
+STATE_DIR = os.environ.get("SWEEPR_STATE_DIR", "/run/sweepr")
+STATE = os.path.join(STATE_DIR, "peers.json")
 SECRET = open(os.path.join(CONF_DIR, "agent.secret")).read().strip().encode()
 IFACE = "wg0"
 NET = ipaddress.ip_network("10.64.0.0/16")
 SERVER_ADDR = ipaddress.ip_address("10.64.0.1")
 MAX_DEVICES = int(os.environ.get("SWEEPR_MAX_DEVICES", "3"))
-PEER_TTL_SECONDS = int(os.environ.get("SWEEPR_PEER_TTL_SECONDS", str(72 * 3600)))
+PEER_TTL_SECONDS = int(os.environ.get("SWEEPR_PEER_TTL_SECONDS", str(8 * 3600)))
 PORT = int(os.environ.get("SWEEPR_AGENT_PORT", "8787"))
 KEY_RE = re.compile(r"^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw480]=$")
 
@@ -41,6 +42,7 @@ def load():
 
 def save(state):
     global CACHED_DEVICE_COUNT
+    os.makedirs(os.path.dirname(STATE), mode=0o700, exist_ok=True)
     tmp = STATE + ".tmp"
     with open(tmp, "w") as f:
         json.dump(state, f)
@@ -82,7 +84,7 @@ def next_address(state):
 
 
 def prune_expired_peers_unlocked(state):
-    """Evicts peers whose registration lease (default 72h) has expired without re-authentication."""
+    """Evicts peers whose registration lease (default 8h) has expired without re-authentication."""
     if PEER_TTL_SECONDS <= 0:
         return False
     now = int(time.time())

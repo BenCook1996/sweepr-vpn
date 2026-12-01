@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Public, Hotel &amp; Eduroam Wi-Fi Security Hub | SWEEPR VPN</title>
-  <meta name="description" content="2026 guide to encrypting hotel captive portals, Eduroam campus Wi-Fi, airport hotspots &amp; GL.iNet travel routers using SWEEPR VPN WireGuard Stealth UDP 443." />
+  <meta name="description" content="2026 guide to encrypting hotel captive portals, Eduroam campus Wi-Fi, airport hotspots &amp; GL.iNet travel routers using SWEEPR VPN WireGuard alternate UDP 443." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://sweeprvpn.com/public-wifi">
   <meta name="theme-color" content="#10b981" />
@@ -19,17 +19,17 @@
   <meta property="og:url" content="https://sweeprvpn.com/public-wifi">
   <meta property="og:title" content="Public, Hotel &amp; Eduroam Wi-Fi Security Hub | SWEEPR VPN" />
   <meta property="og:description" content="Complete 2026 guide to encrypting untrusted hotel captive portals, Eduroam campus Wi-Fi, airport hotspots, and GL.iNet travel routers with SWEEPR VPN." />
-  <meta property="og:image" content="https://sweeprvpn.com/og-image.png">
-  <meta property="og:image:alt" content="SWEEPR VPN Public, Hotel & Campus Wi-Fi Security Hub">
+  <meta property="og:image" content="https://sweeprvpn.com/og-guides.png">
+  <meta property="og:image:alt" content="SWEEPR VPN Smart-TV ACR, DNS &amp; Public Wi-Fi Privacy Guides">
 
   <!-- Twitter Meta -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sweeprvpn.com/public-wifi">
   <meta name="twitter:title" content="Public, Hotel &amp; Eduroam Wi-Fi Security Hub | SWEEPR VPN" />
   <meta name="twitter:description" content="Encrypt untrusted hotel captive portals, Eduroam campus Wi-Fi, airport hotspots, and GL.iNet travel routers." />
-  <meta name="twitter:image" content="https://sweeprvpn.com/og-image.png">
+  <meta name="twitter:image" content="https://sweeprvpn.com/og-guides.png">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://sweeprvpn.com/public-wifi#hub","name":"SWEEPR VPN Public, Hotel, Airport & Campus Wi-Fi Security Hub","url":"https://sweeprvpn.com/public-wifi","description":"Technical guides and WireGuard Stealth UDP/443 configurations for hotel captive portals, Eduroam university networks, 5G mobile hotspots, and GL.iNet travel routers."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"Public & Travel Wi-Fi Security Hub","item":"https://sweeprvpn.com/public-wifi"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://sweeprvpn.com/public-wifi#hub","name":"SWEEPR VPN Public, Hotel, Airport & Campus Wi-Fi Security Hub","url":"https://sweeprvpn.com/public-wifi","description":"Technical guides and WireGuard alternate UDP/443 configurations for hotel captive portals, Eduroam university networks, 5G mobile hotspots, and GL.iNet travel routers."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"Public & Travel Wi-Fi Security Hub","item":"https://sweeprvpn.com/public-wifi"}]}]}</script>
 
   <link rel="preload" href="/tailwind.min.css?v=fbbf784c" as="style" />
   <link rel="preload" href="/style.css?v=a5eea768" as="style" />
@@ -53,11 +53,11 @@
 </head>
 <body class="text-gray-800 bg-[#fafafa] overflow-x-hidden">
 
-  <nav class="glass-nav px-4 md:px-6 py-4 flex items-center justify-between sticky top-0 z-50">
-    <div class="flex items-center gap-3 md:gap-8">
-      <a href="/" class="flex items-center gap-3 text-inherit no-underline">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3.5 md:py-4 flex items-center justify-between gap-2 sticky top-0 z-50">
+    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+      <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline shrink-0">
         <div class="logo-box">S</div>
-        <span class="font-extrabold text-xl tracking-tight text-gray-900">SWEEPR <span class="text-emerald-600">VPN</span></span>
+        <span class="font-extrabold text-base sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">SWEEPR <span class="text-emerald-700">VPN</span></span>
       </a>
       <div class="hidden md:flex items-center gap-2">
         <a href="/setup" class="btn btn-ghost text-sm">Router Setup</a>
@@ -67,11 +67,11 @@
       </div>
     </div>
     <div class="flex gap-2 md:gap-3 items-center">
-      <a rel="nofollow" href="/login" class="btn btn-ghost text-sm">Login</a>
-      <a href="/download" class="btn btn-go gap-2 text-sm">
+      <a rel="nofollow" href="/login" class="hidden sm:inline-flex btn btn-ghost text-sm">Login</a>
+      <a href="/download" class="hidden md:inline-flex btn btn-go gap-2 text-sm">
         <span>Get Travel Kit</span>
       </a>
-      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
+      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] w-12 h-12 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
         <svg id="mobileNavIconOpen" width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileNavIconClose" width="20" height="20" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -85,7 +85,7 @@
         <a href="/pricing" class="mobile-nav-link flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-900 font-bold text-sm no-underline"><span>Pricing</span></a>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
         <div class="space-y-1.5">
           <a href="/tools/leak-test" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline">
             <div><div class="text-sm font-bold">Free IP, DNS &amp; WebRTC Leak Test</div><div class="text-xs text-gray-500">Check if your real IP is visible in 5 seconds</div></div>
@@ -98,12 +98,12 @@
         </div>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Comparisons &amp; Guides</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Comparisons &amp; Guides</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-600">&rarr;</span></a>
+          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-700">&rarr;</span></a>
         </div>
       </div>
       <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
@@ -121,13 +121,13 @@
     <article>
     <div class="text-center max-w-3xl mx-auto mb-12">
       <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3">
-        Safe on Any Network &bull; Stealth UDP 443 + MTU 1380
+        Safe on Any Network &bull; Alternate UDP 443 + MTU 1380
       </span>
       <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-gray-900 mb-4">
         Public, Hotel, Airport &amp; Campus Wi-Fi Security Hub
       </h1>
       <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
-        Shared hotel VLANs, airport hotspots, and campus networks expose your traffic to ARP spoofing, Evil Twin access points, and strict UDP port blocks. Explore our verified WireGuard Stealth 443 and travel router guides below.
+        Shared hotel VLANs, airport hotspots, and campus networks expose your traffic to ARP spoofing, Evil Twin access points, and strict UDP port blocks. Explore our verified WireGuard UDP 443 and travel router guides below.
       </p>
     </div>
 
@@ -141,9 +141,9 @@
       </a>
 
       <a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" class="bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all no-underline text-inherit block">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">Campus &amp; University Wi-Fi &bull; Stealth UDP 443</div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">Campus &amp; University Wi-Fi &bull; Alternate UDP 443</div>
         <h2 class="text-xl font-black text-gray-900 mb-2">Eduroam Campus Wi-Fi WireGuard, SSH &amp; Low-Jitter Guide</h2>
-        <p class="text-sm text-gray-600 mb-3">Fix blocked UDP ports, 802.1X packet fragmentation, and remote SSH/Git drops on university networks using Stealth Port 443 and MTU 1380.</p>
+        <p class="text-sm text-gray-600 mb-3">Fix blocked UDP ports, 802.1X packet fragmentation, and remote SSH/Git drops on university networks using Alternate UDP Port 443 and MTU 1380.</p>
         <span class="text-xs font-extrabold text-emerald-700">Open Eduroam Guide &rarr;</span>
       </a>
 
@@ -189,20 +189,71 @@
         <a href="/download" class="btn bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm">Free App Download</a>
       </div>
     </div>
-    </article>
+    <aside class="my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 text-left" data-journey-intent="public_wifi_protection" aria-label="Recommended Next Step">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1.5">
+      <div class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+        <span class="rack-led" aria-hidden="true"></span>
+        <span>UNTRUSTED HOTSPOTS • LAYER-2 SAFETY</span>
+      </div>
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900">Inspect Unknown Devices on Shared Wi-Fi Before Logging In</h2>
+      <p class="text-sm text-gray-700 max-w-xl leading-relaxed">Check suspicious MAC vendors on coffee-shop or airport networks, then lock DNS and WebRTC inside UDP 443 WireGuard.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+      <a href="/tools/whats-on-my-wifi" class="btn btn-go min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Scan Hotspot MACs →</span></a>
+      <a href="/order?plan=monthly&offer=intro" class="btn bg-white hover:bg-gray-50 border border-gray-300 text-gray-900 min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Travel Trial (£1.99)</span></a>
+    </div>
+  </div>
+</aside>
+</article>
   </main>
 
   <footer class="border-t border-gray-200 py-8 text-center text-sm text-gray-500">
     <div class="max-w-4xl mx-auto px-6 flex flex-wrap justify-center gap-6 mb-4">
-      <a href="/tools/leak-test" class="hover:text-emerald-600">EN: IP Leak Test</a>
-      <a href="/de/tools/leak-test" class="hover:text-emerald-600">DE: WebRTC &amp; DNS Leak-Test</a>
-      <a href="/pt-br/tools/leak-test" class="hover:text-emerald-600">PT-BR: Teste de Vazamento IP</a>
-      <a href="/sv/tools/leak-test" class="hover:text-emerald-600">SV: IP &amp; WebRTC Läckagetest</a>
+      <a href="/tools/leak-test" class="hover:text-emerald-700">EN: IP Leak Test</a>
+      <a href="/de/tools/leak-test" class="hover:text-emerald-700">DE: WebRTC &amp; DNS Leak-Test</a>
+      <a href="/pt-br/tools/leak-test" class="hover:text-emerald-700">PT-BR: Teste de Vazamento IP</a>
+      <a href="/sv/tools/leak-test" class="hover:text-emerald-700">SV: IP &amp; WebRTC Läckagetest</a>
     </div>
     <div class="mb-3">
       <a href="https://www.google.com/preferences/source?q=sweeprvpn.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold no-underline transition-colors">&#9733; Add SWEEPR VPN to Google Preferred Sources</a>
     </div>
     <p>&copy; 2026 SWEEPR VPN (UK Sole Trader). All rights reserved.</p>
   </footer>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
 </body>
 </html>

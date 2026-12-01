@@ -1,28 +1,29 @@
 ---
 name: sweepr-wireguard-and-lan-radar
 description: >-
-  Use this skill when building or modifying the SWEEPR VPN desktop (Windows, macOS,
-  Linux via Rust + Tauri v2) and mobile (iOS, Android) applications, the WireGuard
-  / AmneziaWG tunnel engine, the Free Home Wi-Fi Diagnostic Scanner, or the paid
+  Use this skill when building or modifying the SWEEPR VPN desktop (Windows C#/WinForms
+  + WebView2; macOS/Linux via Tauri v2) and mobile (iOS, Android) applications, the
+  standard WireGuard tunnel engine, the Free Home Wi-Fi Diagnostic Scanner, or the paid
   SWEEPR Wi-Fi Radar & Smart-TV ACR Telemetry Shield add-on.
 ---
 
 # SWEEPR VPN & Home Wi-Fi Radar Engineering Skill
 
-This skill defines the technical architecture for **SWEEPR VPN** and its high-margin paid add-on, **SWEEPR Wi-Fi Radar & Smart-TV Shield**, built in memory-safe **Rust + Tauri v2** to match the <15 MB footprint and Holographic Pearl aesthetic of **SWEEPR Cleaner**.
+This skill defines the technical architecture for **SWEEPR VPN** and its high-margin paid add-on, **SWEEPR Wi-Fi Radar & Smart-TV Shield**, built with a ~723 KB C#/WinForms + WebView2 Windows client and Tauri v2 macOS/Linux companion builds.
 
 ## 1. Core Workspace & Crate Structure
 
 ```text
 sweepr-vpn/
 ├── crates/
-│   ├── sweepr-tunnel/        # WireGuard (boringtun / wireguard-nt) & AmneziaWG obfuscation
+│   ├── sweepr-tunnel/        # Standard WireGuard (wireguard.exe / wg-quick)
 │   ├── sweepr-killswitch/    # OS firewall rules (Windows WFP, macOS pf, Linux nftables)
 │   ├── sweepr-wifi-radar/    # ARP/mDNS/SSDP LAN scanner, OUI vendor lookup, router port check
 │   ├── sweepr-dns-shield/    # Encrypted DoH proxy + Smart-TV ACR & ad/tracker sinkhole
 │   └── sweepr-entitlements/  # Cloudflare D1 / Stripe JWT license & 16-digit token verifier
+├── desktop-client/           # Windows C# WinForms + WebView2 (~723 KB SWEEPRVPN.exe)
 ├── apps/
-│   ├── desktop-tauri/        # Tauri v2 app for Windows 10/11, macOS, Linux (<14 MB installer)
+│   ├── desktop-tauri/        # Tauri v2 companion app for macOS (~7.6 MB .dmg) & Linux
 │   └── mobile-clients/       # iOS (NEPacketTunnelProvider) & Android (VpnService) bindings
 └── website/                  # Cloudflare Pages + Workers storefront & 1-page Stripe checkout
 ```

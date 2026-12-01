@@ -8,7 +8,7 @@
 | **Leak-Test Tool -> Pricing Click** | 8.0% – 12.0% | **18.0% – 28.0%** | Exposed ISP/DNS alert banner with 1-click fix CTA |
 | **Cold Visitor -> Direct Paid Sale** | 1.5% – 2.5% | **3.2% – 5.0%** | 1-page checkout + £0.99 7-day trial downsell + Apple/Google Pay |
 | **Annual / 2-Year Plan Share** | 55% – 65% | **75% – 82%** | Pre-selecting 2-Year (£1.99/mo) + "Price-Locked Forever" badge |
-| **30-Day Refund Rate** | 8.0% – 12.0% | **< 5.0%** | Instant WireGuard setup wizard + proactive Day-2 onboarding check |
+| **14-Day Refund Rate** | 8.0% – 12.0% | **< 5.0%** | Instant WireGuard setup wizard + proactive Day-2 onboarding check |
 
 ---
 

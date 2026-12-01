@@ -89,11 +89,11 @@
         mobile: {
           pre: [
             "❌ <strong>Emoji Clutter on Mobile Shields:</strong> 8 different emojis (📡, 📷, 🔔, 🚨, 🎮, 🔌, 📄, ⚡) create visual noise.",
-            "❌ <strong>Hidden Affordance:</strong> 'Tunnel: 10 Gbps WG' looks like static text but is secretly a button for Stealth 443 mode."
+            "❌ <strong>Hidden Affordance:</strong> 'Tunnel: 10 Gbps WG' looks like static text but is secretly a button for UDP 443 mode."
           ],
           post: [
             "✅ <strong>Tactile Hardware Switches:</strong> Clean iOS/Android native-style switches and vector icons.",
-            "✅ <strong>Explicit Protocol Selector:</strong> Visible 2-way pill ('WireGuard 10G' | 'Stealth 443') on the Home card."
+            "✅ <strong>Explicit Protocol Selector:</strong> Visible 2-way pill ('WireGuard 10G' | 'UDP 443') on the Home card."
           ]
         },
         web: {

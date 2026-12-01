@@ -242,7 +242,7 @@ export const SEED_TAXONOMY = [
       name: 'Lenovo Legion Go & Legion Go S (SteamOS / Windows 11)',
       category: 'Handheld Gaming Console',
       h1: 'Lenovo Legion Go & Legion Go S: Low-Latency WireGuard Gaming VPN Setup Guide',
-      summary: 'Eliminate hotel Wi-Fi packet loss, Eduroam UDP blocks, and ISP CGNAT jitter on Lenovo Legion Go and Legion Go S (SteamOS 3.6+ & Windows 11) using native NetworkManager nmcli or SWEEPR VPN (~680 KB) with MTU 1380.',
+      summary: 'Eliminate hotel Wi-Fi packet loss, Eduroam UDP blocks, and ISP CGNAT jitter on Lenovo Legion Go and Legion Go S (SteamOS 3.6+ & Windows 11) using native NetworkManager nmcli or SWEEPR VPN with MTU 1380.',
       commands: [
         '# Import SWEEPR VPN WireGuard profile via NetworkManager CLI on Legion Go (SteamOS / Bazzite):',
         'nmcli connection import type wireguard file ~/Downloads/sweepr-uk-lon01.conf',
@@ -609,10 +609,10 @@ export const SEED_TAXONOMY = [
       slug: 'msi-claw-8-ai-plus-wireguard-gaming-vpn',
       name: 'MSI Claw 8 AI+ & Claw A1M (Windows 11 Handheld)',
       category: 'Handheld Windows 11 Gaming PC',
-      h1: 'MSI Claw 8 AI+ & Claw A1M: Featherlight (~680 KB) WireGuard Gaming VPN Setup',
-      summary: 'Eliminate background RAM bloat on the MSI Claw 8 AI+ and Claw A1M using SWEEPR VPN (~680 KB native Rust + Tauri v2 client, <12 MB RAM) to bypass hotel Wi-Fi throttling and campus UDP blocks.',
+      h1: 'MSI Claw 8 AI+ & Claw A1M: Lightweight WireGuard Gaming VPN Setup',
+      summary: 'Eliminate background RAM bloat on the MSI Claw 8 AI+ and Claw A1M using SWEEPR VPN (lightweight desktop app or native wireguard.exe tunnel config) to bypass hotel Wi-Fi throttling and campus UDP blocks.',
       commands: [
-        '# Install SWEEPR VPN (~680 KB native Rust/Tauri client) or import WireGuard tunnel service:',
+        '# Import SWEEPR VPN standard WireGuard .conf into the wireguard-nt tunnel service:',
         'wireguard.exe /installtunnelservice "C:\\Users\\Gamer\\Downloads\\sweepr-uk-lon01.conf"',
         'netsh interface ipv4 set subinterface "sweepr-uk-lon01" mtu=1380 store=persistent',
         'wg show sweepr-uk-lon01'
@@ -681,11 +681,11 @@ export const SEED_TAXONOMY = [
       slug: 'kaspersky-vpn-alternative-wireguard',
       name: 'Kaspersky VPN Secure Connection Alternative',
       category: 'Zero-Logs WireGuard Competitor Switcher',
-      h1: 'Best Kaspersky VPN Alternative in 2026: SWEEPR VPN (~680 KB Native Rust + WireGuard)',
-      summary: 'Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps RAM-only WireGuard endpoints, ~680 KB native Rust/Tauri client, router .conf export, and flat £74.99/yr price lock.',
+      h1: 'Best Kaspersky VPN Alternative in 2026: SWEEPR VPN (Bloat-Free WireGuard)',
+      summary: 'Switching away from Kaspersky VPN Secure Connection? Compare SWEEPR VPN: independent UK/EU/US 10Gbps volatile tmpfs WireGuard endpoints, clean desktop client + router .conf export, and flat £74.99/yr price lock.',
       commands: [
         '# 1. Uninstall legacy Kaspersky VPN / UltraAV background services',
-        '# 2. Reset Windows 11 Winsock & DNS cache before installing SWEEPR VPN (~680 KB):',
+        '# 2. Reset Windows 11 Winsock & DNS cache before installing SWEEPR VPN:',
         'netsh winsock reset && ipconfig /flushdns',
         '# 3. Download SWEEPR VPN or export standard WireGuard .conf from https://sweeprvpn.com/dashboard'
       ]
@@ -728,12 +728,12 @@ export const SEED_TAXONOMY = [
       slug: 'mcafee-safe-connect-auto-renewal-alternative',
       name: 'McAfee Safe Connect VPN Alternative',
       category: 'Bloatware-Free VPN Switcher',
-      h1: 'How to Replace McAfee Safe Connect VPN in 2026: SWEEPR VPN (~680 KB Bloat-Free WireGuard)',
-      summary: 'Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a ~680 KB native Rust/Tauri client, 10Gbps WireGuard, and locked £74.99/yr pricing.',
+      h1: 'How to Replace McAfee Safe Connect VPN in 2026: SWEEPR VPN (Bloat-Free WireGuard)',
+      summary: 'Avoid McAfee Year-2 auto-renewal price hikes (£89.99–£119.99/yr) and heavy background CPU usage. Switch to SWEEPR VPN for a bloat-free desktop client, 10Gbps WireGuard, and locked £74.99/yr pricing.',
       commands: [
-        '# Verify zero background bloatware processes with SWEEPR VPN (~680 KB Native Rust/Tauri v2):',
-        'tasklist /FI "IMAGENAME eq SWEEPRVPN.exe"',
-        '# Memory Footprint: < 12 MB RAM (vs 350+ MB legacy antivirus suites)',
+        '# Verify zero antivirus bloatware background services with SWEEPR VPN:',
+        'tasklist /FI "IMAGENAME eq wireguard.exe"',
+        '# Uses native wireguard-nt kernel-space tunnel or clean Electron/WebView2 app',
         'wg show'
       ]
     }
@@ -1103,7 +1103,7 @@ export const SEED_TAXONOMY = [
         '# 2. Ofcom 2026 Automatic Compensation Statutory Rates (UK):',
         '#    - Unresolved Loss of Service (>2 working days): £10.34 per calendar day',
         '#    - Missed Openreach / Virgin Engineer Appointment: £32.31 per missed visit',
-        '# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01 (4ms):',
+        '# 3. Bypass evening ISP Deep Packet Inspection (DPI) throttling via SWEEPR UK-LON-01:',
         'wg-quick up sweepr-uk-lon01'
       ]
     }
@@ -1436,7 +1436,7 @@ export function scoreSweeprProductFit(keyword) {
   if (/\b(smart\s*tv|acr|samsung|tizen|lg\s+webos|live\s+plus|roku|vizio|inscape|fire\s+tv|tcl|philips|titan\s+os|ambilight|telemetry|ads\s+dns)\b/i.test(kw)) {
     pScore += 30;
   }
-  // 7. Native Rust/Tauri Lightweight Client vs Antivirus Bloatware (+20)
+  // 7. Bloat-Free WireGuard Client vs Antivirus Bloatware (+20)
   if (/\b(bloatware|lightweight|low\s+cpu|ram\s+usage|standalone|linux\s+cli|windows\s+11|totalvpn|avast|mcafee|norton|bitdefender|kaspersky)\b/i.test(kw)) {
     pScore += 20;
   }
@@ -2621,7 +2621,7 @@ export function buildEnrichmentBrief(keyword, seed, targetUrlPath) {
       subSlug,
       framingType: 'COMPETITOR_DISPLACEMENT_ON_HARDWARE',
       generatedH2: `Why ${hwName} Users Switch From ${compInfo.name} to SWEEPR VPN Native WireGuard (.conf)`,
-      answerFirstSummary: `Searching for "${keyword}"? Many ${hwName} owners struggle with ${compInfo.name} due to its ${compInfo.proprietaryNote}. SWEEPR VPN provides instant 1-click standard WireGuard (.conf) export with pre-tuned MTU (1420/1412/1380), in-tunnel Smart-TV ACR & ad-blocking DNS (10.66.0.1), 10Gbps RAM-only bare-metal endpoints, and a flat price-lock guarantee (£1.99 1st-Month Trial, £74.99/yr — Save 50%).`,
+      answerFirstSummary: `Searching for "${keyword}"? Many ${hwName} owners struggle with ${compInfo.name} due to its ${compInfo.proprietaryNote}. SWEEPR VPN provides instant 1-click standard WireGuard (.conf) export with pre-tuned MTU (1420/1412/1380), in-tunnel Smart-TV ACR & ad-blocking DNS (10.66.0.1), 10Gbps volatile tmpfs bare-metal endpoints, and a flat price-lock guarantee (£1.99 1st-Month Trial, £74.99/yr — Save 50%).`,
       technicalConfigSnippet: `# ${compInfo.name} vs SWEEPR VPN on ${hwName}\n# - ${compInfo.name}: Requires ${compInfo.proprietaryNote}\n# - SWEEPR VPN: Native 1-Click Standard WireGuard .conf Export (Zero Token Scripts)\n\n[Interface]\nAddress = 10.66.0.2/32\nDNS = 10.66.0.1\nMTU = 1420 # 1412 on PPPoE Fibre | 1380 on Hotel/5G Wi-Fi\n\n[Peer]\nEndpoint = lon01.wg.sweeprvpn.com:51820\nAllowedIPs = 0.0.0.0/0, ::/0\nPersistentKeepalive = 25`,
       faqQuestion: `Can I use a native SWEEPR VPN WireGuard .conf instead of ${compInfo.name} on ${hwName}?`,
       faqAnswer: `Yes. Unlike ${compInfo.name}, SWEEPR VPN lets you export a standard WireGuard .conf profile in 1 click directly from your dashboard—ready for instant import into ${hwName} via ${hwPlatformDetail} with zero renewal price hikes.`
@@ -2646,9 +2646,9 @@ export function buildEnrichmentBrief(keyword, seed, targetUrlPath) {
       framingType: 'BOFU_COMPETITOR_SWITCHER',
       generatedH2: `2026 ${entityLabel} Renewal Price Hike & Cancellation Comparison (${formattedHeadingTopic})`,
       answerFirstSummary: `Users searching for "${keyword}" frequently report Year-2 auto-renewal price jumps up to £79.99–£99.99/year. Unlike legacy VPN bundles that hike renewal rates by 140%–250%, SWEEPR VPN locks in transparent pricing (£1.99 1st-Month Trial, £48.99/6mo, or £74.99/year — Save 50%) with 1-click self-service portal cancellation and a 14-day money-back guarantee.`,
-      technicalConfigSnippet: `SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nInstaller Footprint: ~680 KB Native Rust + Tauri v2 (vs 200+ MB Antivirus Bloat)\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner`,
+      technicalConfigSnippet: `SWEEPR Price-Lock Guarantee: £74.99/yr (£6.25/mo) • Zero Renewal Hike\nWireGuard Footprint: Zero Antivirus Bloatware + Standard .conf Router Export\nIncluded Free Tool: 30-Second Home Wi-Fi Device & Smart-TV ACR Scanner`,
       faqQuestion,
-      faqAnswer: `SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a featherlight ~680 KB native Rust/Tauri client, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner.`
+      faqAnswer: `SWEEPR VPN eliminates Year-2 renewal price hikes (£74.99/yr locked rate or £1.99 1st-Month Trial), provides a clean desktop client without antivirus bloat, exports standard WireGuard .conf router profiles, and includes a free 30-second Home Wi-Fi Device Scanner.`
     };
   }
 
@@ -2680,10 +2680,10 @@ export function buildEnrichmentBrief(keyword, seed, targetUrlPath) {
     subSlug,
     framingType: 'ISP_THROTTLING_AND_LATENCY_FIX',
     generatedH2: `Network Engineering Fix: ${formattedHeadingTopic}`,
-    answerFirstSummary: `For subscribers experiencing "${keyword}", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 4ms / NL-AMS-01 11ms) restores line-rate speed and stabilizes UDP flows.`,
-    technicalConfigSnippet: `Endpoint = lon01.wg.sweeprvpn.com:443 # Stealth UDP 443 bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming`,
+    answerFirstSummary: `For subscribers experiencing "${keyword}", peak-hour ISP Deep Packet Inspection (DPI), CGNAT UDP state eviction, and congested transit peering degrade throughput between 19:00 and 23:00. Encapsulating traffic inside SWEEPR VPN's 10Gbps ChaCha20-Poly1305 WireGuard tunnel (UK-LON-01 / NL-AMS-01) restores line-rate speed and stabilizes UDP flows.`,
+    technicalConfigSnippet: `Endpoint = lon01.wg.sweeprvpn.com:443 # Alternate UDP 443 listener bypasses firewall port blocks\nMTU = 1412 # Prevents PPPoE & CGNAT packet fragmentation\nPersistentKeepalive = 25 # Prevents UDP NAT state timeouts on Wi-Fi Calling & Gaming`,
     faqQuestion: `How do I fix ${formattedHeadingTopic} using WireGuard?`,
-    faqAnswer: `Connect to SWEEPR VPN's 10Gbps RAM-only WireGuard endpoint on UDP port 51820 (or Stealth UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive.`
+    faqAnswer: `Connect to SWEEPR VPN's 10Gbps volatile tmpfs WireGuard endpoint on UDP port 51820 (or alternate UDP 443 on restricted networks) with MTU 1412/1380 and a 25-second PersistentKeepalive.`
   };
 }
 
@@ -2966,7 +2966,7 @@ export function auditAndHealOpportunities(opportunitiesPayload, corpusPages, dai
         .replace(/\b10 device slots\b/g, '3 device slots')
         .replace(/\b30-Day Money-Back Guarantee\b/g, '14-Day Money-Back Guarantee')
         .replace(/\b30-day money-back guarantee\b/g, '14-day money-back guarantee')
-        .replace(/\b14 MB Lightweight App\b/g, '680KB Featherlight App')
+        .replace(/\b14 MB Lightweight App\b/g, 'Bloat-Free WireGuard App')
         .replace(/\bSynology Vpn Server Setup\b/g, 'Synology VPN Server Setup')
         .replace(/\bMikroTik Hap Ax3\b/g, 'MikroTik hAP ax3')
         .replace(/\bmangle TCP MSS clamping \(1380(?=["'])/g, 'mangle TCP MSS clamping (1380).');

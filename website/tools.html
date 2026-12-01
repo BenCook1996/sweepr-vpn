@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free VPN Privacy &amp; Network Diagnostic Tools | SWEEPR VPN</title>
+  <meta name="description" content="Run free browser-based IP/DNS/WebRTC leak tests, ISP throttling checks, Smart-TV ACR audits, Wi-Fi device lookups, and 3-year VPN renewal calculators.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://sweeprvpn.com/tools">
+  <meta name="theme-color" content="#047857">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SWEEPR VPN">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://sweeprvpn.com/tools">
+  <meta property="og:title" content="Free VPN Privacy &amp; Network Diagnostic Tools | SWEEPR VPN">
+  <meta property="og:description" content="Five zero-signup network diagnostics: WebRTC/IP leak test, ISP throttling probe, Smart-TV ACR checker, Wi-Fi device lookup, and 3-year VPN cost calculator.">
+  <meta property="og:image" content="https://sweeprvpn.com/og-tools.png">
+  <meta property="og:image:alt" content="SWEEPR VPN Free Privacy &amp; Network Diagnostic Tools (Leak, Speed, ACR &amp; Wi-Fi)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://sweeprvpn.com/tools">
+  <meta name="twitter:title" content="Free VPN Privacy &amp; Network Diagnostic Tools | SWEEPR VPN">
+  <meta name="twitter:description" content="Five zero-signup network diagnostics: WebRTC/IP leak test, ISP throttling probe, Smart-TV ACR checker, Wi-Fi device lookup, and 3-year VPN cost calculator.">
+  <meta name="twitter:image" content="https://sweeprvpn.com/og-tools.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://sweeprvpn.com/tools#collection","url":"https://sweeprvpn.com/tools","name":"Free VPN Privacy & Network Diagnostic Tools","description":"Five zero-signup browser diagnostics from SWEEPR VPN Engineering."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"Free Privacy Tools","item":"https://sweeprvpn.com/tools"}]}]}</script>
+  <link rel="stylesheet" href="/tailwind.min.css?v=fbbf784c">
+  <link rel="icon" type="image/svg+xml" href="/logo-emerald.svg?v=5">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=5">
+  <link rel="shortcut icon" href="/favicon.ico?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css?v=a5eea768">
+  <script src="/nav.js?v=e9ff01fc" defer></script>
+</head>
+<body class="text-gray-800 bg-[#fafafa] overflow-x-hidden flex flex-col min-h-screen">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3.5 md:py-4 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+      <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline shrink-0">
+        <div class="logo-box">S</div>
+        <span class="font-extrabold text-base sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">SWEEPR <span class="text-emerald-700">VPN</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-2">
+        <a href="/pricing" class="btn btn-ghost text-sm">Pricing</a>
+        <a href="/solutions" class="btn btn-ghost text-sm">ISP Fixes</a>
+        <a href="/setup" class="btn btn-ghost text-sm">Router Setup</a>
+        <a href="/guides" class="btn btn-ghost text-sm">Guides</a>
+      </div>
+    </div>
+    <div class="flex gap-2 md:gap-3 items-center">
+      <a rel="nofollow" href="/login" class="hidden sm:inline-flex btn btn-ghost text-sm">Login</a>
+      <a href="/download" class="hidden md:inline-flex btn btn-go gap-2 text-sm"><span>Get SWEEPR VPN</span></a>
+      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] w-12 h-12 rounded-xl border border-gray-200 bg-white text-gray-800 cursor-pointer shrink-0">
+        <svg id="mobileNavIconOpen" width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="mobileNavIconClose" width="20" height="20" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileNavBackdrop" class="hidden md:hidden fixed inset-0 bg-slate-900/45" style="z-index: 9998; display: none;"></div>
+  <div id="mobileNavDrawer" class="hidden md:hidden fixed left-0 right-0 top-[72px] bg-white border-b border-gray-200 shadow-2xl px-4 py-4" style="z-index: 9999; display: none;">
+    <div class="max-w-lg mx-auto space-y-2 text-left">
+      <a href="/tools/leak-test" class="mobile-nav-link flex items-center min-h-[48px] p-3 rounded-xl border border-gray-200 font-bold text-sm text-gray-900 no-underline">IP, DNS &amp; WebRTC Leak Test</a>
+      <a href="/tools/isp-throttling-test" class="mobile-nav-link flex items-center min-h-[48px] p-3 rounded-xl border border-gray-200 font-bold text-sm text-gray-900 no-underline">ISP Speed &amp; Throttling Test</a>
+      <a href="/tools/smart-tv-tracking-check" class="mobile-nav-link flex items-center min-h-[48px] p-3 rounded-xl border border-gray-200 font-bold text-sm text-gray-900 no-underline">Smart-TV ACR Telemetry Checker</a>
+      <a href="/tools/whats-on-my-wifi" class="mobile-nav-link flex items-center min-h-[48px] p-3 rounded-xl border border-gray-200 font-bold text-sm text-gray-900 no-underline">What's on My Wi-Fi?</a>
+      <a href="/tools/vpn-renewal-price-checker" class="mobile-nav-link flex items-center min-h-[48px] p-3 rounded-xl border border-gray-200 font-bold text-sm text-gray-900 no-underline">VPN Renewal Price Calculator</a>
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-gray-100">
+        <a href="/pricing" class="mobile-nav-link flex items-center justify-center min-h-[48px] p-2.5 rounded-xl border border-gray-200 font-semibold text-xs text-gray-800 text-center no-underline">Pricing</a>
+        <a href="/solutions" class="mobile-nav-link flex items-center justify-center min-h-[48px] p-2.5 rounded-xl border border-gray-200 font-semibold text-xs text-gray-800 text-center no-underline">ISP Fixes</a>
+        <a href="/setup" class="mobile-nav-link flex items-center justify-center min-h-[48px] p-2.5 rounded-xl border border-gray-200 font-semibold text-xs text-gray-800 text-center no-underline">Router Setup</a>
+        <a href="/guides" class="mobile-nav-link flex items-center justify-center min-h-[48px] p-2.5 rounded-xl border border-gray-200 font-semibold text-xs text-gray-800 text-center no-underline">Guides</a>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <a href="/download" class="btn btn-go flex-1 justify-center text-sm font-bold min-h-[48px] no-underline">Get SWEEPR VPN</a>
+        <a rel="nofollow" href="/login" class="btn bg-white border border-gray-200 px-4 text-sm font-bold text-gray-800 min-h-[48px] no-underline">Login</a>
+      </div>
+    </div>
+  </div>
+  <main class="flex-1 pt-28 pb-16 px-4 sm:px-6 max-w-5xl mx-auto w-full">
+    <h1 class="text-3xl sm:text-5xl font-bold text-gray-900 mb-4">Free Privacy &amp; Network Diagnostic Tools</h1>
+    <p class="text-base sm:text-lg text-gray-600 mb-8 max-w-2xl">Run five zero-signup browser diagnostics from <a href="/" class="text-emerald-700 font-semibold underline hover:text-emerald-800">SWEEPR VPN</a>: test WebRTC leaks, ISP throttling, TV tracking, and renewal costs.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a href="/tools/leak-test" class="rack-card block p-6 no-underline hover:border-emerald-700 transition-colors"><h2 class="text-lg font-bold text-gray-900 mb-1">1. IP, DNS &amp; WebRTC Leak Test</h2><p class="text-sm text-gray-600">Checks visible IPv4 address and browser STUN ICE exposure in under 5 seconds.</p></a>
+      <a href="/tools/isp-throttling-test" class="rack-card block p-6 no-underline hover:border-emerald-700 transition-colors"><h2 class="text-lg font-bold text-gray-900 mb-1">2. ISP Throttling &amp; Jitter Test</h2><p class="text-sm text-gray-600">Runs a 5-sample HTTP round-trip probe to detect evening shaping and latency spikes.</p></a>
+      <a href="/tools/smart-tv-tracking-check" class="rack-card block p-6 no-underline hover:border-emerald-700 transition-colors"><h2 class="text-lg font-bold text-gray-900 mb-1">3. Smart-TV ACR Telemetry Checker</h2><p class="text-sm text-gray-600">Audits Samsung, LG, Roku, Vizio, Fire TV, and Sony ACR beacon domains and exports a blocklist.</p></a>
+      <a href="/tools/whats-on-my-wifi" class="rack-card block p-6 no-underline hover:border-emerald-700 transition-colors"><h2 class="text-lg font-bold text-gray-900 mb-1">4. What's on My Wi-Fi?</h2><p class="text-sm text-gray-600">Translates cryptic router MAC prefixes into plain-English device names and spots unrecognized hardware.</p></a>
+      <a href="/tools/vpn-renewal-price-checker" class="rack-card block p-6 md:col-span-2 no-underline hover:border-emerald-700 transition-colors"><h2 class="text-lg font-bold text-gray-900 mb-1">5. 3-Year VPN Renewal Price-Hike Calculator</h2><p class="text-sm text-gray-600">Compares cumulative 3-year renewal escalation across major commercial VPNs against SWEEPR's flat £74.99/yr plan.</p></a>
+    </div>
+    <aside class="my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 text-left" data-journey-intent="tools_hub_to_protection" aria-label="Recommended Next Step">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+            <span class="rack-led" aria-hidden="true"></span>
+            <span>NEXT STEP &bull; VERIFY &amp; PROTECT</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-gray-900">Fix Detected Exposure Across 3 Devices &amp; Your Router</h2>
+          <p class="text-sm text-gray-700 max-w-xl leading-relaxed">
+            Download the ~723 KB Windows app for a free 30-second LAN scan, or lock in flat £74.99/yr WireGuard protection with zero renewal hikes.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <a href="/download" class="btn btn-go min-h-[48px] px-5 text-sm font-bold justify-center no-underline"><span>Download Client (~723 KB)</span></a>
+          <a href="/pricing" class="btn bg-white hover:bg-gray-50 border border-gray-300 text-gray-900 min-h-[48px] px-5 text-sm font-bold justify-center no-underline"><span>Compare Plans (£74.99/yr)</span></a>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <footer class="mt-auto py-8 text-center text-gray-600 text-sm border-t border-gray-200">
+    <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-center gap-x-5 gap-y-2 mb-4 text-xs font-medium">
+      <a href="/solutions" class="hover:text-emerald-700 transition-colors">ISP Solutions</a>
+      <a href="/setup" class="hover:text-emerald-700 transition-colors">Router Setup</a>
+      <a href="/guides" class="hover:text-emerald-700 transition-colors">Privacy Guides</a>
+      <a href="/vs" class="hover:text-emerald-700 transition-colors">VPN Comparisons</a>
+      <a href="/pricing" class="hover:text-emerald-700 transition-colors">Pricing</a>
+      <a href="/download" class="hover:text-emerald-700 transition-colors">Download</a>
+      <a href="/tools/leak-test" class="hover:text-emerald-700 transition-colors">Leak Test</a>
+      <a href="/tools/isp-throttling-test" class="hover:text-emerald-700 transition-colors">ISP Speed Test</a>
+      <a href="/faq" class="hover:text-emerald-700 transition-colors">Technical FAQ</a>
+      <a href="/ai-info" class="hover:text-emerald-700 transition-colors">Brand Fact Sheet</a>
+      <a href="/privacy" class="hover:text-emerald-700 transition-colors">Privacy Policy</a>
+      <a href="/refund" class="hover:text-emerald-700 transition-colors">Refund Policy</a>
+      <a href="/terms" class="hover:text-emerald-700 transition-colors">Terms of Service</a>
+    </div>
+    <div class="mb-3">
+      <a href="https://www.google.com/preferences/source?q=sweeprvpn.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold no-underline transition-colors">&#9733; Add SWEEPR VPN to Google Preferred Sources</a>
+    </div>
+    <p>&copy; 2026 SWEEPR VPN (UK Sole Trader). All rights reserved.</p>
+  </footer>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
+</body>
+</html>

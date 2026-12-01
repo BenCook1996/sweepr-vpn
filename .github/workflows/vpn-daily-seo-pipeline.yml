@@ -59,13 +59,13 @@ jobs:
             KEYWORD_OPPORTUNITIES_AUDIT_LOG.md
           if-no-files-found: ignore
 
-      - name: 4. GSC Winner Lock Consolidation (05:00 Task C)
+      - name: 4. Read-Only Spec, Privacy & Technical SEO Guardrail (No HTML Writes)
         run: |
-          node scripts/consolidate-and-optimize-gsc.mjs
+          node scripts/automations/weekly-spec-privacy-guardrail.mjs --dry-run
 
-      - name: 5. 100/100 Technical SEO, 301 Redirect, Historical GSC 404 Guard & PageSpeed Audit (06:00 Task)
+      - name: 5. Read-Only Technical SEO Audit & pSEO Validator (--no-fix)
         run: |
-          node scripts/daily-seo-pagespeed-audit.mjs
+          node scripts/daily-seo-pagespeed-audit.mjs --no-fix
           node .agents/skills/vpn-seo-and-geo/scripts/pseo_and_seo_validator.mjs --action validate
 
       - name: 6. PAD 4.0 XML & CRM Backlink Verification (Pre-Gate, No Push, IndexNow Deferred)

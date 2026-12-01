@@ -36,7 +36,7 @@ Every sales channel landing page must follow the **5-Section Technical Trust Wir
 2. **Interactive Speed & Latency Proof**:
    - Live server ping table (London, Manchester, Frankfurt, Amsterdam, New York, Zurich) showing real-time load % and WireGuard vs. OpenVPN throughput.
 3. **Verifiable Privacy Architecture (Anti-Skepticism Block)**:
-   - RAM-only diskless servers explanation, Warrant Canary link, open-source client/protocol details, and "Zero Email Required" anonymous account ID preview.
+   - Volatile `tmpfs` peer-state servers explanation, Warrant Canary link, open-source client/protocol details, and "Zero Email Required" anonymous account ID preview.
 4. **1-Page Embedded Checkout (Eliminate Multi-Step Drop-Off)**:
    - Combine Plan Selection + Payment (Apple Pay / Google Pay / Card / Crypto) on a single screen. Never force a 5-field registration form before showing payment options.
 5. **Exit-Intent Rescue Offer**:

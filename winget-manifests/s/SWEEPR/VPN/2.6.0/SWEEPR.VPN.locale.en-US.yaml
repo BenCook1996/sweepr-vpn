@@ -16,7 +16,7 @@ Copyright: Copyright (c) 2026 SWEEPR VPN (UK Sole Trader). All rights reserved.
 CopyrightUrl: https://sweeprvpn.com/terms
 ShortDescription: Lightweight 10Gbps WireGuard VPN, free 30-second Home Wi-Fi device scanner, and Smart-TV ACR telemetry shield.
 Description: >-
-  SWEEPR VPN is an ultra-lightweight (~723 KB) 10Gbps RAM-only WireGuard VPN and Free 30-Second Home Wi-Fi Security Scanner for Windows 10 and Windows 11.
+  SWEEPR VPN is a compact (~723 KB) 10Gbps WireGuard VPN (volatile tmpfs peer state) and Free 30-Second Home Wi-Fi Security Scanner for Windows 10 and Windows 11.
   Protects against public Wi-Fi packet snooping and ISP bandwidth throttling, identifies connected devices on your home Wi-Fi, and blocks Smart-TV ACR telemetry tracking.
 Moniker: sweepr-vpn
 Tags:

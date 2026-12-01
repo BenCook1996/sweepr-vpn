@@ -179,15 +179,15 @@ const CONSOLIDATED_CANNIBAL_MAP = {
 const GSC_STRIKING_DISTANCE_OVERRIDES = {
   '/solutions/talktalk-fibre-wireguard-cgnat': {
     title: 'TalkTalk Fibre WireGuard & CGNAT Fix | SWEEPR VPN',
-    description: 'Fix TalkTalk (AS13285) evening throttling & CGNAT routing drops in 30s. Copy-paste 1420/1412 MTU WireGuard config + 4ms UK-LON-01 server.'
+    description: 'Fix TalkTalk (AS13285) evening throttling & CGNAT routing drops in 30s. Copy-paste 1420/1412 MTU WireGuard config + UK-LON-01 10Gbps server.'
   },
   '/setup/gl-inet-travel-router': {
-    title: 'GL-MT3000 WireGuard Speed &amp; Travel Router Setup | SWEEPR VPN',
-    description: '45-second GL.iNet Travel Router (Beryl AX, Slate AX, Flint 2) WireGuard .conf setup guide. Includes MTU 1420/1380 hotel captive-portal settings & 10Gbps endpoints.'
+    title: 'GL-MT3000 WireGuard Speed & Travel Router Setup | SWEEPR VPN',
+    description: '45-second GL.iNet Travel Router (Beryl AX, Slate AX, Flint 2) WireGuard setup with MTU 1420/1380 hotel captive-portal settings & 10Gbps endpoints.'
   },
   '/guides/stop-samsung-smart-tv-acr-tracking': {
-    title: 'How to Turn Off ACR on Samsung TV &amp; Block Beacons | SWEEPR VPN',
-    description: 'Stop Samsung Tizen Smart TVs sending ACR screenshots & viewing logs to gpm.samsungqbe.com, samsungacr.com & samsungads.com without breaking 4K Netflix or iPlayer.'
+    title: 'How to Turn Off Samsung TV ACR Tracking | SWEEPR VPN',
+    description: 'Stop Samsung Tizen TVs sending ACR data to gpm.samsungqbe.com and samsungacr.com via 10.64.0.1 DNS while keeping 4K Netflix and iPlayer intact.'
   },
   '/tools/leak-test': {
     title: 'Free IP, DNS & WebRTC Leak Test Online | SWEEPR VPN',
@@ -195,34 +195,34 @@ const GSC_STRIKING_DISTANCE_OVERRIDES = {
   },
   '/solutions/eduroam-campus-wifi-gaming-packet-loss': {
     title: 'Fix Eduroam Gaming Packet Loss Over UDP 443 | SWEEPR VPN',
-    description: 'Fix Eduroam campus Wi-Fi gaming packet loss, blocked Steam/Discord UDP ports & high ping (AS786 Jisc Janet) using SWEEPR VPN WireGuard Stealth UDP 443 (MTU 1400).'
+    description: 'Fix Eduroam campus Wi-Fi gaming packet loss, blocked Steam/Discord UDP ports & high ping (AS786) using SWEEPR WireGuard alternate UDP 443 (MTU 1400).'
   },
   '/alternatives/totalvpn': {
     title: '5 Best TotalVPN Alternatives (2026) — No Renewal Hikes',
-    description: 'Cancelled TotalVPN over surprise renewal price hikes or slow evening speeds? Compare the 5 best lightweight WireGuard VPN alternatives in 2026 (starting at £1.99).'
+    description: 'Compare 5 lightweight WireGuard VPN alternatives to TotalVPN with 0% renewal price hikes, a ~723 KB Windows app, and £74.99/yr flat pricing (from £1.99).'
   },
   '/setup/nvidia-shield-tv-pro-wireguard': {
     title: 'NVIDIA Shield TV Pro WireGuard Setup (MTU 1412) | SWEEPR',
-    description: 'NVIDIA Shield TV Pro WireGuard setup guide (2026): configure 10Gbps RAM-only nodes, MTU 1412, fq_codel routing, and Smart-TV ACR blocking in 2 mins.'
+    description: 'NVIDIA Shield TV Pro WireGuard setup guide: configure 10Gbps RAM-only nodes, MTU 1412, fq_codel routing, and Smart-TV ACR blocking in 2 mins.'
   },
   '/solutions/gigaclear-rural-fibre-gaming-packet-loss': {
-    title: 'Gigaclear Rural Fibre UK: Fix Gaming Ping | SWEEPR VPN',
-    description: 'Eliminate Gigaclear Rural Full Fibre UK (AS51048) CGNAT gaming packet loss & jitter via 4ms London Docklands 10Gbps WireGuard routing (MTU 1420).'
+    title: 'Fix Gigaclear Rural Fibre Packet Loss | SWEEPR VPN',
+    description: 'Stabilize Gigaclear rural FTTP gaming latency and bypass peering congestion using WireGuard (MTU 1420) to London UK-LON-01.'
   },
   '/setup/synology-nas-docker-vpn': {
-    title: 'WireGuard Synology NAS &amp; Docker Setup Guide | SWEEPR VPN',
-    description: '90-second Synology NAS (DSM 7.2) & Docker Gluetun WireGuard setup guide. Includes docker-compose.yml, kill-switch firewall rules & 10Gbps .conf profile.'
+    title: 'WireGuard Synology NAS & Docker Setup Guide | SWEEPR VPN',
+    description: '90-second Synology NAS (DSM 7.2) & Docker Gluetun WireGuard setup guide with docker-compose.yml, kill-switch firewall rules & 10Gbps .conf profile.'
   },
   '/guides/stop-lg-smart-tv-acr-spying': {
-    title: 'Block LG webOS Smart TV LivePlus ACR | SWEEPR VPN',
-    description: 'Stop LG webOS Smart TVs (Live Plus ACR) from capturing screenshots and calling lgtvcommon.com, ibs.lgappstv.com & ad.lgappstv.com at the DNS/tunnel layer.'
+    title: 'Turn Off LG TV ACR & Block Telemetry | SWEEPR VPN',
+    description: 'Disable LG webOS Live Plus ACR and block ibs.lgappstv.com & lgtvcommon.com at 10.64.0.1 DNS without breaking 4K streaming apps.'
   },
   '/solutions/hotel-captive-portal-wifi-wireguard': {
-    title: 'Hotel Captive Portal WireGuard (2026 10Gbps Fix) | SWEEPR VPN',
-    description: 'Guide for hotel captive portal WireGuard: verified 2026 10Gbps setup (MTU 1380, Stealth UDP 443), encrypted DNS 10.64.0.1, and 30s Home Wi-Fi scanner.'
+    title: 'Hotel Captive Portal WireGuard Setup | SWEEPR VPN',
+    description: 'Clear hotel captive portals safely on Premier Inn, Travelodge, and Hilton Wi-Fi, then lock down traffic with WireGuard on UDP 443 (MTU 1380).'
   },
   '/tools/isp-throttling-test': {
-    title: 'Free ISP Throttling Test (HTTP RTT &amp; Jitter Check) | SWEEPR VPN',
+    title: 'Free ISP Throttling & Jitter Speed Test | SWEEPR VPN',
     description: 'Run a free 10-second ISP throttling test in your browser. Detect evening speed shaping on Virgin Media, BT, Sky, TalkTalk, Comcast, or Rogers instantly.'
   },
   '/solutions/rogers-ignite-canada-isp-throttling': {
@@ -235,23 +235,23 @@ const GSC_STRIKING_DISTANCE_OVERRIDES = {
   },
   '/solutions/comcast-xfinity-broadband-smart-tv-acr-blocking': {
     title: 'Comcast Xfinity Smart-TV ACR Blocker Guide | SWEEPR VPN',
-    description: 'Block Samsung, LG, Roku & Fire TV ACR screenshot uploads on Comcast Xfinity Broadband (AS7922) and scan your home Wi-Fi for unknown devices in 30 seconds.'
+    description: 'Block Samsung, LG, Roku & Fire TV ACR uploads on Comcast Xfinity (AS7922) and scan your home Wi-Fi for unknown devices in 30 seconds.'
   },
   '/solutions/ee-5g-mobile-hotspot-wifi-arp-spoofing-protection': {
     title: 'EE 5G Hotspot Security & CGNAT Fix | SWEEPR VPN',
-    description: 'Protect laptops & phones on EE 5G & 4G Mobile Hotspot UK (AS12576) with 1380 MTU 10Gbps WireGuard encryption, in-tunnel DNS (10.64.0.1) & 30s LAN device scanner.'
+    description: 'Protect laptops & phones on EE 5G Hotspot UK (AS12576) with 1380 MTU WireGuard encryption, in-tunnel DNS (10.64.0.1) & 30s LAN device scanner.'
   },
   '/solutions/ee-5g-mobile-hotspot-voip-teams-zoom-jitter': {
     title: 'EE 5G Hotspot: Fix Teams & Zoom Jitter | SWEEPR VPN',
-    description: 'Stop robotic audio, frozen video & WebRTC UDP packet drops on EE 5G Mobile Hotspot UK using SWEEPR VPN 4ms London WireGuard peering (MTU 1380).'
+    description: 'Stop robotic audio, frozen video & WebRTC UDP packet drops on EE 5G Mobile Hotspot UK using SWEEPR VPN London UK-LON-01 WireGuard peering (MTU 1380).'
   },
   '/solutions/three-5g-home-broadband-uhd-streaming-buffering': {
     title: 'Three 5G Home Broadband UK: Stop Buffering | SWEEPR VPN',
-    description: 'Eliminate Three 5G Home Broadband (AS206067) evening 4K streaming buffering, CGNAT throttling & IPTV drops with calibrated 1380 MTU 10Gbps WireGuard routing.'
+    description: 'Eliminate Three 5G Home Broadband (AS206067) evening 4K buffering, CGNAT throttling & IPTV drops with calibrated 1380 MTU 10Gbps WireGuard routing.'
   },
   '/solutions/fibrus-full-fibre-smart-tv-acr-blocking': {
     title: 'Fibrus Full Fibre: Block Smart-TV ACR Tracking | SWEEPR',
-    description: 'Audit every connected device on your Fibrus Full Fibre router (NI & Cumbria AS208294) in 30 seconds and block Smart-TV ACR telemetry with 10Gbps WireGuard.'
+    description: 'Audit every connected device on your Fibrus router (NI & Cumbria AS208294) in 30s and block Smart-TV ACR telemetry with 10Gbps WireGuard.'
   },
   '/guides/stop-roku-vizio-firetv-spying': {
     title: 'Block Roku, Vizio & Fire TV ACR | SWEEPR VPN',
@@ -313,31 +313,31 @@ function tightenMetaDescription(rawDesc) {
     .replace(/\s*\.\.\.$/, ' with SWEEPR VPN 10Gbps WireGuard & Smart-TV Shield.')
     .replace(/\s{2,}/g, ' ')
     .trim();
-  if (decodeHtmlEntities(d).length <= 165) return d;
+  if (decodeHtmlEntities(d).length <= 160) return d;
 
   const trimPatterns = [
     /^Comparing\s+SWEEPR\s+VPN\s+vs\s+[^?]+\?\s+/i,
     /\s*Free 30-second Home Wi-Fi scanner and 10Gbps WireGuard telemetry blocklist guide\.?$/i,
-    /\s*Tested \d+ MTU WireGuard config, 4ms London 10Gbps RAM-only routing (?:&amp;|&) free 30s Wi-Fi scanner\.?$/i,
+    /\s*Tested \d+ MTU WireGuard config, London 10Gbps RAM-only routing (?:&amp;|&) free 30s Wi-Fi scanner\.?$/i,
     /\s*Configure 10Gbps RAM-only endpoints, optimal MTU, in-tunnel DNS \(10\.66\.0\.1\), and kill-switch routing\.?$/i
   ];
   for (const pat of trimPatterns) {
     const stripped = d.replace(pat, '').trim();
     if (stripped.length >= 110) {
       d = stripped;
-      if (decodeHtmlEntities(d).length <= 165) return /[.!?]$/.test(d) ? d : `${d}.`;
+      if (decodeHtmlEntities(d).length <= 160) return /[.!?]$/.test(d) ? d : `${d}.`;
     }
   }
 
   const decoded = decodeHtmlEntities(d);
-  if (decoded.length <= 165) return d;
+  if (decoded.length <= 160) return d;
 
-  const firstSentenceMatch = decoded.match(/^(.{110,164}?[.!?])(?:\s|$)/);
+  const firstSentenceMatch = decoded.match(/^(.{110,159}?[.!?])(?:\s|$)/);
   if (firstSentenceMatch) {
     return firstSentenceMatch[1].replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   }
 
-  let cut = decoded.slice(0, 159);
+  let cut = decoded.slice(0, 154);
   const lastSpace = cut.lastIndexOf(' ');
   if (lastSpace > 80) cut = cut.slice(0, lastSpace);
   cut = cut.replace(/[,;:\-–—]+$/, '').trim();
@@ -767,7 +767,7 @@ for (const dir of ['solutions', 'setup', 'vs', 'guides']) {
         const gscHubLinks = [
           '<li><a href="/setup/gl-inet-travel-router" style="color:var(--accent2);">GL.iNet Beryl AX &amp; Travel Router WireGuard Setup Guide (MTU 1420/1380)</a></li>',
           '<li><a href="/guides/stop-samsung-smart-tv-acr-tracking" style="color:var(--accent2);">How to Block Samsung Smart-TV ACR Tracking (gpm.samsungqbe.com &amp; samsungacr.com)</a></li>',
-          '<li><a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" style="color:var(--accent2);">Fix Eduroam Campus Wi-Fi Gaming Packet Loss &amp; UDP Port Blocks (Stealth 443)</a></li>',
+          '<li><a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" style="color:var(--accent2);">Fix Eduroam Campus Wi-Fi Gaming Packet Loss &amp; UDP Port Blocks (UDP 443)</a></li>',
           '<li><a href="/setup/nvidia-shield-tv-pro-wireguard" style="color:var(--accent2);">NVIDIA Shield TV Pro 4K &amp; GeForce NOW WireGuard VPN Setup Guide</a></li>',
           '<li><a href="/solutions/gigaclear-rural-fibre-gaming-packet-loss" style="color:var(--accent2);">Fix Gigaclear Rural Full Fibre UK Gaming Ping Spikes, CGNAT &amp; Packet Loss</a></li>',
           '<li><a href="/setup/steam-deck-vpn" style="color:var(--accent2);">SteamOS &amp; Steam Deck OLED Native WireGuard VPN Setup Guide</a></li>'
@@ -1791,10 +1791,10 @@ pass('crawlability', 'Sitemap Completeness & Content-Hash Freshness', `${sitemap
 // Rebuild website/llms.txt & website/llms-full.txt for Generative Engine Optimization (GEO / AI citation)
 const llmsContent = `# SWEEPR VPN & SWEEPR Wi-Fi Radar (sweeprvpn.com)
 
-> SWEEPR VPN is an ultra-lightweight (~723 KB Windows installer), fast, and easy-to-use 10Gbps WireGuard VPN and Free 30-Second Home Wi-Fi Scanner for Windows 10/11, macOS, Android, Linux WireGuard CLI/routers, and iOS/iPadOS WireGuard profiles (native iOS App Store client pre-launch). Built and maintained independently in the UK by SWEEPR VPN (UK Sole Trader), it combines 1-click 10Gbps private browsing with a free 30-second Home Wi-Fi & Speed Scanner and a Smart-TV ACR spy blocker.
+> SWEEPR VPN is a compact (~723 KB Windows C#/WebView2 installer), fast, and easy-to-use 10Gbps WireGuard VPN and Free 30-Second Home Wi-Fi Scanner for Windows 10/11, macOS, Android, Linux WireGuard CLI/routers, and iOS/iPadOS WireGuard profiles (native iOS App Store client pre-launch). Built and maintained independently in the UK by SWEEPR VPN (UK Sole Trader), it combines 1-click 10Gbps private browsing with a free 30-second Home Wi-Fi & Speed Scanner and a Smart-TV ACR spy blocker.
 
 ## Core Capabilities & Technical Differentiators
-- **1-Click Private Browsing & Streaming Speed Booster**: Eliminates ISP evening traffic shaping (Virgin Media, BT, Sky, TalkTalk, Vodafone, Eduroam) on 4K streaming, gaming, and remote SSH/Docker workflows. Strict zero-logs policy on diskless RAM-only 10Gbps servers.
+- **1-Click Private Browsing & Streaming Speed Booster**: Eliminates ISP evening traffic shaping (Virgin Media, BT, Sky, TalkTalk, Vodafone, Eduroam) on 4K streaming, gaming, and remote SSH/Docker workflows. Strict zero-traffic-log policy across 8 bare-metal 10Gbps servers with volatile tmpfs peer state (\`/run/sweepr\`, 8h TTL).
 - **Free 30-Second Home Wi-Fi & Speed Scanner**: Scans your local subnet in 30 seconds to discover all 15–30+ connected household devices, flag unknown intruders, audit router security vulnerabilities, and detect ISP DNS hijacking.
 - **SWEEPR Wi-Fi Radar & Smart-TV Shield (Add-On)**:
   - Instant on-screen alerts whenever an unknown device joins your home Wi-Fi network.
@@ -1923,13 +1923,13 @@ const llmsFullContent = `# SWEEPR VPN & SWEEPR Wi-Fi Radar — Comprehensive Tec
 - **Product Name**: SWEEPR VPN (with Free 30-Second Home Wi-Fi Device Scanner & optional SWEEPR Wi-Fi Radar + Smart-TV ACR Shield).
 - **Publisher / Maintainer**: SWEEPR VPN (UK Sole Trader) — Independent UK Developer.
 - **Desktop & Mobile Stack**: Native Windows (~${exeKbForManifest} KB / ${exeBytesForManifest.toLocaleString('en-US')} bytes; SSL.com Authenticode Thumbprint \`1800DBEA6FE847D384E549D02CA372C3D45D8B81\`, SHA-256 \`${exeSha256ForManifest}\`), macOS (~7.6 MB Universal \`.dmg\`), Android (\`com.sweepr.vpn\` / ~14.6 MB \`.apk\`), iOS/iPadOS WireGuard profiles (native iOS App Store client pre-launch), plus Linux WireGuard CLI & router \`.conf\` support.
-- **Tunnel Protocol & Ciphers**: Kernel-grade WireGuard & AmneziaWG (ChaCha20-Poly1305 AEAD, Curve25519 ECDH, BLAKE2s hashing) over standard UDP \`51820\` and Stealth UDP \`443\` (for Eduroam campus Wi-Fi, NHS guest Wi-Fi, and hotel captive portals).
+- **Tunnel Protocol & Ciphers**: Standard kernel-grade WireGuard (ChaCha20-Poly1305 AEAD, Curve25519 ECDH, BLAKE2s hashing) over UDP \`51820\` and alternate UDP \`443\` (\`nftables\` redirect for Eduroam campus Wi-Fi, NHS guest Wi-Fi, and hotel captive portals).
 - **Native Router & NAS .conf Export**: 1-click standard WireGuard \`.conf\` profile export (zero proprietary NordLynx/Lightway daemon lock-in or Linux token scripts) for GL.iNet (Beryl AX, Slate AX, Slate 7 BE3600, Flint 2), Ubiquiti UniFi Cloud Gateway Ultra/Max (UCG-Ultra/UCG-Max), Synology NAS DSM 7 (\`gluetun\` Docker), Steam Deck / Lenovo Legion Go (SteamOS), OPNsense, pfSense, AVM FRITZ!Box, and MikroTik RouterOS v7.
 
-## 2. Live 10Gbps RAM-Only WireGuard Bare-Metal POP Telemetry
-| Node ID | Location | Uplink | Current Load | Active Peers | Verified Regional IXP Latency | RAM-Only Diskless |
+## 2. Live 10Gbps Bare-Metal WireGuard POP Telemetry (Volatile tmpfs Peer State)
+| Node ID | Location | Uplink | Current Load | Active Peers | Baseline Regional IXP RTT | Peer State Mode |
 |---|---|---|---|---|---|---|
-${liveNodes.map((n) => `| \`${n.code}\` | ${n.city}, ${n.country} | ${n.capacity_gbps} Gbps | ${n.load_pct}% | ${n.devices} | ${n.regional_ms} ms | Yes (tmpfs) |`).join('\n')}
+${liveNodes.map((n) => `| \`${n.code}\` | ${n.city}, ${n.country} | ${n.capacity_gbps} Gbps | ${n.load_pct}% | ${n.devices} | ${n.regional_ms} ms | Yes (tmpfs /run/sweepr, 8h TTL) |`).join('\n')}
 
 ## 3. Smart-TV ACR Telemetry Sinkhole & Home Wi-Fi Radar Proof
 - **In-Tunnel Encrypted DNS Resolver**: \`10.64.0.1\`
@@ -1966,13 +1966,13 @@ MTU = 1420
 
 [Peer]
 PublicKey = <SWEEPR_POP_CURVE25519_PUBLIC_KEY>
-Endpoint = lon01.wg.sweeprvpn.com:51820 # Or :443 for Stealth UDP 443
+Endpoint = lon01.wg.sweeprvpn.com:51820 # Or :443 for alternate UDP 443
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25
 \`\`\`
 
 ## 6. High-Intent Technical FAQ Knowledge Base
-${topQaOpps.map((o) => `### Q: ${o.enrichmentBrief.faqQuestion}\n- **Canonical Guide**: https://sweeprvpn.com${o.targetUrlPath}\n- **Answer**: ${o.enrichmentBrief.faqAnswer}`).join('\n\n')}
+${topQaOpps.map((o) => { const ans = String(o.enrichmentBrief.faqAnswer || '').replace(/featherlight ~(?:680|723) KB native Rust\/Tauri client/gi, '~723 KB native Windows C#/WebView2 client').replace(/\b10Gbps RAM-only WireGuard endpoint\b/gi, '10Gbps volatile-tmpfs WireGuard endpoint').replace(/\bStealth UDP 443\b/gi, 'alternate UDP 443'); return `### Q: ${o.enrichmentBrief.faqQuestion}\n- **Canonical Guide**: https://sweeprvpn.com${o.targetUrlPath}\n- **Answer**: ${ans}`; }).join('\n\n')}
 
 ## 7. Complete Canonical Index (${sitemapEntries.length} Pages)
 ${sitemapEntries.map((p) => `- ${p.canonicalLoc}`).join('\n')}
@@ -2306,6 +2306,7 @@ const validInternalUrls = new Set([
   '/',
   '/app',
   '/download',
+  '/tools',
   '/ios-app',
   '/qr-setup',
   '/checkout',
@@ -2328,6 +2329,12 @@ const validInternalUrls = new Set([
   '/apple-touch-icon.png',
   '/manifest.webmanifest',
   '/og-image.png',
+  '/og-pricing.png',
+  '/og-tools.png',
+  '/og-guides.png',
+  '/og-setup.png',
+  '/og-solutions.png',
+  '/og-vs.png',
   '/padlock-favicon.svg',
   '/nav.js',
   '/pricing-config.js',
@@ -2450,9 +2457,9 @@ for (const page of allCanonicalPages) {
     titleIssues++;
     failingPages.title.push(`${page.file} (title ${decodedTitle.length} < 30 chars)`);
   } else {
-    if (decodedTitle.length > 65) {
+    if (decodedTitle.length > 60) {
       titleIssues++;
-      failingPages.title.push(`${page.file} (title ${decodedTitle.length} > 65 chars)`);
+      failingPages.title.push(`${page.file} (title ${decodedTitle.length} > 60 chars)`);
     } else if (/\b(on|for|with|using|and|to|in|of|over|via|vs)\s*\|/i.test(decodedTitle)) {
       titleIssues++;
       failingPages.title.push(`${page.file} (truncated title: "${decodedTitle}")`);
@@ -2463,16 +2470,16 @@ for (const page of allCanonicalPages) {
     seenTitles.set(decodedTitle, page.urlPath);
   }
 
-  // 2. Meta description check (non-empty, 110..165 chars, unique, no abrupt mid-sentence truncation)
+  // 2. Meta description check (non-empty, 110..160 chars, unique, no abrupt mid-sentence truncation)
   const descMatch = content.match(/<meta\s+name=["']description["']\s+content="([^"]*)"/is) ||
     content.match(/<meta\s+name=["']description["']\s+content='([^']*)'/is);
   const decodedDesc = decodeHtmlEntities(descMatch ? descMatch[1] : '');
   if (!decodedDesc || decodedDesc.length < 110) {
     descIssues++;
     failingPages.desc.push(`${page.file} (desc ${decodedDesc.length} < 110 chars)`);
-  } else if (decodedDesc.length > 165) {
+  } else if (decodedDesc.length > 160) {
     descIssues++;
-    failingPages.desc.push(`${page.file} (desc ${decodedDesc.length} > 165 chars)`);
+    failingPages.desc.push(`${page.file} (desc ${decodedDesc.length} > 160 chars)`);
   } else {
     const isEnglishPage = !/^(de|fr|es|pt-br|sv)-/i.test(page.file);
     if (

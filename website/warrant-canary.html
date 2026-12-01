@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Warrant Canary &amp; Transparency Report | SWEEPR VPN</title>
   <meta name="description" content="Live Warrant Canary &amp; Zero-Logs Transparency Report for SWEEPR VPN. Verify RAM-only tmpfs WireGuard nodes and zero secret warrants or gag orders.">
@@ -45,21 +45,21 @@
     gtag('config', 'G-7D28EEMNXX');
   </script>
 </head>
-<body class="text-gray-800 flex flex-col min-h-screen">
-  <nav class="glass-nav px-4 md:px-6 py-4 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-3 text-inherit no-underline">
+<body class="text-gray-800 flex flex-col min-h-screen overflow-x-hidden">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3.5 md:py-4 flex items-center justify-between gap-2">
+    <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline shrink-0">
       <div class="logo-box">S</div>
-      <span class="font-extrabold text-xl tracking-tight text-gray-900">SWEEPR <span class="text-emerald-600">VPN</span></span>
+      <span class="font-extrabold text-base sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">SWEEPR <span class="text-emerald-700">VPN</span></span>
     </a>
     <div class="flex gap-2 md:gap-3 items-center">
-      <a href="/privacy" class="btn btn-ghost text-sm">Privacy Policy</a>
+      <a href="/privacy" class="hidden sm:inline-flex btn btn-ghost text-sm">Privacy Policy</a>
       <a href="/tools/leak-test" class="hidden md:inline-flex btn btn-ghost text-sm">IP &amp; DNS Leak Test</a>
-      <a rel="nofollow" href="/login" class="btn btn-ghost text-sm">Login</a>
-      <a href="/download" class="hidden sm:inline-flex btn btn-go gap-2">
+      <a rel="nofollow" href="/login" class="hidden sm:inline-flex btn btn-ghost text-sm">Login</a>
+      <a href="/download" class="hidden md:inline-flex btn btn-go gap-2">
         <span>Get SWEEPR VPN</span>
         <svg width="16" height="16" class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
+      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] w-12 h-12 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
         <svg id="mobileNavIconOpen" width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileNavIconClose" width="20" height="20" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -73,7 +73,7 @@
         <a href="/pricing" class="mobile-nav-link flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-gray-900 font-bold text-sm no-underline"><span>Pricing</span></a>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
         <div class="space-y-1.5">
           <a href="/tools/leak-test" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline">
             <div><div class="text-sm font-bold">Free IP, DNS &amp; WebRTC Leak Test</div><div class="text-xs text-gray-500">Check if your real IP is visible in 5 seconds</div></div>
@@ -86,12 +86,12 @@
         </div>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Comparisons &amp; Guides</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Comparisons &amp; Guides</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-600">&rarr;</span></a>
+          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-700">&rarr;</span></a>
         </div>
       </div>
       <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
@@ -123,19 +123,19 @@
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 tabular-nums">
       <div class="rack-card p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm text-center">
-        <div class="text-3xl font-bold text-emerald-600">0</div>
+        <div class="text-3xl font-bold text-emerald-700">0</div>
         <div class="text-xs font-bold text-gray-700 mt-1">Secret Subpoenas / NSLs</div>
       </div>
       <div class="rack-card p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm text-center">
-        <div class="text-3xl font-bold text-emerald-600">0</div>
+        <div class="text-3xl font-bold text-emerald-700">0</div>
         <div class="text-xs font-bold text-gray-700 mt-1">Gag Orders or Backdoors</div>
       </div>
       <div class="rack-card p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm text-center">
-        <div class="text-3xl font-bold text-emerald-600">0</div>
+        <div class="text-3xl font-bold text-emerald-700">0</div>
         <div class="text-xs font-bold text-gray-700 mt-1">Server Seizures</div>
       </div>
       <div class="rack-card p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm text-center">
-        <div class="text-3xl font-bold text-emerald-600">100%</div>
+        <div class="text-3xl font-bold text-emerald-700">100%</div>
         <div class="text-xs font-bold text-gray-700 mt-1">RAM-Only WireGuard Nodes</div>
       </div>
     </div>
@@ -143,7 +143,7 @@
     <section class="mb-10">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h2 class="text-xl font-bold text-gray-900">1. Plain-Text Warrant Canary Statement (November 2026)</h2>
-        <button type="button" onclick="copyCanaryStatement(this)" class="copy-spring-btn">
+        <button type="button" onclick="copyCanaryStatement(this)" class="copy-spring-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3.5 py-2.5">
           <span class="copy-icon-stack"><svg height="14" class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg height="14" class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span class="copy-label">Copy Canary &amp; SHA-256</span>
         </button>
       </div>
@@ -181,7 +181,7 @@ Canary-Body-SHA256 (Statement-Date through EXE SHA-256, LF):
         Even if a court order were served, SWEEPR VPN's relay infrastructure is engineered so that historical browsing data physically cannot be retrieved:
       </p>
       <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600">
-        <li><strong>Volatile <code class="text-emerald-700 font-semibold">tmpfs</code> State:</strong> Ephemeral WireGuard peer handshakes reside strictly in volatile kernel memory and are rotated or purged automatically when a session ends or power is cycled.</li>
+        <li><strong>Volatile <code class="text-emerald-700 font-semibold">tmpfs</code> State (<code>/run/sweepr</code>):</strong> Active WireGuard peer state resides strictly in volatile kernel memory (<code>/run/sweepr</code>, 8h inactive lease pruning) and is purged automatically on reboot.</li>
         <li><strong>Nullified System &amp; DNS Logs:</strong> On all relay nodes, <code class="text-emerald-700 font-semibold">systemd-journald</code> packet logging is disabled and DNS resolver query logs are piped directly to <code class="text-emerald-700 font-semibold">/dev/null</code>.</li>
         <li><strong>100% Local Home Wi-Fi Device Scanner:</strong> Our free 30-second Home Wi-Fi Device Scanner and Smart-TV ACR Telemetry Radar execute ARP/mDNS discovery strictly on your local device and never transmit your home LAN topology to any server.</li>
       </ul>
@@ -202,19 +202,19 @@ Canary-Body-SHA256 (Statement-Date through EXE SHA-256, LF):
 
   <footer class="mt-auto py-8 text-center text-gray-500 text-sm border-t border-gray-100">
     <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-center gap-x-5 gap-y-2 mb-4 text-xs font-medium">
-      <a href="/solutions" class="hover:text-emerald-600 transition-colors">ISP Solutions</a>
-      <a href="/setup" class="hover:text-emerald-600 transition-colors">Router Setup</a>
-      <a href="/guides" class="hover:text-emerald-600 transition-colors">Privacy Guides</a>
-      <a href="/vs" class="hover:text-emerald-600 transition-colors">VPN Comparisons</a>
-      <a href="/pricing" class="hover:text-emerald-600 transition-colors">Pricing</a>
-      <a href="/download" class="hover:text-emerald-600 transition-colors">Download</a>
-      <a href="/tools/leak-test" class="hover:text-emerald-600 transition-colors">Leak Test</a>
-      <a href="/tools/isp-throttling-test" class="hover:text-emerald-600 transition-colors">ISP Speed Test</a>
-      <a href="/faq" class="hover:text-emerald-600 transition-colors">Technical FAQ</a>
-      <a href="/ai-info" class="hover:text-emerald-600 transition-colors">Brand Fact Sheet</a>
-      <a href="/privacy" class="hover:text-emerald-600 transition-colors">Privacy Policy</a>
-      <a href="/refund" class="hover:text-emerald-600 transition-colors">Refund Policy</a>
-      <a href="/terms" class="hover:text-emerald-600 transition-colors">Terms of Service</a>
+      <a href="/solutions" class="hover:text-emerald-700 transition-colors">ISP Solutions</a>
+      <a href="/setup" class="hover:text-emerald-700 transition-colors">Router Setup</a>
+      <a href="/guides" class="hover:text-emerald-700 transition-colors">Privacy Guides</a>
+      <a href="/vs" class="hover:text-emerald-700 transition-colors">VPN Comparisons</a>
+      <a href="/pricing" class="hover:text-emerald-700 transition-colors">Pricing</a>
+      <a href="/download" class="hover:text-emerald-700 transition-colors">Download</a>
+      <a href="/tools/leak-test" class="hover:text-emerald-700 transition-colors">Leak Test</a>
+      <a href="/tools/isp-throttling-test" class="hover:text-emerald-700 transition-colors">ISP Speed Test</a>
+      <a href="/faq" class="hover:text-emerald-700 transition-colors">Technical FAQ</a>
+      <a href="/ai-info" class="hover:text-emerald-700 transition-colors">Brand Fact Sheet</a>
+      <a href="/privacy" class="hover:text-emerald-700 transition-colors">Privacy Policy</a>
+      <a href="/refund" class="hover:text-emerald-700 transition-colors">Refund Policy</a>
+      <a href="/terms" class="hover:text-emerald-700 transition-colors">Terms of Service</a>
     </div>
     <div class="mb-3">
       <a href="https://www.google.com/preferences/source?q=sweeprvpn.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold no-underline transition-colors">&#9733; Add SWEEPR VPN to Google Preferred Sources</a>
@@ -238,5 +238,40 @@ Canary-Body-SHA256 (Statement-Date through EXE SHA-256, LF):
       }).catch(() => {});
     }
   </script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
 </body>
 </html>

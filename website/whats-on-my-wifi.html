@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Home Wi-Fi Device &amp; Camera Scanner | SWEEPR VPN</title>
-  <meta name="description" content="See every device connected to your home Wi-Fi in 30 seconds. Look up unknown MAC address vendors, spot Smart-TV ACR trackers, and secure your network with SWEEPR." />
+  <meta name="description" content="See every device on your home Wi-Fi in 30 seconds. Look up unknown MAC vendors, spot Smart-TV ACR trackers, and lock down your LAN with SWEEPR VPN." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://sweeprvpn.com/tools/whats-on-my-wifi">
   <meta name="theme-color" content="#10b981" />
@@ -18,8 +18,9 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://sweeprvpn.com/tools/whats-on-my-wifi">
   <meta property="og:title" content="What's on My Wi-Fi? Free 30-Second Home Wi-Fi Device &amp; MAC Vendor Scanner | SWEEPR VPN" />
-  <meta property="og:description" content="See every device connected to your home Wi-Fi in 30 seconds. Look up unknown MAC address vendors, spot Smart-TV ACR trackers, and secure your network with SWEEPR." />
-  <meta property="og:image" content="https://sweeprvpn.com/og-image.png">
+  <meta property="og:description" content="See every device on your home Wi-Fi in 30 seconds. Look up unknown MAC vendors, spot Smart-TV ACR trackers, and lock down your LAN with SWEEPR VPN." />
+  <meta property="og:image" content="https://sweeprvpn.com/og-tools.png">
+  <meta property="og:image:alt" content="SWEEPR VPN Free Privacy &amp; Network Diagnostic Tools (Leak, Speed, ACR &amp; Wi-Fi)" />
   <meta property="og:image:alt" content="What's on My Wi-Fi? Free 30-Second Home Wi-Fi Scanner">
 
   <!-- Twitter Meta -->
@@ -27,7 +28,7 @@
   <meta name="twitter:url" content="https://sweeprvpn.com/tools/whats-on-my-wifi">
   <meta name="twitter:title" content="What's on My Wi-Fi? Free 30-Second Home Wi-Fi Device &amp; MAC Vendor Scanner | SWEEPR VPN" />
   <meta name="twitter:description" content="See every device connected to your home Wi-Fi in 30 seconds. Look up unknown MAC address vendors and Smart-TV trackers." />
-  <meta name="twitter:image" content="https://sweeprvpn.com/og-image.png">
+  <meta name="twitter:image" content="https://sweeprvpn.com/og-tools.png">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://sweeprvpn.com/tools/whats-on-my-wifi#app","name":"SWEEPR What's on My Wi-Fi? MAC Vendor & LAN Diagnostic Tool","url":"https://sweeprvpn.com/tools/whats-on-my-wifi","applicationCategory":"SecurityApplication","operatingSystem":"Windows, macOS, Android, iOS, Browser","offers":{"@type":"Offer","price":"0.00","priceCurrency":"GBP","validFrom":"2026-01-01"},"description":"Free interactive MAC OUI vendor lookup and 30-second Home Wi-Fi Device Scanner that identifies unknown devices, IoT cameras, and Smart-TV ACR trackers on your local network."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"What's on My Wi-Fi?","item":"https://sweeprvpn.com/tools/whats-on-my-wifi"}]}]}</script>
@@ -55,11 +56,11 @@
 </head>
 <body class="text-gray-800 bg-[#fafafa] overflow-x-hidden">
 
-  <nav class="glass-nav px-4 md:px-6 py-4 flex items-center justify-between sticky top-0 z-50">
-    <div class="flex items-center gap-3 md:gap-8">
-      <a href="/" class="flex items-center gap-3 text-inherit no-underline">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3.5 md:py-4 flex items-center justify-between gap-2 sticky top-0 z-50">
+    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+      <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline shrink-0">
         <div class="logo-box">S</div>
-        <span class="font-extrabold text-xl tracking-tight text-gray-900">SWEEPR <span class="text-emerald-600">VPN</span></span>
+        <span class="font-extrabold text-base sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">SWEEPR <span class="text-emerald-700">VPN</span></span>
       </a>
       <div class="hidden md:flex items-center gap-2">
         <a href="/tools/leak-test" class="btn btn-ghost text-sm">IP Leak Test</a>
@@ -69,11 +70,11 @@
       </div>
     </div>
     <div class="flex gap-2 md:gap-3 items-center">
-      <a rel="nofollow" href="/login" class="btn btn-ghost text-sm">Login</a>
-      <a href="/download" class="btn btn-go gap-2 text-sm">
+      <a rel="nofollow" href="/login" class="hidden sm:inline-flex btn btn-ghost text-sm">Login</a>
+      <a href="/download" class="hidden md:inline-flex btn btn-go gap-2 text-sm">
         <span>Download Free Scanner</span>
       </a>
-      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
+      <button type="button" id="mobileNavBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] w-12 h-12 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer shrink-0 shadow-2xs">
         <svg id="mobileNavIconOpen" width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileNavIconClose" width="20" height="20" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -91,7 +92,7 @@
         </a>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Free Privacy &amp; Speed Tools</div>
         <div class="space-y-1.5">
           <a href="/tools/leak-test" class="mobile-nav-link flex items-center justify-between p-3 rounded-xl bg-white hover:bg-emerald-50 border border-gray-200 text-gray-900 no-underline">
             <div><div class="text-sm font-bold">Free IP, DNS &amp; WebRTC Leak Test</div><div class="text-xs text-gray-500">Check if your real IP is visible in 5 seconds</div></div>
@@ -104,12 +105,12 @@
         </div>
       </div>
       <div class="pt-1">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 px-1 mb-1.5">Comparisons &amp; Guides</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-600 px-1 mb-1.5">Comparisons &amp; Guides</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-600">&rarr;</span></a>
-          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-600">&rarr;</span></a>
+          <a href="/solutions" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>ISP Solutions</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/setup" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Router Setups</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/guides" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Privacy Guides</span><span class="text-emerald-700">&rarr;</span></a>
+          <a href="/vs" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 text-xs font-bold text-gray-800 no-underline"><span>Comparisons</span><span class="text-emerald-700">&rarr;</span></a>
         </div>
       </div>
       <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
@@ -129,7 +130,7 @@
         <span>BENCH // PLAIN-ENGLISH IOT OUI & CAMERA TRANSLATOR</span>
       </div>
       <div class="flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums">
-        <span>ACR SINKHOLE: <strong data-live-proof="acr-domains" class="text-emerald-400">65</strong> DOMAINS</span><span>LOOKUP: <strong>IEEE OUI + RTSP :554</strong></span>
+        <span>ACR SINKHOLE: <strong data-live-proof="acr-domains" class="text-emerald-700">65</strong> DOMAINS</span><span>LOOKUP: <strong>IEEE OUI + RTSP :554</strong></span>
       </div>
     </div>
     <div class="text-center max-w-3xl mx-auto mb-10">
@@ -160,14 +161,14 @@
         <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5">
           <label for="macInput" class="block text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2">2. Plain-English IoT Chip &amp; MAC Vendor Translator</label>
           <div class="flex gap-2">
-            <input id="macInput" type="text" placeholder="Type 'Espressif', 'Tuya', 'Murata' or MAC (24:6F:28)" class="flex-1 rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-sm font-mono text-gray-900 focus:border-emerald-500 focus:outline-none" />
-            <button type="button" onclick="lookupMacVendor()" class="btn btn-go text-xs px-4 py-2 shrink-0 cursor-pointer">Translate</button>
+            <input id="macInput" type="text" placeholder="Type 'Espressif', 'Tuya', 'Murata' or MAC (24:6F:28)" class="flex-1 min-h-[48px] rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-sm font-mono text-gray-900 focus:border-emerald-500 focus:outline-none" />
+            <button type="button" onclick="lookupMacVendor()" class="btn btn-go min-w-[48px] min-h-[48px] text-xs px-4 py-2 shrink-0 cursor-pointer">Translate</button>
           </div>
           <div class="flex flex-wrap gap-1.5 mt-2.5">
-            <button type="button" onclick="quickChipLookup('Espressif')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 text-gray-700 cursor-pointer">Espressif Inc.</button>
-            <button type="button" onclick="quickChipLookup('Tuya')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 text-gray-700 cursor-pointer">Tuya Smart</button>
-            <button type="button" onclick="quickChipLookup('Murata')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 text-gray-700 cursor-pointer">Murata Mfg</button>
-            <button type="button" onclick="quickChipLookup('Shenzhen Bilian')" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 text-amber-800 cursor-pointer"><svg height="12" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Shenzhen Bilian</span></button>
+            <button type="button" onclick="quickChipLookup('Espressif')" class="min-w-[48px] min-h-[48px] inline-flex items-center justify-center text-[11px] font-bold px-2.5 py-2 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 text-gray-700 cursor-pointer">Espressif Inc.</button>
+            <button type="button" onclick="quickChipLookup('Tuya')" class="min-w-[48px] min-h-[48px] inline-flex items-center justify-center text-[11px] font-bold px-2.5 py-2 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 text-gray-700 cursor-pointer">Tuya Smart</button>
+            <button type="button" onclick="quickChipLookup('Murata')" class="min-w-[48px] min-h-[48px] inline-flex items-center justify-center text-[11px] font-bold px-2.5 py-2 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 text-gray-700 cursor-pointer">Murata Mfg</button>
+            <button type="button" onclick="quickChipLookup('Shenzhen Bilian')" class="min-w-[48px] min-h-[48px] inline-flex items-center justify-center gap-1 text-[11px] font-bold px-2.5 py-2 rounded-lg bg-white border border-gray-200 hover:border-emerald-400 text-amber-800 cursor-pointer"><svg height="12" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Shenzhen Bilian</span></button>
           </div>
           <div id="macResultBox" class="text-xs font-bold text-emerald-800 mt-2.5 leading-relaxed">Click a cryptic chip name above or paste any 6-character MAC address from your router.</div>
         </div>
@@ -286,7 +287,7 @@
     <section id="wifi-security-guides-mesh" class="mb-8 bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-sm text-left">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 class="text-xl font-bold text-gray-900">Related Home Wi-Fi &amp; Public Hotspot Guides</h2>
-        <a href="/guides" class="text-xs font-bold text-emerald-700 hover:underline">All Wi-Fi Privacy Guides &rarr;</a>
+        <a href="/tools" class="min-h-[48px] inline-flex items-center text-xs font-bold text-emerald-700 hover:underline">All 5 Free Tools &rarr;</a> <a href="/guides" class="min-h-[48px] inline-flex items-center text-xs font-bold text-emerald-700 hover:underline">All Wi-Fi Privacy Guides &rarr;</a>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
         <a href="/guides/detect-unknown-devices-on-home-wifi" class="p-3.5 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 no-underline text-gray-900">
@@ -315,23 +316,39 @@
         </a>
       </div>
     </section>
+<aside class="my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 text-left" data-journey-intent="tool_to_protection" aria-label="Recommended Next Step">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1.5">
+      <div class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+        <span class="rack-led" aria-hidden="true"></span>
+        <span>LIVE LAN RADAR • 30-SECOND SCAN</span>
+      </div>
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900">Run the Live 30s Wi-Fi Intruder &amp; Airbnb Camera Scanner</h2>
+      <p class="text-sm text-gray-700 max-w-xl leading-relaxed">Go beyond static MAC lookups: download SWEEPR to discover active LAN hosts, probe RTSP camera ports, and pause kids Wi-Fi.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+      <a href="/download" class="btn btn-go min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Get 30s Wi-Fi Scanner →</span></a>
+      <a href="/pricing" class="btn bg-white hover:bg-gray-50 border border-gray-300 text-gray-900 min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-5 text-sm font-bold no-underline text-center"><span>Compare Pro Plans</span></a>
+    </div>
+  </div>
+</aside>
 </main>
 
   <footer class="mt-auto py-8 text-center text-gray-500 text-sm border-t border-gray-100">
     <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-center gap-x-5 gap-y-2 mb-4 text-xs font-medium">
-      <a href="/solutions" class="hover:text-emerald-600 transition-colors">ISP Solutions</a>
-      <a href="/setup" class="hover:text-emerald-600 transition-colors">Router Setup</a>
-      <a href="/guides" class="hover:text-emerald-600 transition-colors">Privacy Guides</a>
-      <a href="/vs" class="hover:text-emerald-600 transition-colors">VPN Comparisons</a>
-      <a href="/pricing" class="hover:text-emerald-600 transition-colors">Pricing</a>
-      <a href="/download" class="hover:text-emerald-600 transition-colors">Download</a>
-      <a href="/tools/leak-test" class="hover:text-emerald-600 transition-colors">Leak Test</a>
-      <a href="/tools/isp-throttling-test" class="hover:text-emerald-600 transition-colors">ISP Speed Test</a>
-      <a href="/faq" class="hover:text-emerald-600 transition-colors">Technical FAQ</a>
-      <a href="/ai-info" class="hover:text-emerald-600 transition-colors">Brand Fact Sheet</a>
-      <a href="/privacy" class="hover:text-emerald-600 transition-colors">Privacy Policy</a>
-      <a href="/refund" class="hover:text-emerald-600 transition-colors">Refund Policy</a>
-      <a href="/terms" class="hover:text-emerald-600 transition-colors">Terms of Service</a>
+      <a href="/solutions" class="hover:text-emerald-700 transition-colors">ISP Solutions</a>
+      <a href="/setup" class="hover:text-emerald-700 transition-colors">Router Setup</a>
+      <a href="/guides" class="hover:text-emerald-700 transition-colors">Privacy Guides</a>
+      <a href="/vs" class="hover:text-emerald-700 transition-colors">VPN Comparisons</a>
+      <a href="/pricing" class="hover:text-emerald-700 transition-colors">Pricing</a>
+      <a href="/download" class="hover:text-emerald-700 transition-colors">Download</a>
+      <a href="/tools/leak-test" class="hover:text-emerald-700 transition-colors">Leak Test</a>
+      <a href="/tools/isp-throttling-test" class="hover:text-emerald-700 transition-colors">ISP Speed Test</a>
+      <a href="/faq" class="hover:text-emerald-700 transition-colors">Technical FAQ</a>
+      <a href="/ai-info" class="hover:text-emerald-700 transition-colors">Brand Fact Sheet</a>
+      <a href="/privacy" class="hover:text-emerald-700 transition-colors">Privacy Policy</a>
+      <a href="/refund" class="hover:text-emerald-700 transition-colors">Refund Policy</a>
+      <a href="/terms" class="hover:text-emerald-700 transition-colors">Terms of Service</a>
     </div>
     <div class="mb-3">
       <a href="https://www.google.com/preferences/source?q=sweeprvpn.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold no-underline transition-colors">&#9733; Add SWEEPR VPN to Google Preferred Sources</a>
@@ -420,5 +437,40 @@
       } catch {}
     });
   </script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
 </body>
 </html>

@@ -13,39 +13,44 @@
   <meta property="og:description" content="Step-by-step FreeBSD 14.1 Kernel (if_wg) &amp; pf firewall WireGuard setup guide. Configure 10Gbps RAM-only nodes, optimal MTU, 10.64.0.1 DNS &amp; kill-switch rules." />
   <meta property="og:url" content="https://sweeprvpn.com/setup/freebsd-14-wireguard-kmod" />
   <meta property="og:site_name" content="SWEEPR VPN" />
-  <meta property="og:image" content="https://sweeprvpn.com/og-image.png" />
-  <meta property="og:image:alt" content="SWEEPR VPN 10Gbps WireGuard &amp; Home Wi-Fi Radar" />
+  <meta property="og:image" content="https://sweeprvpn.com/og-setup.png" />
+  <meta property="og:image:alt" content="SWEEPR VPN Standard WireGuard Router, NAS &amp; OS Setup Guides" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://sweeprvpn.com/setup/freebsd-14-wireguard-kmod" />
   <meta name="twitter:title" content="FreeBSD 14 Kernel (if_wg) &amp; pf WireGuard | SWEEPR VPN" />
   <meta name="twitter:description" content="Step-by-step FreeBSD 14.1 Kernel (if_wg) &amp; pf firewall WireGuard setup guide. Configure 10Gbps RAM-only nodes, optimal MTU, 10.64.0.1 DNS &amp; kill-switch rules." />
-  <meta name="twitter:image" content="https://sweeprvpn.com/og-image.png" />
+  <meta name="twitter:image" content="https://sweeprvpn.com/og-setup.png" />
   <meta name="theme-color" content="#070b14" />
   
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SWEEPR VPN","operatingSystem":"Windows 10, Windows 11, macOS, Linux, iOS, Android, OpenWrt","applicationCategory":"SecurityApplication","downloadUrl":"https://sweeprvpn.com/SWEEPRVPN.exe","fileSize":"723KB","offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"1.99","highPrice":"74.99","offerCount":"3"}}</script>
   <style>
     :root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --accent2:#38bdf8; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
-    header { border-bottom:1px solid var(--border); background:rgba(7,11,20,0.92); position:sticky; top:0; z-index:20; backdrop-filter:blur(10px); }
+    html { overflow-x: hidden; }
+    body { margin:0; overflow-x: hidden; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    header { border-bottom:1px solid var(--border); background:rgba(7,11,20,0.92); position:sticky; top:0; z-index:10000; backdrop-filter:blur(10px); }
     .nav { max-width:1100px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
     .brand { font-weight:800; font-size:1.15rem; color:var(--text); text-decoration:none; letter-spacing:-0.02em; }
     .brand span { color:var(--accent); }
     .nav-links { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
     .nav-links a { color:var(--muted); text-decoration:none; font-size:0.92rem; }
     .nav-links a:hover { color:var(--text); }
-    .btn { display:inline-block; background:var(--accent); color:#042f2e; font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none; }
-    .btn-outline { display:inline-block; border:1px solid var(--accent2); color:var(--accent2); font-weight:600; padding:10px 18px; border-radius:8px; text-decoration:none; }
+    .nav-links a.btn, .nav-links a.btn:hover { color:#042f2e; }
+    .nav-links a.btn-outline, .nav-links a.btn-outline:hover { color:var(--accent2); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; max-width:100%; background:var(--accent); color:#042f2e; font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none; text-align:center; }
+    .btn-outline { display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; max-width:100%; border:1px solid var(--accent2); color:var(--accent2); font-weight:600; padding:10px 18px; border-radius:8px; text-decoration:none; text-align:center; }
     .hidden { display:none !important; }
-    #mobileNavBtn { display:none; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; flex-shrink:0; }
+    #mobileNavBtn { display:none; align-items:center; justify-content:center; min-width:48px; min-height:48px; width:48px; height:48px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; flex-shrink:0; }
     #mobileNavBackdrop { position:fixed; inset:0; background:rgba(7,11,20,0.72); backdrop-filter:blur(4px); z-index:9998; }
-    #mobileNavDrawer { position:fixed; left:0; right:0; top:64px; background:#ffffff; color:#0f172a; border-bottom:1px solid #e2e8f0; box-shadow:0 20px 35px rgba(0,0,0,0.35); padding:16px; max-height:calc(100vh - 64px); overflow-y:auto; z-index:9999; }
-    #mobileNavDrawer a { color:#0f172a; text-decoration:none; }
+    #mobileNavDrawer { position:fixed; left:0; right:0; top:76px; background:#ffffff; color:#0f172a; border-bottom:1px solid #e2e8f0; box-shadow:0 20px 35px rgba(0,0,0,0.35); padding:16px; max-height:calc(100vh - 76px); overflow-y:auto; z-index:9999; }
+    #mobileNavDrawer a { color:#0f172a; text-decoration:none; min-height:48px; display:flex; align-items:center; }
     @media (max-width:767px) {
       .nav-links { display:none !important; }
       #mobileNavBtn { display:inline-flex !important; }
     }
-    main { max-width:1020px; margin:0 auto; padding:42px 20px 72px; }
+    main { max-width:1020px; width:100%; min-width:0; margin:0 auto; padding:42px 20px 72px; }
+    article, section { min-width:0; max-width:100%; }
+    h1, h2, h3, p, li { overflow-wrap:anywhere; }
     .badge { display:inline-block; background:rgba(16,185,129,0.14); color:var(--accent); border:1px solid rgba(16,185,129,0.35); padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; margin-bottom:14px; }
     h1 { font-size:2.15rem; line-height:1.2; margin:0 0 16px; letter-spacing:-0.02em; }
     h2 { font-size:1.45rem; margin:34px 0 12px; color:#e2e8f0; }
@@ -53,17 +58,27 @@
     .lead { font-size:1.12rem; color:var(--muted); max-width:840px; margin-bottom:26px; }
     .cta-strip { background:linear-gradient(135deg,#0f172a,#064e3b); border:1px solid rgba(16,185,129,0.4); border-radius:14px; padding:22px; margin:26px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; margin:20px 0; }
-    table { width:100%; border-collapse:collapse; margin:18px 0; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+    table { display:block; max-width:100%; overflow-x:auto; width:100%; border-collapse:collapse; margin:18px 0; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow-y:hidden; }
     th, td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); font-size:0.94rem; }
     th { background:#111c33; color:var(--accent2); font-weight:700; }
-    pre { background:#020617; border:1px solid var(--border); padding:16px; border-radius:10px; overflow-x:auto; color:#a7f3d0; font-size:0.88rem; }
-    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    pre { background:#020617; border:1px solid var(--border); padding:16px; border-radius:10px; max-width:100%; overflow-x:auto; color:#a7f3d0; font-size:0.88rem; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace;  overflow-wrap:anywhere; }
+    pre code { overflow-wrap:normal; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:20px 0; }
     .stat-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
     .stat-label { font-size:0.8rem; color:var(--muted); text-transform:uppercase; }
     .stat-val { font-size:1.3rem; font-weight:800; color:var(--accent); margin-top:4px; }
     footer { border-top:1px solid var(--border); padding:32px 20px; text-align:center; color:var(--muted); font-size:0.88rem; }
     footer a { color:var(--accent2); text-decoration:none; margin:0 8px; }
+      .journey-card { background:#0f172a; border:1px solid rgba(16,185,129,0.45); border-radius:14px; padding:22px; margin:28px 0; text-align:left; }
+    .journey-card-flex { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    .journey-card-copy { flex:1 1 320px; min-width:0; }
+    .journey-card-kicker { display:inline-flex; align-items:center; gap:8px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:0.75rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#34d399; margin-bottom:8px; }
+    .journey-card-dot { width:8px; height:8px; border-radius:999px; background:#10b981; flex-shrink:0; }
+    .journey-card h2 { font-size:1.25rem; line-height:1.3; margin:0 0 8px; color:#f8fafc; }
+    .journey-card p { font-size:0.95rem; line-height:1.55; margin:0; color:#cbd5e1; max-width:640px; }
+    .journey-card-actions { display:flex; flex-wrap:wrap; gap:10px; flex-shrink:0; }
+    @media (max-width:640px) { .journey-card-actions { width:100%; flex-direction:column; } .journey-card-actions a { width:100%; } }
   </style>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -76,7 +91,7 @@
     gtag('config', 'G-7D28EEMNXX');
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"Router & Device Setup Guides","item":"https://sweeprvpn.com/setup"},{"@type":"ListItem","position":3,"name":"FreeBSD 14.1 Kernel WireGuard (if_wg) & pf Firewall Setup: High-Speed 10Gbps WireGuard VPN Setup Guide","item":"https://sweeprvpn.com/setup/freebsd-14-wireguard-kmod"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FreeBSD 14 Kernel (if_wg) & pf WireGuard | SWEEPR VPN","description":"Step-by-step FreeBSD 14.1 Kernel (if_wg) & pf Firewall WireGuard VPN setup guide. Configure 10Gbps RAM-only endpoints, optimal MTU, in-tunnel DNS (10.64.0.1), and kill-switch routing.","proficiencyLevel":"Beginner to Expert","author":{"@type":"Organization","name":"SWEEPR VPN Engineering","description":"Independent UK Developer (SWEEPR VPN (UK Sole Trader))","url":"https://sweeprvpn.com/warrant-canary"},"publisher":{"@type":"Organization","name":"SWEEPR VPN (UK Sole Trader)","logo":{"@type":"ImageObject","url":"https://sweeprvpn.com/logo-emerald.svg"}},"mainEntityOfPage":"https://sweeprvpn.com/setup/freebsd-14-wireguard-kmod","reviewedBy":{"@type":"Organization","name":"SWEEPR Security Engineering Lab","url":"https://sweeprvpn.com/"},"dateModified":"2026-11-26","image":"https://sweeprvpn.com/og-image.png","datePublished":"2026-11-17"}</script><link rel="icon" type="image/svg+xml" href="/logo-emerald.svg?v=5" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FreeBSD 14 Kernel (if_wg) & pf WireGuard | SWEEPR VPN","description":"Step-by-step FreeBSD 14.1 Kernel (if_wg) & pf Firewall WireGuard VPN setup guide. Configure 10Gbps RAM-only endpoints, optimal MTU, in-tunnel DNS (10.64.0.1), and kill-switch routing.","proficiencyLevel":"Beginner to Expert","author":{"@type":"Organization","name":"SWEEPR VPN Engineering","description":"Independent UK Developer (SWEEPR VPN (UK Sole Trader))","url":"https://sweeprvpn.com/warrant-canary"},"publisher":{"@type":"Organization","name":"SWEEPR VPN (UK Sole Trader)","logo":{"@type":"ImageObject","url":"https://sweeprvpn.com/logo-emerald.svg"}},"mainEntityOfPage":"https://sweeprvpn.com/setup/freebsd-14-wireguard-kmod","reviewedBy":{"@type":"Organization","name":"SWEEPR Security Engineering Lab","url":"https://sweeprvpn.com/"},"dateModified":"2026-11-26","image":"https://sweeprvpn.com/og-setup.png","datePublished":"2026-11-17"}</script><link rel="icon" type="image/svg+xml" href="/logo-emerald.svg?v=5" />
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=5" />
   <link rel="shortcut icon" href="/favicon.ico?v=5" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
@@ -120,7 +135,7 @@
   <main>
 <article>
     <span class="badge">BSD Firewall & Server Setup Guide • WireGuard 10Gbps</span>
-    <h1>FreeBSD 14.1 Kernel WireGuard (if_wg) & pf Firewall Setup: High-Speed 10Gbps WireGuard VPN Setup Guide</h1>
+    <h1>FreeBSD 14.1 Kernel WireGuard (if_wg) &amp; pf Firewall Setup</h1>
       <div id="eeat-author-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:0.82rem;color:var(--muted,#94a3b8);margin:10px 0 14px;"><span>Technical documentation by <strong style="color:var(--text,#e5e7eb);">SWEEPR VPN Engineering</strong> &middot; Independent UK Sole Trader</span><span>&bull;</span><span>Updated Nov 2026</span><span>&bull;</span><a href="/warrant-canary" style="color:var(--accent2,#34d399);font-weight:700;text-decoration:underline;">Verified via Cryptographic Warrant Canary &rarr;</a></div>
     <p class="lead">Configure kernel-mode WireGuard (if_wg) on FreeBSD 14.1 with pf packet filter NAT translation and in-tunnel DNS resolution for unmatched stability and throughput.</p>
     <div id="direct-answer" style="margin:18px 0 24px;padding:18px 20px;border-radius:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);">
@@ -154,7 +169,7 @@
     <div class="cta-strip">
       <div>
         <strong>Running FreeBSD on Your Edge Router With Laptops &amp; Phones Downstream?</strong>
-        <div style="color:var(--muted);font-size:0.93rem;">Add SWEEPR desktop apps (~723 KB Win / ~7.6 MB Mac) for travel networks while keeping your home BSD box on a single WireGuard slot.</div>
+        <div style="color:#e2e8f0;font-size:0.93rem;">Add SWEEPR desktop apps (~723 KB Win / ~7.6 MB Mac) for travel networks while keeping your home BSD box on a single WireGuard slot.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a class="btn" href="/download">Download Client Binaries</a>
@@ -244,7 +259,7 @@ pass in quick on $lan_if from $lan_net to any keep state</code></pre>
         <li><a href="/guides/fix-wireguard-mtu-fragmentation-pppoe" style="color:var(--accent2);">Resolving PPPoE MTU blackholes</a></li>
         <li><a href="/setup/gl-inet-travel-router" style="color:var(--accent2);">GL.iNet repeater travel setup</a></li>
         <li><a href="/guides/stop-samsung-smart-tv-acr-tracking" style="color:var(--accent2);">Samsung ACR DNS filtering</a></li>
-        <li><a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" style="color:var(--accent2);">Eduroam Stealth UDP 443 tunneling</a></li>
+        <li><a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" style="color:var(--accent2);">Eduroam WireGuard UDP 443 tunneling</a></li>
         <li><a href="/setup/nvidia-shield-tv-pro-wireguard" style="color:var(--accent2);">Shield TV Pro 4K WireGuard</a></li>
         <li><a href="/solutions/gigaclear-rural-fibre-gaming-packet-loss" style="color:var(--accent2);">Gigaclear CGNAT routing analysis</a></li>
         <li><a href="/setup/steam-deck-vpn" style="color:var(--accent2);">SteamOS immutable WireGuard guide</a></li>
@@ -259,6 +274,19 @@ pass in quick on $lan_if from $lan_net to any keep state</code></pre>
       </ul>
     </div>
 
+<aside class="journey-card" data-journey-intent="router_provisioning" aria-label="Recommended Next Step">
+  <div class="journey-card-flex">
+    <div class="journey-card-copy">
+      <div class="journey-card-kicker"><span class="journey-card-dot" aria-hidden="true"></span><span>FREEBSD 14 • IF_WG KERNEL</span></div>
+      <h2>Validate FreeBSD Kernel Tunnel Egress &amp; DNS Routing</h2>
+      <p>Confirm your if_wg interface routes all jail and workstation DNS lookups through 10.64.0.1 without host leaks.</p>
+    </div>
+    <div class="journey-card-actions">
+      <a href="/tools/leak-test" class="btn">Test FreeBSD Egress →</a>
+      <a href="/pricing" class="btn-outline">Flat Annual Licensing</a>
+    </div>
+  </div>
+</aside>
 </article>
 </main>
   <footer>
@@ -280,5 +308,40 @@ pass in quick on $lan_if from $lan_net to any keep state</code></pre>
     </p>
   </footer>
   <script src="/nav.js?v=e9ff01fc" defer></script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
 </body>
 </html>

@@ -33,7 +33,7 @@ To scale organic entry points rapidly without thin-content penalties, every pSEO
 - **Template B: Router & Device Setup Guides** (`/setup/[device-or-os-slug]-wireguard-openvpn`)
   - Must include copy-paste CLI commands, exact MTU settings, and downloadable sample `.conf` structures.
 - **Template C: Competitor Technical Comparison Matrices** (`/compare/[competitor-slug]-alternative`)
-  - Must compare verifiable technical facts: encryption cipher suites, RAM-only diskless server status, independent audit status, Renewal Price hikes vs. flat transparent pricing, and jurisdiction (14 Eyes vs. privacy haven).
+  - Must compare verifiable technical facts: encryption cipher suites, volatile tmpfs peer-state architecture, independent audit status, Renewal Price hikes vs. flat transparent pricing, and jurisdiction (14 Eyes vs. privacy haven).
 
 ## 3. Interactive Free Tool Lead-Magnets ("Engineering as Marketing")
 
@@ -43,7 +43,7 @@ Interactive tools earn natural backlinks from Reddit, Hacker News, and tech blog
 2. **ISP Bandwidth Throttling & Port-Blocking Checker** (`/tools/isp-throttling-test`)
 3. **Free WireGuard Keypair & Config Generator** (`/tools/wireguard-config-generator`)
 
-> **Conversion Bridge Rule**: Whenever the tool detects an exposed ISP IP, DNS resolver, or unencrypted connection, display a non-intrusive, high-contrast status banner: *"Warning: Your ISP ([Detected ISP]) can log your DNS queries. Encrypt your connection in 30 seconds for £1.99/mo (30-Day Money-Back Guarantee)."*
+> **Conversion Bridge Rule**: Whenever the tool detects an exposed ISP IP, DNS resolver, or unencrypted connection, display a non-intrusive, high-contrast status banner: *"Warning: Your ISP ([Detected ISP]) can log your DNS queries. Encrypt your connection in 30 seconds for £1.99/mo (14-Day Money-Back Guarantee)."*
 
 ## 4. Generative Engine Optimization (GEO / AI Search Visibility)
 

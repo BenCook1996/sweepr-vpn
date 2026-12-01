@@ -4,48 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Defeat ISP Deep Packet Inspection (DPI) &amp; SNI | SWEEPR VPN</title>
-  <meta name="description" content="ISPs deploy commercial DPI appliances to inspect unencrypted SNI headers and throttle streams. Wrap traffic in ChaCha20-Poly1305 WireGuard UDP with 10Gbps nodes." />
+  <meta name="description" content="ISPs deploy DPI appliances to inspect unencrypted SNI headers and throttle streams. Wrap traffic in ChaCha20-Poly1305 WireGuard UDP across 10Gbps nodes." />
   <link rel="canonical" href="https://sweeprvpn.com/guides/stop-isp-deep-packet-inspection-dpi" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:title" content="Defeat ISP Deep Packet Inspection (DPI) &amp; SNI | SWEEPR VPN" />
-  <meta property="og:description" content="ISPs deploy commercial DPI appliances to inspect unencrypted SNI headers and throttle streams. Wrap traffic in ChaCha20-Poly1305 WireGuard UDP with 10Gbps nodes." />
+  <meta property="og:description" content="ISPs deploy DPI appliances to inspect unencrypted SNI headers and throttle streams. Wrap traffic in ChaCha20-Poly1305 WireGuard UDP across 10Gbps nodes." />
   <meta property="og:url" content="https://sweeprvpn.com/guides/stop-isp-deep-packet-inspection-dpi" />
   <meta property="og:site_name" content="SWEEPR VPN" />
-  <meta property="og:image" content="https://sweeprvpn.com/og-image.png" />
-  <meta property="og:image:alt" content="SWEEPR VPN 10Gbps WireGuard &amp; Home Wi-Fi Radar" />
+  <meta property="og:image" content="https://sweeprvpn.com/og-guides.png" />
+  <meta property="og:image:alt" content="SWEEPR VPN Smart-TV ACR, DNS &amp; Public Wi-Fi Privacy Guides" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://sweeprvpn.com/guides/stop-isp-deep-packet-inspection-dpi" />
   <meta name="twitter:title" content="Defeat ISP Deep Packet Inspection (DPI) &amp; SNI | SWEEPR VPN" />
-  <meta name="twitter:description" content="ISPs deploy commercial DPI appliances to inspect unencrypted SNI headers and throttle streams. Wrap traffic in ChaCha20-Poly1305 WireGuard UDP with 10Gbps nodes." />
-  <meta name="twitter:image" content="https://sweeprvpn.com/og-image.png" />
+  <meta name="twitter:description" content="ISPs deploy DPI appliances to inspect unencrypted SNI headers and throttle streams. Wrap traffic in ChaCha20-Poly1305 WireGuard UDP across 10Gbps nodes." />
+  <meta name="twitter:image" content="https://sweeprvpn.com/og-guides.png" />
   <meta name="theme-color" content="#070b14" />
   
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SWEEPR VPN","operatingSystem":"Windows 10, Windows 11, macOS, Linux, iOS, Android, OpenWrt","applicationCategory":"SecurityApplication","downloadUrl":"https://sweeprvpn.com/SWEEPRVPN.exe","fileSize":"723KB","offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"1.99","highPrice":"74.99","offerCount":"3"}}</script>
   <style>
     :root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --accent2:#38bdf8; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
-    header { border-bottom:1px solid var(--border); background:rgba(7,11,20,0.92); position:sticky; top:0; z-index:20; backdrop-filter:blur(10px); }
+    html { overflow-x: hidden; }
+    body { margin:0; overflow-x: hidden; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    header { border-bottom:1px solid var(--border); background:rgba(7,11,20,0.92); position:sticky; top:0; z-index:10000; backdrop-filter:blur(10px); }
     .nav { max-width:1100px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
     .brand { font-weight:800; font-size:1.15rem; color:var(--text); text-decoration:none; letter-spacing:-0.02em; }
     .brand span { color:var(--accent); }
     .nav-links { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
     .nav-links a { color:var(--muted); text-decoration:none; font-size:0.92rem; }
     .nav-links a:hover { color:var(--text); }
-    .btn { display:inline-block; background:var(--accent); color:#042f2e; font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none; }
-    .btn-outline { display:inline-block; border:1px solid var(--accent2); color:var(--accent2); font-weight:600; padding:10px 18px; border-radius:8px; text-decoration:none; }
+    .nav-links a.btn, .nav-links a.btn:hover { color:#042f2e; }
+    .nav-links a.btn-outline, .nav-links a.btn-outline:hover { color:var(--accent2); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; max-width:100%; background:var(--accent); color:#042f2e; font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none; text-align:center; }
+    .btn-outline { display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; max-width:100%; border:1px solid var(--accent2); color:var(--accent2); font-weight:600; padding:10px 18px; border-radius:8px; text-decoration:none; text-align:center; }
     .hidden { display:none !important; }
-    #mobileNavBtn { display:none; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; flex-shrink:0; }
+    #mobileNavBtn { display:none; align-items:center; justify-content:center; min-width:48px; min-height:48px; width:48px; height:48px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; flex-shrink:0; }
     #mobileNavBackdrop { position:fixed; inset:0; background:rgba(7,11,20,0.72); backdrop-filter:blur(4px); z-index:9998; }
-    #mobileNavDrawer { position:fixed; left:0; right:0; top:64px; background:#ffffff; color:#0f172a; border-bottom:1px solid #e2e8f0; box-shadow:0 20px 35px rgba(0,0,0,0.35); padding:16px; max-height:calc(100vh - 64px); overflow-y:auto; z-index:9999; }
-    #mobileNavDrawer a { color:#0f172a; text-decoration:none; }
+    #mobileNavDrawer { position:fixed; left:0; right:0; top:76px; background:#ffffff; color:#0f172a; border-bottom:1px solid #e2e8f0; box-shadow:0 20px 35px rgba(0,0,0,0.35); padding:16px; max-height:calc(100vh - 76px); overflow-y:auto; z-index:9999; }
+    #mobileNavDrawer a { color:#0f172a; text-decoration:none; min-height:48px; display:flex; align-items:center; }
     @media (max-width:767px) {
       .nav-links { display:none !important; }
       #mobileNavBtn { display:inline-flex !important; }
     }
-    main { max-width:1020px; margin:0 auto; padding:42px 20px 72px; }
+    main { max-width:1020px; width:100%; min-width:0; margin:0 auto; padding:42px 20px 72px; }
+    article, section { min-width:0; max-width:100%; }
+    h1, h2, h3, p, li { overflow-wrap:anywhere; }
     .badge { display:inline-block; background:rgba(16,185,129,0.14); color:var(--accent); border:1px solid rgba(16,185,129,0.35); padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; margin-bottom:14px; }
     h1 { font-size:2.15rem; line-height:1.2; margin:0 0 16px; letter-spacing:-0.02em; }
     h2 { font-size:1.45rem; margin:34px 0 12px; color:#e2e8f0; }
@@ -53,17 +58,27 @@
     .lead { font-size:1.12rem; color:var(--muted); max-width:840px; margin-bottom:26px; }
     .cta-strip { background:linear-gradient(135deg,#0f172a,#064e3b); border:1px solid rgba(16,185,129,0.4); border-radius:14px; padding:22px; margin:26px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; margin:20px 0; }
-    table { width:100%; border-collapse:collapse; margin:18px 0; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+    table { display:block; max-width:100%; overflow-x:auto; width:100%; border-collapse:collapse; margin:18px 0; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow-y:hidden; }
     th, td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); font-size:0.94rem; }
     th { background:#111c33; color:var(--accent2); font-weight:700; }
-    pre { background:#020617; border:1px solid var(--border); padding:16px; border-radius:10px; overflow-x:auto; color:#a7f3d0; font-size:0.88rem; }
-    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    pre { background:#020617; border:1px solid var(--border); padding:16px; border-radius:10px; max-width:100%; overflow-x:auto; color:#a7f3d0; font-size:0.88rem; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace;  overflow-wrap:anywhere; }
+    pre code { overflow-wrap:normal; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:20px 0; }
     .stat-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
     .stat-label { font-size:0.8rem; color:var(--muted); text-transform:uppercase; }
     .stat-val { font-size:1.3rem; font-weight:800; color:var(--accent); margin-top:4px; }
     footer { border-top:1px solid var(--border); padding:32px 20px; text-align:center; color:var(--muted); font-size:0.88rem; }
     footer a { color:var(--accent2); text-decoration:none; margin:0 8px; }
+      .journey-card { background:#0f172a; border:1px solid rgba(16,185,129,0.45); border-radius:14px; padding:22px; margin:28px 0; text-align:left; }
+    .journey-card-flex { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    .journey-card-copy { flex:1 1 320px; min-width:0; }
+    .journey-card-kicker { display:inline-flex; align-items:center; gap:8px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:0.75rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#34d399; margin-bottom:8px; }
+    .journey-card-dot { width:8px; height:8px; border-radius:999px; background:#10b981; flex-shrink:0; }
+    .journey-card h2 { font-size:1.25rem; line-height:1.3; margin:0 0 8px; color:#f8fafc; }
+    .journey-card p { font-size:0.95rem; line-height:1.55; margin:0; color:#cbd5e1; max-width:640px; }
+    .journey-card-actions { display:flex; flex-wrap:wrap; gap:10px; flex-shrink:0; }
+    @media (max-width:640px) { .journey-card-actions { width:100%; flex-direction:column; } .journey-card-actions a { width:100%; } }
   </style>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -76,7 +91,7 @@
     gtag('config', 'G-7D28EEMNXX');
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprvpn.com/"},{"@type":"ListItem","position":2,"name":"Smart-TV & Wi-Fi Privacy Guides","item":"https://sweeprvpn.com/guides"},{"@type":"ListItem","position":3,"name":"How to Defeat ISP Deep Packet Inspection (DPI) & SNI Censorship with WireGuard","item":"https://sweeprvpn.com/guides/stop-isp-deep-packet-inspection-dpi"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Defeat ISP Deep Packet Inspection (DPI) & SNI | SWEEPR VPN","description":"ISPs deploy commercial DPI appliances to inspect unencrypted SNI headers and throttle specific traffic types. SWEEPR VPN wraps all flows into a single ChaCha20-Poly1305 encrypted UDP stream. Free 30-second Home Wi-Fi scanner and 10Gbps WireGuard telemetry blocklist guide.","proficiencyLevel":"Beginner to Expert","author":{"@type":"Organization","name":"SWEEPR VPN Engineering","description":"Independent UK Developer (SWEEPR VPN (UK Sole Trader))","url":"https://sweeprvpn.com/warrant-canary"},"publisher":{"@type":"Organization","name":"SWEEPR VPN (UK Sole Trader)","logo":{"@type":"ImageObject","url":"https://sweeprvpn.com/logo-emerald.svg"}},"mainEntityOfPage":"https://sweeprvpn.com/guides/stop-isp-deep-packet-inspection-dpi","reviewedBy":{"@type":"Organization","name":"SWEEPR Security Engineering Lab","url":"https://sweeprvpn.com/"},"dateModified":"2026-11-26","image":"https://sweeprvpn.com/og-image.png","datePublished":"2026-11-17"}</script><link rel="icon" type="image/svg+xml" href="/logo-emerald.svg?v=5" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Defeat ISP Deep Packet Inspection (DPI) & SNI | SWEEPR VPN","description":"ISPs deploy commercial DPI appliances to inspect unencrypted SNI headers and throttle specific traffic types. SWEEPR VPN wraps all flows into a single ChaCha20-Poly1305 encrypted UDP stream. Free 30-second Home Wi-Fi scanner and 10Gbps WireGuard telemetry blocklist guide.","proficiencyLevel":"Beginner to Expert","author":{"@type":"Organization","name":"SWEEPR VPN Engineering","description":"Independent UK Developer (SWEEPR VPN (UK Sole Trader))","url":"https://sweeprvpn.com/warrant-canary"},"publisher":{"@type":"Organization","name":"SWEEPR VPN (UK Sole Trader)","logo":{"@type":"ImageObject","url":"https://sweeprvpn.com/logo-emerald.svg"}},"mainEntityOfPage":"https://sweeprvpn.com/guides/stop-isp-deep-packet-inspection-dpi","reviewedBy":{"@type":"Organization","name":"SWEEPR Security Engineering Lab","url":"https://sweeprvpn.com/"},"dateModified":"2026-11-26","image":"https://sweeprvpn.com/og-guides.png","datePublished":"2026-11-17"}</script><link rel="icon" type="image/svg+xml" href="/logo-emerald.svg?v=5" />
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=5" />
   <link rel="shortcut icon" href="/favicon.ico?v=5" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
@@ -125,7 +140,7 @@
     <p class="lead">ISPs deploy commercial DPI appliances to inspect unencrypted SNI headers and throttle specific traffic types. SWEEPR VPN wraps all flows into a single ChaCha20-Poly1305 encrypted WireGuard UDP stream.</p>
     <div id="direct-answer" style="margin:18px 0 24px;padding:18px 20px;border-radius:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);">
       <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent2,#34d399);margin-bottom:6px;">Direct Answer</div>
-      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Broadband DPI middleboxes inspect plaintext TLS ClientHello SNI headers to classify streaming traffic and impose evening token-bucket QoS throttling. ChaCha20-Poly1305 WireGuard encapsulation on UDP 51820 or Stealth port 443 conceals SNI hostnames completely, restoring peak bandwidth verifiable via <code>tshark</code> packet inspection and our browser ISP latency variance test.</p>
+      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Broadband DPI middleboxes inspect plaintext TLS ClientHello SNI headers to classify streaming traffic and impose evening token-bucket QoS throttling. ChaCha20-Poly1305 WireGuard encapsulation on UDP 51820 or Alternate WireGuard port 443 conceals SNI hostnames completely, restoring peak bandwidth verifiable via <code>tshark</code> packet inspection and our browser ISP latency variance test.</p>
       <div style="padding-top:10px;border-top:1px solid rgba(16,185,129,0.22);font-size:0.84rem;font-weight:700;">
         <a href="/tools/leak-test" style="color:var(--accent2,#34d399);text-decoration:underline;">Verify Tunnel Encryption &amp; Zero DNS Exposure &rarr;</a>
       </div>
@@ -134,7 +149,7 @@
     <div class="cta-strip">
       <div>
         <strong>Blind ISP SNI Inspection &amp; Evening Token-Bucket QoS Shapers</strong>
-        <div style="color:var(--muted);font-size:0.93rem;">SWEEPR VPN encapsulates every session in ChaCha20-Poly1305 WireGuard over <code>udp/51820</code> or Stealth <code>udp/443</code> across 10Gbps <code>fq_codel</code> nodes.</div>
+        <div style="color:#e2e8f0;font-size:0.93rem;">SWEEPR VPN encapsulates every session in ChaCha20-Poly1305 WireGuard over <code>udp/51820</code> or Alternate <code>udp/443</code> across 10Gbps <code>fq_codel</code> nodes.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a class="btn" href="/download">Download WireGuard App</a>
@@ -146,11 +161,11 @@
   <p>Even when you browse HTTPS websites, the initial TLS handshake exposes the destination domain name in clear text inside the <strong>Server Name Indication (SNI)</strong> extension of the <code>ClientHello</code> packet. Inline Deep Packet Inspection (DPI) appliances positioned at broadband network gateways (such as residential UK networks on <code>AS5089</code> and <code>AS2856</code>) parse those SNI strings alongside QUIC Initial headers and sustained UDP flow heuristics.</p>
   <p>Once an automated DPI classifier tags a flow as 4K video CDN traffic, peer-to-peer transfer, or cloud backup during 19:00–23:00 peak hours, upstream QoS policers apply a <strong>token-bucket rate limiter</strong>. Bursts pass briefly while the bucket drains, after which packets are queued or tail-dropped—triggering buffering stalls and TCP congestion backoff even on gigabit lines.</p>
 
-  <h2>2. Why ChaCha20-Poly1305 WireGuard (<code>udp/51820</code> &amp; <code>udp/443</code> Stealth) Neutralizes SNI Profiling</h2>
+  <h2>2. Why ChaCha20-Poly1305 WireGuard (<code>udp/51820</code> &amp; Alternate <code>udp/443</code>) Neutralizes SNI Profiling</h2>
   <p>WireGuard replaces verbose protocol headers and plaintext TLS certificates with a silent <code>Noise_IKpsk2</code> handshake and minimal 4-byte packet type framing. Every inner IP header, TCP/UDP port, DNS lookup, and TLS SNI field is authenticated and encrypted using <strong>ChaCha20-Poly1305</strong> before leaving your device:</p>
   <ul>
     <li><strong>Standard WireGuard (<code>udp/51820</code>):</strong> Zero plaintext SNI strings, zero X.509 certificate metadata, and line-rate kernel encryption on 10Gbps bare-metal nodes running <code>fq_codel</code> Active Queue Management.</li>
-    <li><strong>Stealth Mode (<code>udp/443</code>):</strong> Moves outer WireGuard encapsulation onto UDP port 443 (identical to HTTP/3 QUIC transport), clearing restrictive campus, enterprise, or mobile carrier firewalls that block port <code>51820</code> while keeping packet overhead minimal.</li>
+    <li><strong>Alternate Port (<code>udp/443</code>):</strong> Moves outer WireGuard encapsulation onto UDP port 443 (identical to HTTP/3 QUIC transport), clearing restrictive campus, enterprise, or mobile carrier firewalls that block port <code>51820</code> while keeping packet overhead minimal.</li>
   </ul>
 
   <h2>3. Proving SNI Concealment &amp; RTT Variance With <code>tshark</code></h2>
@@ -163,7 +178,7 @@ tshark -i eth0 -Y "tls.handshake.extensions_server_name" -T fields -e ip.dst -e 
 tshark -i eth0 -Y "tls.handshake.extensions_server_name" -c 20
 # Output: 0 readable SNI extensions; DPI sees only ChaCha20-Poly1305 UDP frames on :51820 or :443
 
-# 3. Inspect active WireGuard Stealth endpoint (udp/443) &amp; handshake latency:
+# 3. Inspect active Alternate WireGuard endpoint (udp/443) &amp; handshake latency:
 wg show all latest-handshakes</code></pre>
   <p>Compare evening download variance and jitter with and without WireGuard using our <a href="/tools/isp-throttling-test" style="color:var(--accent2);text-decoration:underline;">browser RTT variance &amp; ISP throttling test</a> (plus confirm zero DNS escapes via our <a href="/tools/leak-test" style="color:var(--accent2);text-decoration:underline;">IP &amp; DNS leak test</a>).</p>
 
@@ -174,7 +189,7 @@ wg show all latest-handshakes</code></pre>
         <th>Inspection Vector</th>
         <th>Unencrypted Broadband Flow</th>
         <th>WireGuard Standard (<code>udp/51820</code>)</th>
-        <th>WireGuard Stealth (<code>udp/443</code>)</th>
+        <th>Alternate WireGuard (<code>udp/443</code>)</th>
       </tr>
     </thead>
     <tbody>
@@ -199,16 +214,16 @@ wg show all latest-handshakes</code></pre>
       <tr>
         <td><strong>Queue Management (AQM)</strong></td>
         <td>ISP tail-drop triggers bufferbloat latency spikes</td>
-        <td>10Gbps <code>fq_codel</code> preserves sub-5ms jitter</td>
-        <td>10Gbps <code>fq_codel</code> preserves sub-5ms jitter</td>
+        <td>10Gbps <code>fq_codel</code> mitigates bufferbloat jitter</td>
+        <td>10Gbps <code>fq_codel</code> mitigates bufferbloat jitter</td>
       </tr>
     </tbody>
   </table>
-  <p>SWEEPR VPN provides both <code>udp/51820</code> and <code>udp/443</code> Stealth WireGuard across 3 simultaneous devices plus routers from £6.25/mo (£74.99/yr Annual Plan with a 14-day money-back guarantee); review full specs on <a href="/pricing" style="color:var(--accent2);text-decoration:underline;">our pricing page</a>.</p>
+  <p>SWEEPR VPN provides both <code>udp/51820</code> and Alternate <code>udp/443</code> WireGuard across 3 simultaneous devices plus routers from £6.25/mo (£74.99/yr Annual Plan with a 14-day money-back guarantee); review full specs on <a href="/pricing" style="color:var(--accent2);text-decoration:underline;">our pricing page</a>.</p>
 
   <h2>Frequently Asked Questions</h2>
   <div class="card"><h3>If my browser already uses HTTPS, why can my ISP still throttle specific video or gaming sites?</h3><p>HTTPS encrypts page payloads after the handshake, but standard TLS 1.2 and unencrypted TLS 1.3 ClientHello packets transmit the hostname inside the plaintext SNI field, allowing ISP DPI gear to trigger per-domain QoS shapers.</p></div>
-  <div class="card"><h3>When should I choose <code>udp/443</code> Stealth over default <code>udp/51820</code>?</h3><p>Use <code>udp/51820</code> at home for maximum native throughput; switch to <code>udp/443</code> Stealth whenever hotel, university eduroam, or cellular carrier firewalls drop UDP 51820 handshakes or selectively police VPN ports.</p></div>
+  <div class="card"><h3>When should I choose Alternate <code>udp/443</code> over default <code>udp/51820</code>?</h3><p>Use <code>udp/51820</code> at home for maximum native throughput; switch to Alternate <code>udp/443</code> whenever hotel, university eduroam, or cellular carrier firewalls drop UDP 51820 handshakes or selectively police VPN ports.</p></div>
   <div class="card"><h3>How can I measure if my ISP is throttling my evening connection right now?</h3><p>Run baseline vs encrypted checks on our throttling checker and confirm zero DNS tampering on our <a href="/tools/leak-test" style="color:var(--accent2);text-decoration:underline;">IP &amp; DNS Leak Test</a> during 19:00–23:00 peak hours.</p></div>
 
     <h2>Related Technical Guides &amp; Free Diagnostic Tools</h2>
@@ -218,7 +233,7 @@ wg show all latest-handshakes</code></pre>
 <li><a href="/guides/stop-lg-smart-tv-acr-spying" style="color:var(--accent2);">How to Block LG webOS ACR Tracking</a></li>
 <li><a href="/guides/detect-unknown-devices-on-home-wifi" style="color:var(--accent2);">How to Detect Unknown Devices on Your Home Wi-Fi in 30 Seconds</a></li>
 <li><a href="/setup/gl-inet-travel-router" style="color:var(--accent2);">GL.iNet Beryl AX &amp; Travel Router WireGuard Setup Guide (MTU 1420/1380)</a></li>
-<li><a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" style="color:var(--accent2);">Fix Eduroam Campus Wi-Fi Gaming Packet Loss &amp; UDP Port Blocks (Stealth 443)</a></li>
+<li><a href="/solutions/eduroam-campus-wifi-gaming-packet-loss" style="color:var(--accent2);">Fix Eduroam Campus Wi-Fi Gaming Packet Loss &amp; UDP Port Blocks (UDP 443)</a></li>
 <li><a href="/setup/nvidia-shield-tv-pro-wireguard" style="color:var(--accent2);">NVIDIA Shield TV Pro 4K &amp; GeForce NOW WireGuard VPN Setup Guide</a></li>
 <li><a href="/solutions/gigaclear-rural-fibre-gaming-packet-loss" style="color:var(--accent2);">Fix Gigaclear Rural Full Fibre UK Gaming Ping Spikes, CGNAT &amp; Packet Loss</a></li>
 <li><a href="/setup/steam-deck-vpn" style="color:var(--accent2);">SteamOS &amp; Steam Deck OLED Native WireGuard VPN Setup Guide</a></li>
@@ -231,6 +246,19 @@ wg show all latest-handshakes</code></pre>
       </ul>
     </div>
 
+<aside class="journey-card" data-journey-intent="diagnostic_to_tunnel" aria-label="Recommended Next Step">
+  <div class="journey-card-flex">
+    <div class="journey-card-copy">
+      <div class="journey-card-kicker"><span class="journey-card-dot" aria-hidden="true"></span><span>DPI MIDDLEBOXES • UDP 443 ROUTE</span></div>
+      <h2>Compare Raw Broadband Latency Against Encrypted WireGuard</h2>
+      <p>Detect whether deep packet inspection delays video streams during peak evening hours and switch smoothly to alternate UDP 443.</p>
+    </div>
+    <div class="journey-card-actions">
+      <a href="/tools/isp-throttling-test" class="btn">Detect DPI Throttling →</a>
+      <a href="/pricing" class="btn-outline">View Flat-Rate Plans</a>
+    </div>
+  </div>
+</aside>
 </article>
 </main>
   <footer>
@@ -252,5 +280,40 @@ wg show all latest-handshakes</code></pre>
     </p>
   </footer>
   <script src="/nav.js?v=e9ff01fc" defer></script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/download*" } },
+          { "not": { "href_matches": "/order*" } },
+          { "not": { "href_matches": "/login*" } },
+          { "not": { "href_matches": "/dashboard*" } },
+          { "not": { "href_matches": "/delete-account*" } },
+          { "not": { "href_matches": "/checkout/*" } },
+          { "not": { "href_matches": "/uninstall*" } },
+          { "not": { "href_matches": "/welcome*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "or": [
+          { "href_matches": "/pricing" },
+          { "href_matches": "/tools/leak-test" },
+          { "href_matches": "/tools/isp-throttling-test" }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}
+</script>
 </body>
 </html>

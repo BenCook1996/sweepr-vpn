@@ -583,7 +583,7 @@ const VPN_ANDROID_HTML = `<!DOCTYPE html>
 
       <!-- 2-Column Transport & Status Bar -->
       <div class="c3-metrics-row">
-        <div class="c3-metric-box" style="cursor:pointer" onclick="toggleStealthMode()" title="Tap to switch between standard WireGuard UDP-51820 and Stealth UDP-443">
+        <div class="c3-metric-box" style="cursor:pointer" onclick="toggleStealthMode()" title="Tap to switch between standard WireGuard UDP-51820 and Alternate UDP-443">
           <span style="color:var(--muted)">Port Mode</span>
           <span id="tunnelMetric" class="mono" style="color:var(--accent-fg)">UDP 51820</span>
         </div>
@@ -629,7 +629,7 @@ const VPN_ANDROID_HTML = `<!DOCTYPE html>
         <div style="display:flex;align-items:center;gap:10px">
           <div class="mob-anchor-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
           <div>
-            <div style="font-size:14px;font-weight:800">Stealth WireGuard Port (UDP 443)</div>
+            <div style="font-size:14px;font-weight:800">Alternate WireGuard Port (UDP 443)</div>
             <div style="font-size:11.5px;color:var(--muted)">Uses UDP port 443 to traverse strict campus &amp; hotel Wi-Fi firewalls</div>
           </div>
         </div>
@@ -761,7 +761,7 @@ function renderMobileShields() {
     stealthBtn.style.color = stealthMode ? 'var(--accent-fg)' : 'var(--muted)';
   }
   const metric = document.getElementById('tunnelMetric');
-  if (metric) metric.textContent = stealthMode ? 'Stealth 443' : 'UDP 51820';
+  if (metric) metric.textContent = stealthMode ? 'UDP 443' : 'UDP 51820';
 }
 
 function toggleMobileShield(key) {
@@ -996,7 +996,7 @@ function toggleStealthMode() {
   stealthMode = !stealthMode;
   localStorage.setItem('sweepr_stealth_443', stealthMode ? '1' : '0');
   renderMobileShields();
-  showToast(stealthMode ? 'Stealth UDP-443 Enabled (Firewall bypass)' : 'Standard WireGuard UDP-51820 Active');
+  showToast(stealthMode ? 'Alternate UDP-443 Enabled (Firewall traversal)' : 'Standard WireGuard UDP-51820 Active');
 }
 async function runInAppLeakCheck() {
   const out = document.getElementById('inAppDiagOut');

@@ -114,7 +114,10 @@ Requires=wg-quick@wg0.service
 
 [Service]
 ExecStart=/usr/bin/python3 /usr/local/bin/sweepr_agent.py
+RuntimeDirectory=sweepr
+RuntimeDirectoryMode=0700
 Environment=SWEEPR_AGENT_PORT=${AGENT_PORT}
+Environment=SWEEPR_STATE_DIR=/run/sweepr
 Restart=always
 RestartSec=2
 
