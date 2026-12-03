@@ -12,7 +12,7 @@ This workspace contains the marketing, SEO, digital advertising, and conversion 
    - **Yearly Plan (Core Cash Cow — Save 50%):** £74.99 / year (£6.25/mo equivalent | $95.99 USD | €89.99 EUR | CA$131.99 CAD | A$149.99 AUD | CHF 83.99 | ¥14,999 JPY)
    - **SWEEPR Wi-Fi Radar & Smart-TV Shield Add-On:** +£14.99/yr | +£9.99/6mo | +£1.99/mo
    Upfront 6-month and annual cash collection produces immediate >1.5x Day-1 ROAS, unlocking rapid daily budget scaling.
-4. **Trust Over Corporate Polish**: Privacy buyers distrust flashy corporate claims. Lead with verifiable technical proof: live server load/latency stats, WireGuard config generators, transparent privacy policy, warrant canary, independent or reproducible build verification, and anonymous/frictionless checkout (Apple Pay, Google Pay, Stripe, and Crypto/Monero).
+4. **Trust Over Corporate Polish**: Privacy buyers distrust flashy corporate claims. Lead with verifiable technical proof: live server load/latency stats, WireGuard config generators, transparent privacy policy, warrant canary, independent or reproducible build verification, and frictionless Stripe checkout (Apple Pay, Google Pay, PayPal, Link, Revolut, Amazon Pay, and major cards — Stripe-only; no Crypto/Monero claims).
 
 ## Installed Workspace Marketing Skills
 

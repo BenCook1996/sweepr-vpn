@@ -64,6 +64,9 @@ const ALLOWED_STATIC_EXTENSIONS = new Set([
   '.exe',
   '.dmg',
   '.apk',
+  '.deb',
+  '.rpm',
+  '.appimage',
   '.mobileconfig'
 ]);
 
@@ -3798,6 +3801,46 @@ function getBinaryMeta(filename) {
   return meta;
 }
 
+const LINUX_RELEASE_PACKAGES = {
+  'SWEEPRVPN.deb': {
+    filename: 'SWEEPRVPN.deb',
+    bytes: 2977900,
+    sha256: '1a0d24642882b3bd84c55eca5dee536fbfa9adfdb430d2ec70ea5e9ad2f22801',
+    sizeLabel: '2.84 MB (2,977,900 bytes)',
+    contentType: 'application/vnd.debian.binary-package',
+    releaseUrl: 'https://github.com/BenCook1996/sweepr-vpn/releases/download/v2.6.0/SWEEPRVPN.deb'
+  },
+  'SWEEPRVPN.rpm': {
+    filename: 'SWEEPRVPN.rpm',
+    bytes: 2982833,
+    sha256: '6ec223173dc9252b43520431e474530adf9bacf644e895e8998bdebb7bbf51f7',
+    sizeLabel: '2.84 MB (2,982,833 bytes)',
+    contentType: 'application/x-rpm',
+    releaseUrl: 'https://github.com/BenCook1996/sweepr-vpn/releases/download/v2.6.0/SWEEPRVPN.rpm'
+  },
+  'SWEEPRVPN.AppImage': {
+    filename: 'SWEEPRVPN.AppImage',
+    bytes: 81414648,
+    sha256: '447ab1b8eac33ee23c9446a0def8cc56581daf45db38c6311a8c31342fd5913b',
+    sizeLabel: '77.64 MB (81,414,648 bytes)',
+    contentType: 'application/x-iso9660-appimage',
+    releaseUrl: 'https://github.com/BenCook1996/sweepr-vpn/releases/download/v2.6.0/SWEEPRVPN.AppImage'
+  }
+};
+
+function getLinuxBinaryMeta(filename) {
+  const abs = path.join(__dirname, filename);
+  if (fs.existsSync(abs)) {
+    return {
+      ...getBinaryMeta(filename),
+      releaseUrl: LINUX_RELEASE_PACKAGES[filename]?.releaseUrl || null,
+      contentType: LINUX_RELEASE_PACKAGES[filename]?.contentType || 'application/octet-stream'
+    };
+  }
+  const rel = LINUX_RELEASE_PACKAGES[filename];
+  return rel ? { ...rel } : { filename, bytes: 0, sha256: 'unavailable', sizeLabel: 'unavailable', releaseUrl: null, contentType: 'application/octet-stream' };
+}
+
 function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin = PUBLIC_URL) {
   const uaLower = String(rawUa || '').toLowerCase();
   const isAppleHuman = (osType === 'ios' || osType === 'mac') && !/bot|crawl|spider|slurp|google|bing|gpt|claude|perplexity|applebot|duckduck|yandex|lighthouse|pagespeed/i.test(uaLower);
@@ -3811,6 +3854,9 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
   const exeMeta = getBinaryMeta('SWEEPRVPN.exe');
   const dmgMeta = getBinaryMeta('SWEEPRVPN.dmg');
   const apkMeta = getBinaryMeta('SWEEPRVPN.apk');
+  const debMeta = getLinuxBinaryMeta('SWEEPRVPN.deb');
+  const rpmMeta = getLinuxBinaryMeta('SWEEPRVPN.rpm');
+  const appImageMeta = getLinuxBinaryMeta('SWEEPRVPN.AppImage');
   getCachedFaviconBase64();
   const mcfgCacheKey = `${rawHost || 'sweeprvpn.com'}:${FAVICON_B64_CACHE.mtimeMs}`;
   let mobileconfigMeta = MOBILECONFIG_META_CACHE.get(mcfgCacheKey);
@@ -3864,23 +3910,23 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Download SWEEPR VPN (Windows, macOS, Android &amp; iOS)</title>
-  <meta name="description" content="Download official SWEEPR VPN v2.6.0 installers for Windows 10/11 (.exe), macOS (.dmg), Android (.apk) &amp; iOS with verified SHA-256 checksums.">
+  <title>Download SWEEPR VPN (Windows, macOS, Linux &amp; Mobile)</title>
+  <meta name="description" content="Download official SWEEPR VPN v2.6.0 installers for Windows 10/11 (.exe), macOS (.dmg), Linux (.deb, .rpm, .AppImage), Android (.apk) &amp; iOS with verified SHA-256.">
   <link rel="canonical" href="https://sweeprvpn.com/download">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#10b981">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SWEEPR VPN">
   <meta property="og:locale" content="en_GB">
-  <meta property="og:title" content="Download SWEEPR VPN (Windows, macOS, Android &amp; iOS)">
-  <meta property="og:description" content="Download official SWEEPR VPN v2.6.0 installers for Windows 10/11, macOS, Android, and iOS with free 30s Home Wi-Fi Device Scanner and SHA-256 verification.">
+  <meta property="og:title" content="Download SWEEPR VPN (Windows, macOS, Linux &amp; Mobile)">
+  <meta property="og:description" content="Download official SWEEPR VPN v2.6.0 installers for Windows 10/11, macOS, Linux (.deb/.rpm/.AppImage), Android, and iOS with free 30s Home Wi-Fi Device Scanner.">
   <meta property="og:url" content="https://sweeprvpn.com/download">
   <meta property="og:image" content="https://sweeprvpn.com/og-image.png">
   <meta property="og:image:alt" content="SWEEPR VPN 10Gbps WireGuard &amp; Home Wi-Fi Radar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sweeprvpn.com/download">
-  <meta name="twitter:title" content="Download SWEEPR VPN (Windows, macOS, Android &amp; iOS)">
-  <meta name="twitter:description" content="Download official SWEEPR VPN v2.6.0 installers for Windows 10/11 (.exe), macOS (.dmg), Android (.apk) &amp; iOS with verified SHA-256 checksums.">
+  <meta name="twitter:title" content="Download SWEEPR VPN (Windows, macOS, Linux &amp; Mobile)">
+  <meta name="twitter:description" content="Download official SWEEPR VPN v2.6.0 installers for Windows 10/11 (.exe), macOS (.dmg), Linux (.deb/.rpm/.AppImage), Android (.apk) &amp; iOS with verified SHA-256.">
   <meta name="twitter:image" content="https://sweeprvpn.com/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/logo-emerald.svg?v=5">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
@@ -3982,6 +4028,18 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
         </div>
         <span class="btn btn-go text-xs py-2 px-3 shrink-0">Download .dmg</span>
       </a>
+      <div class="p-4 rounded-xl border ${osType === 'linux' ? 'border-2 border-emerald-500 bg-emerald-50/40' : 'border-gray-200 bg-white'} space-y-2.5 text-left">
+        <div>
+          <div class="font-bold text-sm text-gray-900">🐧 Linux Desktop Installers (.deb, .rpm, .AppImage)</div>
+          <div class="text-xs text-gray-600">v2.6.0 x86_64 &bull; .deb (${debMeta.sizeLabel}) &bull; .rpm (${rpmMeta.sizeLabel}) &bull; .AppImage (${appImageMeta.sizeLabel})</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <a href="/download/SWEEPRVPN.deb" rel="nofollow" class="btn btn-go min-h-[48px] justify-center text-xs px-2">Download .deb</a>
+          <a href="/download/SWEEPRVPN.rpm" rel="nofollow" class="btn btn-go min-h-[48px] justify-center text-xs px-2">Download .rpm</a>
+          <a href="/download/SWEEPRVPN.AppImage" rel="nofollow" class="btn btn-go min-h-[48px] justify-center text-xs px-2">Download .AppImage</a>
+        </div>
+        <div class="text-[11px] text-gray-600">Prefer headless WireGuard? <a href="/setup/linux-cli-wireguard" class="font-bold text-emerald-700 hover:text-emerald-900 underline">Linux CLI &amp; systemd .conf setup guide &rarr;</a></div>
+      </div>
       <a href="/login" rel="nofollow" class="flex items-center justify-between gap-3 p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:border-emerald-400 transition-all no-underline text-gray-900">
         <div>
           <div class="font-extrabold text-sm text-gray-900">Already Purchased? Activate via QR Code</div>
@@ -4003,10 +4061,13 @@ function renderPlatformDownloadPicker(osType = 'other', rawUa = '', hostOrigin =
       <div class="space-y-1.5 pt-1">
         ${renderChecksumRow('Windows (.exe)', exeMeta)}
         ${renderChecksumRow('macOS (.dmg)', dmgMeta)}
+        ${renderChecksumRow('Linux Debian/Ubuntu (.deb)', debMeta)}
+        ${renderChecksumRow('Linux Fedora/RHEL (.rpm)', rpmMeta)}
+        ${renderChecksumRow('Linux Universal (.AppImage)', appImageMeta)}
         ${renderChecksumRow('Android (.apk)', apkMeta)}
         ${renderChecksumRow('iOS (.mobileconfig)', mobileconfigMeta)}
       </div>
-      <div class="pt-1"><strong>Clean Uninstall:</strong> Windows Settings &rarr; Apps &rarr; Installed Apps &rarr; SWEEPR VPN &rarr; Uninstall; macOS drag SWEEPR VPN.app to Trash; Android/iOS standard OS app or profile removal.</div>
+      <div class="pt-1"><strong>Clean Uninstall:</strong> Windows Settings &rarr; Apps &rarr; Installed Apps &rarr; SWEEPR VPN &rarr; Uninstall; macOS drag SWEEPR VPN.app to Trash; Linux <code>sudo apt remove sweepr-vpn</code> / <code>sudo rpm -e sweepr-vpn</code> / remove <code>.AppImage</code>; Android/iOS standard OS app or profile removal.</div>
       <div class="pt-1"><a href="/warrant-canary" class="font-bold text-emerald-700 hover:text-emerald-900 underline">Verify Signed Release &amp; Cryptographic Warrant Canary &rarr;</a></div>
     </details>
     <div class="flex justify-center pt-4 border-t border-gray-100">
@@ -4713,6 +4774,22 @@ self.addEventListener('fetch', e => {
     if (streamInstallerBinary('SWEEPRVPN.exe', 'application/vnd.microsoft.portable-executable')) return;
   }
 
+  for (const pkgMeta of Object.values(LINUX_RELEASE_PACKAGES)) {
+    const fn = pkgMeta.filename;
+    const fnLower = fn.toLowerCase();
+    const pLower = pathname.toLowerCase();
+    if ((pLower === `/download/${fnLower}` || pLower === `/${fnLower}`) && (req.method === 'GET' || req.method === 'HEAD')) {
+      if (streamInstallerBinary(fn, pkgMeta.contentType)) return;
+      res.writeHead(302, {
+        Location: pkgMeta.releaseUrl,
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+        ...COMMON_SECURITY_HEADERS
+      });
+      return res.end();
+    }
+  }
+
   if ((pathname === '/download/SWEEPRVPN.mobileconfig' || pathname === '/SWEEPRVPN.mobileconfig') && (req.method === 'GET' || req.method === 'HEAD')) {
     return sendIosMobileconfig();
   }
@@ -4721,7 +4798,7 @@ self.addEventListener('fetch', e => {
   // (and ?platform=picker / ?picker=1), while streaming direct binaries only for ?direct=1 or explicit ?platform=<os>.
   if (pathname === '/download' && (req.method === 'GET' || req.method === 'HEAD')) {
     const requestedPlatform = (urlObj.searchParams.get('platform') || '').toLowerCase();
-    const directPlatforms = new Set(['win', 'windows', 'exe', 'mac', 'macos', 'dmg', 'android', 'apk', 'ios', 'mobileconfig', 'ipa', 'linux']);
+    const directPlatforms = new Set(['win', 'windows', 'exe', 'mac', 'macos', 'dmg', 'android', 'apk', 'ios', 'mobileconfig', 'ipa', 'linux', 'deb', 'rpm', 'appimage']);
     const wantsDirectBinary = urlObj.searchParams.get('direct') === '1' || directPlatforms.has(requestedPlatform);
     const showPicker = !wantsDirectBinary;
     const uaLower = ua.toLowerCase();
@@ -4736,7 +4813,9 @@ self.addEventListener('fetch', e => {
 
     let osType = 'windows';
     if (requestedPlatform === 'mac' || requestedPlatform === 'macos' || requestedPlatform === 'dmg') osType = 'mac';
-    else if (requestedPlatform === 'linux') osType = 'linux';
+    else if (requestedPlatform === 'deb') osType = 'deb';
+    else if (requestedPlatform === 'rpm') osType = 'rpm';
+    else if (requestedPlatform === 'linux' || requestedPlatform === 'appimage') osType = 'linux';
     else if (requestedPlatform === 'ios' || requestedPlatform === 'mobileconfig' || requestedPlatform === 'ipa') osType = 'ios';
     else if (requestedPlatform === 'android' || requestedPlatform === 'apk') osType = 'android';
     else if (requestedPlatform === 'win' || requestedPlatform === 'windows' || requestedPlatform === 'exe') osType = 'windows';
@@ -4762,7 +4841,7 @@ self.addEventListener('fetch', e => {
     crm.reportTelemetryEvent({
       event_name: 'installer_downloaded',
       category: 'funnel',
-      os: osType,
+      os: osType === 'deb' || osType === 'rpm' ? 'linux' : osType,
       properties: { path: '/download', direct: true }
     }).catch(() => {});
 
@@ -4775,11 +4854,14 @@ self.addEventListener('fetch', e => {
     if (osType === 'mac' && streamInstallerBinary('SWEEPRVPN.dmg', 'application/x-apple-diskimage')) {
       return;
     }
-    if (osType === 'linux') {
+    if (osType === 'deb' || osType === 'rpm' || osType === 'linux') {
+      const pkgName = osType === 'deb' ? 'SWEEPRVPN.deb' : osType === 'rpm' ? 'SWEEPRVPN.rpm' : 'SWEEPRVPN.AppImage';
+      const pkgMeta = LINUX_RELEASE_PACKAGES[pkgName];
+      if (streamInstallerBinary(pkgName, pkgMeta.contentType)) return;
       res.writeHead(302, {
-        Location: '/setup/linux-cli-wireguard',
+        Location: `/download/${pkgName}`,
         'Cache-Control': 'no-store',
-        'X-Robots-Tag': 'noindex, follow',
+        'X-Robots-Tag': 'noindex, nofollow',
         Vary: 'User-Agent, Sec-CH-UA-Platform',
         ...COMMON_SECURITY_HEADERS
       });
