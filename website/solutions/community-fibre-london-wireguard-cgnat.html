@@ -141,7 +141,7 @@
     <p class="lead">Community Fibre delivers multi-gigabit speeds across Greater London, yet residential non-Premium plans live inside 100.64.0.0/10 Carrier-Grade NAT where inbound WAN sessions and remote WireGuard handshakes hit closed upstream translations.</p>
     <div id="direct-answer" style="margin:18px 0 24px;padding:18px 20px;border-radius:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);">
       <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent2,#34d399);margin-bottom:6px;">Direct Answer</div>
-      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Tunneling Community Fibre AS200052 traffic over SWEEPR VPN's London Docklands UK-LON-01 WireGuard node (lon01.wg.sweeprvpn.com, MTU 1420) shields bulk transfers from carrier DPI shaping and prevents CGNAT state table exhaustion. ChaCha20 encryption and 10.64.0.1 DNS protect household IP privacy across three devices and compatible routers.</p>
+      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Tunneling Community Fibre AS200052 traffic over SWEEPR VPN's London Docklands UK-LON-01 WireGuard node (78.141.205.68, MTU 1420) shields bulk transfers from carrier DPI shaping and prevents CGNAT state table exhaustion. ChaCha20 encryption and 10.64.0.1 DNS protect household IP privacy across three devices and compatible routers.</p>
       <div style="padding-top:10px;border-top:1px solid rgba(16,185,129,0.22);font-size:0.84rem;font-weight:700;">
         <a href="/tools/isp-throttling-test" style="color:var(--accent2,#34d399);text-decoration:underline;">Run Free 10s ISP Throttling &amp; Latency Test &rarr;</a>
       </div>
@@ -175,7 +175,7 @@ MTU = 1420
 DNS = 10.64.0.1
 
 [Peer]
-Endpoint = lon01.wg.sweeprvpn.com:51820
+Endpoint = 78.141.205.68:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 20</code></pre>
 

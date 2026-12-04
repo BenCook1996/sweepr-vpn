@@ -8,7 +8,6 @@
   <meta name="description" content="Sign in to your SWEEPR VPN Customer Portal with a one-time email code to manage your subscription, download installers, or update your billing details.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://sweeprvpn.com/login">
-  <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="stylesheet" href="/tailwind.min.css?v=fbbf784c">
   <link rel="icon" type="image/svg+xml" href="/logo-emerald.svg?v=5">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
@@ -16,14 +15,6 @@
   <link rel="shortcut icon" href="/favicon.ico?v=5">
   <link rel="stylesheet" href="/style.css?v=a5eea768">
   <script src="/pricing-config.js?v=d45fc2a8" defer></script>
-  <!-- Google tag (gtag.js) - Sweepr VPN -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-7D28EEMNXX');
-  </script>
 </head>
 <body class="text-gray-800 flex flex-col items-center justify-center min-h-screen px-4 py-8 overflow-x-hidden">
 
@@ -418,7 +409,16 @@
           });
           const data = await res.json();
           if (data.redirect) {
-            window.location.href = data.redirect;
+            const urlParams = new URLSearchParams(window.location.search);
+            const upgrade = urlParams.get('upgrade');
+            const nextParam = urlParams.get('next');
+            let target = data.redirect;
+            if (upgrade && !target.includes('upgrade=')) {
+              target += (target.includes('?') ? '&' : '?') + 'upgrade=' + encodeURIComponent(upgrade);
+            } else if (nextParam && /^\/[a-z0-9/_?=&%-]+$/i.test(nextParam)) {
+              target = nextParam;
+            }
+            window.location.href = target;
           } else {
             showMessage(data.error || "Invalid or expired code.", 'error');
             setLoginLoading(false);

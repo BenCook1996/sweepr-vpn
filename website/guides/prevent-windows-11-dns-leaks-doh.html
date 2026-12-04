@@ -183,7 +183,10 @@ Clear-DnsClientCache</code></pre>
   <pre><code># Manual Windows Defender Firewall fallback blocking non-tunnel DNS (UDP/TCP 53 &amp; DoT 853)
 New-NetFirewallRule -DisplayName "Block Non-Tunnel DNS 53" -Direction Outbound -Action Block -Protocol UDP -RemotePort 53 -InterfaceType Wireless,Wired
 New-NetFirewallRule -DisplayName "Block Non-Tunnel DNS TCP 53" -Direction Outbound -Action Block -Protocol TCP -RemotePort 53 -InterfaceType Wireless,Wired
-New-NetFirewallRule -DisplayName "Block Non-Tunnel DoT 853" -Direction Outbound -Action Block -Protocol TCP -RemotePort 853 -InterfaceType Wireless,Wired</code></pre>
+New-NetFirewallRule -DisplayName "Block Non-Tunnel DoT 853" -Direction Outbound -Action Block -Protocol TCP -RemotePort 853 -InterfaceType Wireless,Wired
+
+# Rollback (remove these firewall rules if disconnecting permanently):
+# Remove-NetFirewallRule -DisplayName "Block Non-Tunnel DNS 53","Block Non-Tunnel DNS TCP 53","Block Non-Tunnel DoT 853"</code></pre>
 
   <h2>4. Windows 11 DNS Leak Vector Matrix</h2>
   <table>

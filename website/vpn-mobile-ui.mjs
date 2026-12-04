@@ -2,7 +2,7 @@ const VPN_ANDROID_HTML = `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>SWEEPR VPN</title>
@@ -17,8 +17,8 @@ const VPN_ANDROID_HTML = `<!DOCTYPE html>
     --muted: #5e6776;
     --border: #dfddd4;
     --border-strong: #cbc8bc;
-    --accent: #059669;
-    --accent-bright: #10b981;
+    --accent: #047857;
+    --accent-bright: #059669;
     --accent-soft: #d1fae5;
     --accent-fg: #065f46;
     --accent-border: #10b981;
@@ -429,7 +429,7 @@ const VPN_ANDROID_HTML = `<!DOCTYPE html>
     padding: 14px;
     border-radius: 14px;
     border: none;
-    background: linear-gradient(135deg, #10b981, #059669);
+    background: linear-gradient(135deg, #047857, #065f46);
     color: #fff;
     font-weight:700;
     font-size: 14px;
@@ -912,7 +912,13 @@ async function activateDevice() {
     if (r.ok && (d.ok || d.valid)) {
       const k = d.licenseKey || d.license_key || raw;
       localStorage.setItem('sweepr_key', k);
-      if (d.email || email) localStorage.setItem('sweepr_email', d.email || email);
+      localStorage.setItem('sweepr_vpn_code', k);
+      localStorage.setItem('sweepr_vpn_license_key', k);
+      const resolvedEmail = d.email || email;
+      if (resolvedEmail) {
+        localStorage.setItem('sweepr_email', resolvedEmail);
+        localStorage.setItem('sweepr_vpn_email', resolvedEmail);
+      }
       document.getElementById('codeInput').value = k;
       document.getElementById('proBadge').textContent = 'PRO ACTIVE';
       msg.style.color = 'var(--accent)';
@@ -949,8 +955,8 @@ async function toggleTunnel() {
     return;
   }
 
-  const key = localStorage.getItem('sweepr_key') || (document.getElementById('codeInput').value || '').trim();
-  const email = localStorage.getItem('sweepr_email') || (document.getElementById('emailInput').value || '').trim();
+  const key = localStorage.getItem('sweepr_vpn_license_key') || localStorage.getItem('sweepr_vpn_code') || localStorage.getItem('sweepr_key') || (document.getElementById('codeInput').value || '').trim();
+  const email = localStorage.getItem('sweepr_vpn_email') || localStorage.getItem('sweepr_email') || (document.getElementById('emailInput').value || '').trim();
   if (!key) {
     showToast('Activate your Pro key or QR code first');
     switchTab('account');
@@ -1067,10 +1073,21 @@ async function exportRouterWgConf() {
 (function init() {
   const savedTheme = localStorage.getItem('sweepr_vpn_theme') || 'light';
   applyTheme(savedTheme);
-  const savedKey = localStorage.getItem('sweepr_key') || '';
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+  if (isIos) {
+    const lbl = document.getElementById('orbLabel');
+    const sub = document.getElementById('statusSubline');
+    if (lbl) lbl.textContent = 'INSTALL SAFARI PROFILE';
+    if (sub) sub.textContent = 'iOS App Store build pre-launch · Uses .mobileconfig & WireGuard .conf';
+  }
+  const savedKey = localStorage.getItem('sweepr_vpn_license_key') || localStorage.getItem('sweepr_vpn_code') || localStorage.getItem('sweepr_key') || '';
   if (savedKey) {
     document.getElementById('codeInput').value = savedKey;
     document.getElementById('proBadge').textContent = 'PRO ACTIVE';
+  }
+  const savedEmail = localStorage.getItem('sweepr_vpn_email') || localStorage.getItem('sweepr_email') || '';
+  if (savedEmail && document.getElementById('emailInput')) {
+    document.getElementById('emailInput').value = savedEmail;
   }
   renderMobileShields();
   renderServers();

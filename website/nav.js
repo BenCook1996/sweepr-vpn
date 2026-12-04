@@ -15,17 +15,18 @@
       window.dataLayer.push(arguments);
     };
 
-  // 1. Headless Bot & Cloud Crawler Suppression (AWS Ashburn / GCP Council Bluffs / 800x600 HeadlessChrome)
+  // 1. Headless Bot, Cloud Crawler & First-Party Opt-Out Suppression
   try {
     const ua = navigator.userAgent || '';
+    const isOptedOut = localStorage.getItem('sweepr_ga4_optout') === '1';
     const isHeadlessBot =
       navigator.webdriver === true ||
       /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Googlebot|bingbot|AhrefsBot|SemrushBot/i.test(ua) ||
       (window.outerWidth === 800 && window.outerHeight === 600 && /Linux/i.test(navigator.platform || ''));
-    if (isHeadlessBot) {
+    if (isHeadlessBot || isOptedOut) {
       window['ga-disable-' + GA_ID] = true;
       window.sweeprTrack = function () {};
-      return;
+      if (isHeadlessBot) return;
     }
   } catch (e) {}
 
@@ -168,6 +169,28 @@
           window.addEventListener('resize', () => updateEdgeMask(wrap), { passive: true });
         }
       });
+    } catch (e) {}
+
+    // 1b) Inject scoped runtime CSS for inline-dark pages missing style.css / tailwind.min.css
+    try {
+      if (!document.getElementById('sweepr-nav-runtime-css') && document.head) {
+        const runtimeStyle = document.createElement('style');
+        runtimeStyle.id = 'sweepr-nav-runtime-css';
+        runtimeStyle.textContent = [
+          '.sweepr-pre-wrap{position:relative}',
+          '.sweepr-pre-wrap .sweepr-pre-copy{position:absolute;top:8px;right:8px;z-index:2;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.92);color:#e2e8f0;font-size:11px;font-weight:600;cursor:pointer}',
+          '.sweepr-pre-wrap .sweepr-pre-copy.is-copied{background:rgba(6,78,59,.95);color:#6ee7b7;border-color:rgba(16,185,129,.5)}',
+          '.sweepr-pre-copy .copy-icon-stack{display:inline-grid;place-items:center;width:14px;height:14px}',
+          '.sweepr-pre-copy .icon-copy,.sweepr-pre-copy .icon-check{grid-area:1/1;width:14px;height:14px}',
+          '.sweepr-pre-copy .icon-copy{opacity:1}',
+          '.sweepr-pre-copy .icon-check{opacity:0}',
+          '.sweepr-pre-copy.is-copied .icon-copy{opacity:0}',
+          '.sweepr-pre-copy.is-copied .icon-check{opacity:1}',
+          '#mobileInstallHelperSheet{position:fixed;left:0;right:0;bottom:0;z-index:10001;background:#ffffff;color:#0f172a;border-top:1px solid #e2e8f0;border-radius:16px 16px 0 0;padding:16px;box-shadow:0 -12px 32px rgba(15,23,42,.22)}',
+          '#mobileInstallHelperSheet.hidden{display:none!important}'
+        ].join('\n');
+        document.head.appendChild(runtimeStyle);
+      }
     } catch (e) {}
 
     // 2) Spring-Swap Copy Buttons on technical WireGuard .conf / CLI <pre> code blocks
@@ -591,6 +614,18 @@ document.addEventListener('DOMContentLoaded', () => {
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeMobileDrawer();
       });
+
+      const desktopMq = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
+      const syncDesktopResize = (ev) => {
+        if ((ev && ev.matches) || (!ev && window.innerWidth >= 768)) {
+          closeMobileDrawer();
+        }
+      };
+      if (desktopMq && typeof desktopMq.addEventListener === 'function') {
+        desktopMq.addEventListener('change', syncDesktopResize);
+      } else {
+        window.addEventListener('resize', () => syncDesktopResize(null), { passive: true });
+      }
     }
   }
 
@@ -878,13 +913,13 @@ document.addEventListener('DOMContentLoaded', () => {
               `2. STEP-BY-STEP REMEDIATION CHECKLIST`,
               `   [Step A] Prevent IPv6 & WebRTC STUN Leaks:`,
               `            Bind traffic to the WireGuard interface and disable unencrypted UDP STUN discovery.`,
-              `   [Step B] Bypass ISP Deep Packet Inspection (DPI) & Port Throttling:`,
-              `            Switch from ISP default DNS to encrypted in-tunnel DNS (10.66.0.1) over WireGuard UDP.`,
+              `   [Step B] Prevent ISP Deep Packet Inspection (DPI) & Port Throttling:`,
+              `            Switch from ISP default DNS to encrypted in-tunnel DNS (10.64.0.1) over WireGuard UDP.`,
               `   [Step C] Verify Fix:`,
               `            Re-run the live audit at https://sweeprvpn.com/tools/leak-test`,
               ``,
               `3. INSTANT 1-CLICK PROTECTION (3 DEVICES)`,
-              `   - Windows / macOS / Linux / iOS / Android: https://sweeprvpn.com/download`,
+              `   - Windows / macOS / Linux / Android (plus Apple .mobileconfig / WireGuard .conf for iOS): https://sweeprvpn.com/download`,
               `   - Pro Annual Plan (Save 50% — £6.25/mo):   https://sweeprvpn.com/order?plan=annual`,
               `====================================================================`
             ].join('\n')

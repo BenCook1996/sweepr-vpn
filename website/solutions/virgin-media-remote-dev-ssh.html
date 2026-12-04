@@ -189,7 +189,7 @@
     
     <div id="direct-answer" class="mb-8 p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-gray-800">
       <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5">Direct Answer</div>
-      <p class="text-sm sm:text-base leading-relaxed">Wrapping Virgin Media AS5089 developer traffic inside SWEEPR VPN's persistent WireGuard tunnel (lon01.wg.sweeprvpn.com, MTU 1420, 15s keepalive) stops Hub 4 and Hub 5 gateways from dropping quiet SSH or Docker sockets. Encrypted 10.64.0.1 DNS prevents ISP DNS interception across three workstations and compatible routers.</p>
+      <p class="text-sm sm:text-base leading-relaxed">Wrapping Virgin Media AS5089 developer traffic inside SWEEPR VPN's persistent WireGuard tunnel (78.141.205.68, MTU 1420, 15s keepalive) stops Hub 4 and Hub 5 gateways from dropping quiet SSH or Docker sockets. Encrypted 10.64.0.1 DNS prevents ISP DNS interception across three workstations and compatible routers.</p>
       <div class="mt-3 pt-3 border-t border-emerald-200/80 text-xs font-bold">
         <a href="/tools/isp-throttling-test" class="text-emerald-800 hover:text-emerald-950 underline">Run Free 10s ISP Throttling &amp; Latency Test &rarr;</a>
       </div>
@@ -234,7 +234,7 @@ MTU = 1420
 DNS = 10.64.0.1
 
 [Peer]
-Endpoint = lon01.wg.sweeprvpn.com:51820
+Endpoint = 78.141.205.68:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 15</pre></div>
     </section>
@@ -244,7 +244,7 @@ PersistentKeepalive = 15</pre></div>
   <p class="text-sm text-slate-300 mb-4">Cut yearly overhead 50% at <span data-price="annualStr">£74.99</span>/yr (<span data-price="annualPerMonthStr">£6.25</span>/mo), pick six-month flexibility at <span data-price="sixMonthStr">£48.99</span> (35% savings), or start for <span data-price="introStr">£1.99</span> month one before £12.49 renewals. Optional +£14.99/yr LAN Radar; 3 dev machines protected under a 14-day refund pledge.</p>
   <div class="flex flex-wrap gap-3">
     <a href="/download" class="btn btn-go text-sm">Download Native Client</a>
-    <a rel="nofollow" href="/order?plan=annual" onclick="try{sessionStorage.setItem('sweepr_selected_plan','annual')}catch(e){}" class="btn btn-ghost text-sm text-white border-slate-500">Activate <span data-price="annualStr">£74.99</span>/yr &rarr;</a>
+    <a rel="nofollow" href="/order?plan=annual" onclick="try{sessionStorage.setItem('sweepr_selected_plan','annual')}catch(e){}" class="btn btn-ghost text-sm text-white border-slate-500" style="background:#1e293b;color:#f8fafc;border:1px solid #64748b;">Activate <span data-price="annualStr">£74.99</span>/yr &rarr;</a>
     <a href="/setup/linux-cli-wireguard" class="text-xs font-bold text-emerald-400 underline self-center ml-auto">Linux wg-quick Setup &rarr;</a>
   </div>
 </div>

@@ -126,6 +126,11 @@ main .flex-1 {
   z-index: 10000;
 }
 
+.glass-nav.sticky {
+  position: sticky;
+  top: 0;
+}
+
 @media (max-width: 420px) {
   .glass-nav { padding-left: 0.75rem; padding-right: 0.75rem; }
   .glass-nav .btn-ghost { padding: 0 0.5rem; font-size: 0.75rem; }

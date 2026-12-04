@@ -141,7 +141,7 @@
     <p class="lead">Budget and business hotels including Premier Inn, Travelodge, and Hilton cap guest VLANs at 3–10 Mbps per MAC, block non-HTTP ports, and leave room neighbors on shared L2 wireless broadcast domains vulnerable to ARP spoofing.</p>
     <div id="direct-answer" style="margin:18px 0 24px;padding:18px 20px;border-radius:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);">
       <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent2,#34d399);margin-bottom:6px;">Direct Answer</div>
-      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Authenticate through the hotel splash portal first, then launch SWEEPR VPN over WireGuard UDP 443 (lon01.wg.sweeprvpn.com, MTU 1380, 10.64.0.1 DNS) to route securely past hospitality port restrictions and per-MAC throttling. ChaCha20 encryption isolates laptops from shared guest-floor ARP snooping across Premier Inn, Travelodge, and Hilton Wi-Fi networks across three travel devices.</p>
+      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Authenticate through the hotel splash portal first, then launch SWEEPR VPN over WireGuard UDP 443 (78.141.205.68, MTU 1380, 10.64.0.1 DNS) to route securely past hospitality port restrictions and per-MAC throttling. ChaCha20 encryption isolates laptops from shared guest-floor ARP snooping across Premier Inn, Travelodge, and Hilton Wi-Fi networks across three travel devices.</p>
       <div style="padding-top:10px;border-top:1px solid rgba(16,185,129,0.22);font-size:0.84rem;font-weight:700;">
         <a href="/tools/isp-throttling-test" style="color:var(--accent2,#34d399);text-decoration:underline;">Run Free 10s ISP Throttling &amp; Latency Test &rarr;</a>
       </div>
@@ -176,7 +176,7 @@ MTU = 1380
 DNS = 10.64.0.1
 
 [Peer]
-Endpoint = lon01.wg.sweeprvpn.com:443
+Endpoint = 78.141.205.68:443
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 15</code></pre>
 

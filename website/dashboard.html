@@ -12,14 +12,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=5">
   <link rel="shortcut icon" href="/favicon.ico?v=5">
   <link rel="stylesheet" href="/style.css?v=a5eea768">
-  <!-- Google tag (gtag.js) - Sweepr VPN -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-7D28EEMNXX');
-  </script>
+  <script src="/pricing-config.js?v=d45fc2a8" defer></script>
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col overflow-x-hidden">
 
@@ -62,7 +55,7 @@
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
               <span>Scan Mobile QR</span>
             </button>
-            <a href="/api/vpn/apple-mobileconfig" class="inline-flex items-center justify-center min-h-[48px] gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white border border-white/15 no-underline">
+            <a href="/download/SWEEPRVPN.mobileconfig" class="inline-flex items-center justify-center min-h-[48px] gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white border border-white/15 no-underline">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               <span>iOS Web App + DNS (.mobileconfig)</span>
             </a>
@@ -222,7 +215,7 @@
             <a href="https://play.google.com/store/apps/details?id=com.sweepr.vpn" target="_blank" rel="noopener" class="btn btn-go justify-center gap-2 text-xs sm:text-sm py-3 no-underline" style="background:#047857;border-color:#065f46;">
               <span>Android (Google Play)</span>
             </a>
-            <a href="/api/vpn/apple-mobileconfig" id="iosProfileLink" class="btn btn-go justify-center gap-2 text-xs sm:text-sm py-3 no-underline" style="background:#1c2128;border-color:#2d343f;">
+            <a href="/download/SWEEPRVPN.mobileconfig" id="iosProfileLink" class="btn btn-go justify-center gap-2 text-xs sm:text-sm py-3 no-underline" style="background:#1c2128;border-color:#2d343f;">
               <span>iOS Web App + DNS (.mobileconfig)</span>
             </a>
           </div>
@@ -265,16 +258,16 @@
           </div>
         </div>
 
-        <!-- CMO Automation 8: Moment-of-Delight Review Velocity & +7 Bonus Days Booster -->
+        <!-- CMO Automation 8: Feedback Collection & Neutral Public Review Links -->
         <div id="momentOfDelightReviewCard" class="rack-card glass-card p-6 bg-white shadow-sm rounded-2xl border border-gray-100 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold font-mono uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200"><svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>10-Second Speed Feedback</span></span>
-              <span id="reviewBonusBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">+7 Bonus Days Free</span>
+              <span id="reviewBonusBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Independent Feedback</span>
             </div>
             <h3 class="font-extrabold text-lg text-gray-900 mb-1">How is your SWEEPR VPN speed &amp; setup experience?</h3>
-            <p class="text-xs text-gray-500 mb-3 leading-relaxed">
-              Tap a star rating below. 5-star ratings unlock an instant <strong>+7 Bonus Days credit</strong> on your subscription and help independent privacy buyers find us!
+            <p class="text-xs text-gray-600 mb-3 leading-relaxed">
+              Share your experience below. Your feedback goes straight to our engineering team, and all users receive direct public review links regardless of rating.
             </p>
             <div id="portalStarButtonsRow" class="flex flex-wrap items-center gap-2 mb-3">
               <button type="button" onclick="selectPortalReviewRating(1)" data-star="1" class="portal-star-btn min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 text-sm font-extrabold cursor-pointer">1 ★</button>
@@ -290,12 +283,12 @@
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
             <button type="button" id="submitPortalReviewBtn" onclick="submitPortalReviewFeedback()" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-extrabold cursor-pointer">
-              Submit Rating &amp; Claim +7 Bonus Days
+              Submit Feedback
             </button>
             <div id="externalReviewLinksRow" class="hidden flex flex-wrap items-center gap-2">
-              <a href="https://uk.trustpilot.com/evaluate/sweeprvpn.com" target="_blank" rel="noopener" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold no-underline">Review on Trustpilot &rarr;</a>
-              <a href="https://play.google.com/store/apps/details?id=com.sweepr.vpn" target="_blank" rel="noopener" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold no-underline">Google Play</a>
-              <a href="https://alternativeto.net/software/sweepr-vpn/about/" target="_blank" rel="noopener" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold no-underline">AlternativeTo</a>
+              <a href="https://uk.trustpilot.com/evaluate/sweeprvpn.com" target="_blank" rel="noopener noreferrer" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold no-underline">Review on Trustpilot &rarr;</a>
+              <a href="https://play.google.com/store/apps/details?id=com.sweepr.vpn" target="_blank" rel="noopener noreferrer" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold no-underline">Google Play</a>
+              <a href="https://alternativeto.net/software/sweepr-vpn/about/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold no-underline">AlternativeTo</a>
             </div>
           </div>
         </div>
@@ -347,6 +340,27 @@
       window.location.href = '/';
     });
 
+    let activePortalPricing = null;
+
+    function resolvePortalPricing(data) {
+      const apiPricing = data && data.pricing && typeof data.pricing === 'object' ? data.pricing : null;
+      const code = String((data && (data.subscription_details && data.subscription_details.currency || data.currency)) || (apiPricing && apiPricing.currencyCode) || '').trim().toUpperCase();
+      const clientPricing = typeof window.getSweeprPricing === 'function' ? window.getSweeprPricing(code || undefined) : null;
+      const annualFormatted = (apiPricing && apiPricing.annualFormatted) || (clientPricing && clientPricing.annualStr) || '£74.99';
+      const annualMonthlyEqFormatted = (apiPricing && apiPricing.annualMonthlyEqFormatted) || (clientPricing && clientPricing.annualPerMonthStr) || '£6.25';
+      const monthlyFormatted = (apiPricing && apiPricing.monthlyFormatted) || (clientPricing && clientPricing.monthlyStr) || '£12.49';
+      const wifiRadarAnnualFormatted = (apiPricing && apiPricing.wifiRadarAnnualFormatted) || (clientPricing && clientPricing.addonAnnualStr) || '£14.99';
+      const zeroFormatted = (apiPricing && apiPricing.zeroFormatted) || (clientPricing && clientPricing.fmt && clientPricing.fmt(0)) || '£0.00';
+      return {
+        currencyCode: (apiPricing && apiPricing.currencyCode) || (clientPricing && clientPricing.code) || 'GBP',
+        annualFormatted,
+        annualMonthlyEqFormatted,
+        monthlyFormatted,
+        wifiRadarAnnualFormatted,
+        zeroFormatted
+      };
+    }
+
     async function load() {
       try {
         const res = await fetch('/api/dashboard-data');
@@ -355,6 +369,7 @@
           return;
         }
         const data = await res.json();
+        activePortalPricing = resolvePortalPricing(data);
 
         document.getElementById('loading').classList.add('hidden');
         document.getElementById('dashboardContent').classList.remove('hidden');
@@ -384,9 +399,13 @@
             const bhEl = document.getElementById('annualBridgeHeadline');
             const bsEl = document.getElementById('annualBridgeSubheadline');
             const bcBtn = document.getElementById('annualBridgeCtaBtn');
-            if (bhEl && data.annual_upgrade_bridge?.headline) bhEl.textContent = data.annual_upgrade_bridge.headline;
-            if (bsEl && data.annual_upgrade_bridge?.subheadline) bsEl.textContent = data.annual_upgrade_bridge.subheadline;
-            if (bcBtn && data.annual_upgrade_bridge?.ctaLabel) bcBtn.textContent = data.annual_upgrade_bridge.ctaLabel;
+            const p = activePortalPricing || resolvePortalPricing(data);
+            const fallbackHeadline = `Lock In ${p.annualMonthlyEqFormatted}/mo Forever + Free Smart-TV ACR Shield`;
+            const fallbackSubheadline = `Upgrade from Monthly (${p.monthlyFormatted}/mo) to the Annual Price-Lock Plan (${p.annualFormatted}/yr — Save 50%) in 1 click and receive SWEEPR Wi-Fi Radar & Smart-TV Shield (${p.wifiRadarAnnualFormatted}/yr value) free for Year 1.`;
+            const fallbackCta = `Upgrade to Annual (${p.annualFormatted}/yr) + Free Smart-TV Shield`;
+            if (bhEl) bhEl.textContent = (data.annual_upgrade_bridge && data.annual_upgrade_bridge.headline) || fallbackHeadline;
+            if (bsEl) bsEl.textContent = (data.annual_upgrade_bridge && data.annual_upgrade_bridge.subheadline) || fallbackSubheadline;
+            if (bcBtn) bcBtn.textContent = (data.annual_upgrade_bridge && data.annual_upgrade_bridge.ctaLabel) || fallbackCta;
             if (forceUpgradeHighlight) {
               setTimeout(() => {
                 bridgeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -419,18 +438,16 @@
           if (emBtn) emBtn.href = 'mailto:?subject=' + encodeURIComponent('Get +30 Days Free on SWEEPR VPN') + '&body=' + encodeURIComponent('Hey! Use my invite link to get +30 extra days free on SWEEPR VPN: ' + shareUrl);
         }
 
-        // Hydrate CMO Automation 8: Moment-of-Delight Review Velocity Card
+        // Hydrate CMO Automation 8: Feedback Collection & Neutral Public Review Links
         if (data.review_feedback && data.review_feedback.submitted) {
           const resBox = document.getElementById('portalReviewResultBox');
           const extRow = document.getElementById('externalReviewLinksRow');
           const subBtn = document.getElementById('submitPortalReviewBtn');
           if (resBox) {
             resBox.classList.remove('hidden');
-            resBox.textContent = data.review_feedback.bonus_credited
-              ? '✓ +7 Bonus Days credited to your subscription! Thank you for supporting SWEEPR VPN.'
-              : '✓ Thank you for your feedback!';
+            resBox.textContent = '✓ Thank you for your feedback!';
           }
-          if (data.review_feedback.rating === 5 && extRow) extRow.classList.remove('hidden');
+          if (extRow) extRow.classList.remove('hidden');
           if (subBtn) subBtn.classList.add('hidden');
         }
 
@@ -680,11 +697,12 @@
 
     function cancelSubscription() {
       let modal = document.getElementById('cancelSaveModal');
-      if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'cancelSaveModal';
-        modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4';
-        modal.innerHTML = `
+      if (modal) modal.remove();
+      const p = activePortalPricing || resolvePortalPricing(null);
+      modal = document.createElement('div');
+      modal.id = 'cancelSaveModal';
+      modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4';
+      modal.innerHTML = `
           <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-200">
             <div class="flex items-center justify-between mb-3">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold uppercase tracking-wider">1-Click Transparent Billing</span>
@@ -694,12 +712,12 @@
             <p class="text-sm text-gray-600 mb-5">You can cancel immediately in one click below—or choose a tailored option to keep your devices protected:</p>
             <div class="space-y-3 mb-6">
               <button onclick="applySaveOffer('pause_30d')" class="w-full text-left p-4 rounded-xl border border-emerald-500/40 hover:border-emerald-600 bg-emerald-50/60 transition-colors cursor-pointer">
-                <div class="font-bold text-sm text-gray-900">Pause Subscription — 30 Days at £0.00</div>
-                <div class="text-xs text-gray-600 mt-0.5">Pause billing for 30 days at £0.00 while keeping your account &amp; router configs saved.</div>
+                <div class="font-bold text-sm text-gray-900 tabular-nums">Pause Subscription — 30 Days at ${escapeHtml(p.zeroFormatted)}</div>
+                <div class="text-xs text-gray-600 mt-0.5">Pause billing for 30 days at ${escapeHtml(p.zeroFormatted)} while keeping your account &amp; router configs saved.</div>
               </button>
               <button onclick="applySaveOffer('switch_annual')" class="w-full text-left p-4 rounded-xl border border-gray-200 hover:border-emerald-600 bg-gray-50 transition-colors cursor-pointer">
-                <div class="font-bold text-sm text-gray-900 tabular-nums">Switch to Annual — £6.25/mo (Save 50%)</div>
-                <div class="text-xs text-gray-600 mt-0.5">Lock in £74.99/year (£6.25/mo equivalent) with our permanent No-Renewal-Hike Guarantee.</div>
+                <div class="font-bold text-sm text-gray-900 tabular-nums">Switch to Annual — ${escapeHtml(p.annualMonthlyEqFormatted)}/mo (Save 50%)</div>
+                <div class="text-xs text-gray-600 mt-0.5">Lock in ${escapeHtml(p.annualFormatted)}/year (${escapeHtml(p.annualMonthlyEqFormatted)}/mo equivalent) with our permanent No-Renewal-Hike Guarantee.</div>
               </button>
               <a href="/support" class="block w-full text-left p-4 rounded-xl border border-gray-200 hover:border-emerald-600 bg-gray-50 transition-colors no-underline">
                 <div class="font-bold text-sm text-gray-900">Request Engineering Support</div>
@@ -712,8 +730,7 @@
             </div>
           </div>
         `;
-        document.body.appendChild(modal);
-      }
+      document.body.appendChild(modal);
     }
 
     async function applySaveOffer(action) {
@@ -780,11 +797,10 @@
       const submitBtn = document.getElementById('submitPortalReviewBtn');
       if (selectedPortalRating <= 4) {
         if (commentWrap) commentWrap.classList.remove('hidden');
-        if (submitBtn) submitBtn.textContent = 'Send Priority Engineering Feedback';
       } else {
         if (commentWrap) commentWrap.classList.add('hidden');
-        if (submitBtn) submitBtn.textContent = 'Submit 5★ Rating & Claim +7 Bonus Days';
       }
+      if (submitBtn) submitBtn.textContent = 'Submit Feedback';
     }
 
     async function submitPortalReviewFeedback() {
@@ -808,13 +824,13 @@
             resBox.classList.remove('hidden');
             resBox.textContent = d.message || 'Thank you for your feedback!';
           }
-          if (selectedPortalRating === 5 && extRow) {
+          if (extRow) {
             extRow.classList.remove('hidden');
           }
           if (btn) btn.classList.add('hidden');
         } else if (btn) {
           btn.disabled = false;
-          btn.textContent = 'Submit Rating';
+          btn.textContent = 'Submit Feedback';
         }
       } catch (e) {
         if (btn) {

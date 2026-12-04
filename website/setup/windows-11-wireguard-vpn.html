@@ -257,8 +257,8 @@ Get-DnsClientServerAddress -AddressFamily IPv4 | Format-Table -AutoSize
 Get-NetIPInterface -InterfaceAlias "wg*" | Select-Object InterfaceAlias,NlMtu
 
 # Disable SMHNR leak fallback via local policy (optional if using third-party .conf):
-New-Item -Path "HKLM:SOFTWAREPoliciesMicrosoftWindows NTDNSClient" -Force | Out-Null
-Set-ItemProperty -Path "HKLM:SOFTWAREPoliciesMicrosoftWindows NTDNSClient" -Name "DisableSmartNameResolution" -Type DWord -Value 1</code></pre>
+New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient" -Force | Out-Null
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient" -Name "DisableSmartNameResolution" -Type DWord -Value 1</code></pre>
       </div>
       <p class="text-gray-700 leading-relaxed text-sm">
         Both SWEEPR's Windows desktop client and the standalone WireGuard Windows app install strict WFP block rules matching <code>AllowedIPs = 0.0.0.0/0, ::/0</code>, trapping SMHNR probes and IPv6 SLAAC traffic inside the kernel tunnel while keeping gaming QoS packet pacing stable. For standalone PowerShell and DoH hardening steps, see our <a href="/guides/prevent-windows-11-dns-leaks-doh" class="text-emerald-700 font-semibold underline hover:text-emerald-900">guide to preventing Windows 11 DoH &amp; SMHNR DNS leaks</a>.

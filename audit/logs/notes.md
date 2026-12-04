@@ -1,0 +1,122 @@
+# SWEEPR VPN (`sweeprvpn.com`) — Persistent SEO & Growth Audit Memory (`notes.md`)
+
+## Ground-Truth Baseline (`2026-11-29` / Post-M1 & Post-M2 P1 Sync)
+- **Corpus Size:** `94` canonical sitemap URLs (`93` static HTML + `/download` SSR); `5` `noindex` utility shells + `/delete-account`; `13` `PRUNED_410_PATHS` (source `.html` files deleted on disk; `server.mjs` `PRUNED_410_PATHS` returns HTTP `410`). (`/tools` deployed at HTTP `200` in P1-2; deferred from `sitemap.xml` until post-`2026-12-01` stabilization.)
+- **GSC Status:** `2026-11-09` cliff (`55 -> 1` impr); `0/94` sitemap indexed; `2/15` inspected URLs indexed (`/`, `/download`); Nov 10–24 Core Update 7-day stabilization ends **`2026-12-01`**. (External GSC UI Manual Actions / Links / Video Pages, CrUX API, and Live Lighthouse Lab marked `UNVERIFIED — MANUAL CHECK REQUIRED` pending access.)
+- **Authority & Conversions:** DFS `DR 0` (`3` RDs: `sitepatent.com` spam 0, `rankvance.com` spam 20, `otorented.com` spam 60 [disavowed 2026-11-20]); `0` organic keywords; GA4 28d baseline `27 begin_checkout` -> `0 purchase` (fixed in P1-CRO: removed `250ms` passive `begin_checkout`, wired real Google Pay / PaymentRequest `add_payment_info`, persisted real paid currency/JPY `minorDiv` + `paid_value` in `/checkout/success`).
+- **Verified Shipped Specs:**
+  - Windows `SWEEPRVPN.exe` (`740,112` B / ~723 KB, `v2.6.0`, C# WinForms + WebView2, SHA-256 `B2D1A295FE0E96709787D52865028D0867663F3B69262368524C20DF8C4DAE1D`, MS Store `XPFPBXXLLG7604`)
+  - macOS `SWEEPRVPN.dmg` (`7,960,172` B, `v2.6.0`, Tauri v2, `apps/desktop-tauri/package.json` `2.6.0`)
+  - Android `SWEEPRVPN.apk` (`15,266,108` B, `v2.5.3` build 19 direct download; Google Play listing in review)
+  - iOS: Pre-launch / NOT YET LIVE
+  - Linux: `.conf` CLI only (`0` hosted binaries until P3-1)
+  - Protocol: Standard kernel WireGuard (`UDP 51820` + `nftables` `UDP 443 -> 51820`); **NO AmneziaWG, NO TCP 443**
+  - Node Architecture (M1 Option A): `infra/node/sweepr_agent.py` stores active WireGuard peer state strictly in kernel `tmpfs` (`/run/sweepr/peers.json`, `8h` TTL) with `PrivateTmp=yes` and `ExecStartPre` mkdir on `tmpfs` — zero disk persistence (`peersOnDisk = false`).
+  - Seats & Pricing: `3` simultaneous devices (+ unlimited router `.conf`), `£74.99/yr` | `£48.99/6mo` | `£12.49/mo` (`£1.99` 1st-mo intro), `+£14.99/yr` Wi-Fi Radar, `14-day` refund, `1-click` cancel, Stripe cards/Apple Pay/Google Pay/PayPal/Link/Revolut/Amazon Pay (**no Crypto/Monero**).
+
+## Strict Rules for All Agents & Automations
+1. Never add/remove/301 indexable URLs until post-`2026-12-01` stabilization gate passes (`website/sitemap.xml` stays at `94` URLs).
+2. Never add `FAQPage` or `HowTo` JSON-LD, `AmneziaWG`, `TCP 443`, `Crypto/Monero`, `Rust+Tauri` on Windows, unverified `RAM-only`/`diskless`/`tmpfs` (unless `/run/sweepr` tmpfs is verified in `infra/node/sweepr_agent.py`), `sitepatent.com`, `SWEEPR VPN Inc.`, or fabricated `4ms` / unmeasured `iperf3` numbers.
+3. Preserve `<!--email_off-->` around any `@` string (`support@sweeprvpn.com`, `wg-quick@wg0.service`).
+4. Keep `ci-seo-quality-gate.mjs` and `weekly-spec-privacy-guardrail.mjs` read-only.
+
+## Audit & Deployment Log
+- `2026-11-29`: Completed 14-pillar forensic audit (`52/100 F`). Identified P0-1 (`360px` nav clip), P0-2 (`.json` 404 + hardcoded RTTs), P0-3 (`nav.js` 418/139), P0-4 (`/cdn-cgi/` 404), P0-5 (`AmneziaWG`), P0-6 (`tmpfs` vs 72h `peers.json`), P1-CRO (GA4 funnel + currency tracking), and P1–P4 roadmap.
+- `2026-12-01`: Completed M1 (`P0-1..P0-6` + Option A `/run/sweepr` `tmpfs` `8h` TTL -> `66.50 / 100 D+`, `6/24`) and M2 (`P1-1..P1-6`, `P1-CRO`, M1 Carryover cleanup -> `76.25 / 100 Grade C`, `13/24`). **External Operator Blocker (`P1-6A`)**: Origin headers (`Cache-Control: private, no-store` + `Vary` on `/download`, `s-maxage=1800` on static `.html`) are deployed in `website/server.mjs`; operator must still configure Cloudflare Dashboard Cache Rule (`sweeprvpn.com/download*` Bypass Cache, static `.html` Edge TTL 30m) once CF API/dashboard access is available.
+- `2026-12-01` (M3 Stabilization Gate & Non-Gated P2 Implementation):
+  - **Stabilization Freeze Gate: LOCKED (`0 / 94` sitemap indexed <= 50%)**: Live GSC Sitemaps API (`sc-domain:sweeprvpn.com`) reported `submitted: "94"`, `indexed: "0"`. Live `inspectGscUrl` (`10` core URLs) returned `3/10` indexed (`/`, `/download`, `/solutions/eduroam-campus-wifi-gaming-packet-loss`), `5/10` `Crawled - currently not indexed`, `2/10` `URL is unknown to Google` (`/tools`, `/ai-info`). **Held `P2-1`**: `website/sitemap.xml` stays at `94` URLs; `6` `CONSOLIDATE_301` merges and remaining `(2026)` title strips deferred until `indexed > 47`.
+  - **`P2-2` (Technical & GEO Infrastructure — DEPLOYED & VERIFIED LIVE):**
+    - Injected `<script type="speculationrules">` (`"/download*"` excluded alongside `/api/*`, `/order*`, `/login*`, `/dashboard*`, `/delete-account*`, `/checkout/*`, `/uninstall*`, `/welcome*`) across `94` static indexable HTML files + `/download` SSR (`95` endpoints).
+    - Added genuine `Accept: text/markdown` content negotiation in `website/server.mjs` (`sendHtml()` + `serveBuffer()`) with RFC `q`-value checks (`q(text/markdown) >= q(text/html)` and `> 0`, never matching `*/*`), `Vary: Accept, Accept-Encoding` (preserving `User-Agent, Sec-CH-UA-Platform` & `private, no-store` on `/download`), and separate `mdRaw` / `W/"md-..."` `mdEtag` / `mdBr` / `mdGz` cache storage.
+    - Rendered `6` unique `1200x630` cluster `og:image` PNGs (`og-pricing.png`, `og-tools.png`, `og-guides.png`, `og-setup.png`, `og-solutions.png`, `og-vs.png`) via headless Chrome and updated `<meta property="og:image">`, `<meta property="og:image:alt">`, `<meta name="twitter:image">`, and JSON-LD `"image"` across `83` cluster files.
+    - Balanced editorial `<main>` inlinks: `/` (`2 -> 6`), `/terms` (`0 -> 4`), `/privacy` (`2 -> 5`), `/refund` (`3 -> 5`), `/tools` (`0 -> 6`), `/de`, `/fr`, `/es`, `/de/pricing`, `/fr/pricing`, `/es/pricing` (`2 -> 5` each), `/guides/prevent-windows-11-dns-leaks-doh` (`+ /setup/windows-11-wireguard-vpn` -> `10`).
+  - **`P2-4a` (Intent-Matched Next-Step Journey Cards — DEPLOYED & VERIFIED LIVE):**
+    - Polyfilled `space-y-1.5`, `gap-1.5`, `gap-2.5`, `hover:bg-gray-50` in `website/style.css`; added native dark-theme `.journey-card` CSS on `31` inline-CSS subpages; embedded individually tailored `<aside data-journey-intent="...">` cards across `75` pages (`64` pSEO + `5` core tools + `5` localized leak-tests + `/tools`, keeping `solutions` 5-gram `22.32%` < `30%` and `guides` `17.74%`).
+  - **Optional M2 Polish (DEPLOYED & VERIFIED LIVE):** `website/dashboard.html` referral/review controls (`48x48px` + `flex-wrap` + runtime JS `selectPortalReviewRating()`) and `website/vpn-renewal-price-checker.html` `<select>` `min-h-[48px]`.
+  - **Blocked / Operator-Gated Inventory (`79.68 / 100 B-`, `15/25`):**
+    - `P2-1` (HELD — Stabilization Gate LOCKED `0/94` indexed)
+    - `P1-6A` Cloudflare Dashboard Edge Cache Rule (External operator blocker)
+    - `P0-6` Live Vultr Option A Rollout (Operator-gated; `~/.ssh` absent; `provision-node.mjs --upgrade` performs destructive reinstall; operator must push updated `infra/node/sweepr_agent.py` + `setup-node.sh` or run non-destructive service restart)
+    - `P2-3` (`5/5` `youtubeVideoId: null` in `video-registry.json`, no YouTube OAuth token)
+    - `P2-4b` (Off-page DR `0 -> 15+` outreach outside local repo)
+    - `P3-1` (GH Release `v2.6.0` lacks Linux assets; `sweepr-vpn-linux` CI artifact is unsigned Tauri; `.deb/.rpm/.AppImage` omitted from `ALLOWED_STATIC_EXTENSIONS`)
+    - `P3-2`, `P3-3` (`0` Android PNG screenshots / Play in review; `0` residential `iperf3` logs / GL-MT3000 photos)
+    - `P4-1`, `P4-2`, `P4-3` (10 Apple signing secrets absent; no crypto/Monero gateway; no browser extension)
+    - `UNVERIFIED #1–#5`: External GSC UI (Manual Actions, Links, Video Pages), CrUX API (insufficient traffic), and Production PSI / Lighthouse Performance Lab (`UNVERIFIED #5` local check executed below).
+  - **Local Lighthouse Lab (`13.6.0` on `PORT=18080`) + CDP `PerformanceObserver` (`UNVERIFIED #5` local check):**
+    - Lighthouse `13.6.0` (`/` mobile, `/` desktop, `/pricing` mobile, `/pricing` desktop): **Accessibility `100/100`**, **Best Practices `100/100`**, **SEO `100/100`** across all 4 runs (1 informative audit: `label-content-name-mismatch`). Performance category returned `null` (`NO_NAVSTART` on Chrome `158.0.8127.88` due to Chrome 158 emitting `documentLoaderURL: ""` / RenderDocument frame IDs rejected by `TraceProcessor._isNavigationStartOfInterest`).
+    - Companion CDP `PerformanceObserver` (`PORT=18080`):
+      - `/` Mobile (`412x823`): `FCP 3212 ms`, `LCP 3212 ms`, `CLS 0`, `TBT 120 ms`, `TTFB 2 ms`, `DCL 3016 ms`, `Load 3249 ms`
+      - `/` Desktop (`1350x940`): `FCP 180 ms`, `LCP 180 ms`, `CLS 0`, `TBT 3 ms`, `TTFB 6 ms`, `DCL 143 ms`, `Load 275 ms`
+      - `/pricing` Mobile (`412x823`): `FCP 128 ms`, `LCP 340 ms`, `CLS 0`, `TBT 0 ms`, `TTFB 2 ms`, `DCL 343 ms`, `Load 344 ms`
+      - `/pricing` Desktop (`1350x940`): `FCP 200 ms`, `LCP 200 ms`, `CLS 0`, `TBT 5 ms`, `TTFB 42 ms`, `DCL 186 ms`, `Load 281 ms`
+    - Note: Production `https://sweeprvpn.com/` PSI / Lighthouse Performance score remains externally unverified until post-deploy PSI API check with API key or compatible Chrome runner.
+  - **Production Deployment, Live Endpoint Verification, GSC & CRM Sync (`2026-12-01`):**
+    - **Git & Railway Deploy:** Rebased cleanly onto `origin/main` (`a4d8e07`) -> commit `fcc7afa394bb6f6c31372339c23064bd9eef42b6` pushed to `main`. Railway `sweepr` (`57168e0d-caad-4f1b-99e3-54eb983d599a`) / `sweepr-vpn` (`24b4e08a-0ccb-4cdd-b226-1f4495d11dbc`) deployment `c5888c4e-c2c2-455b-ae36-8c2f030a3470` reached **`SUCCESS` / Online**.
+    - **Live `https://sweeprvpn.com/` Verification:**
+      - `GET /` -> `200` (`0` `/wireguard-acr-pipeline-state.json`, `0` `/cdn-cgi/`, `<script type="speculationrules">` present)
+      - `GET /tools` -> `200`; `GET /delete-account` -> `200` (`<meta name="robots" content="noindex, nofollow">` + `X-Robots-Tag: noindex, nofollow`)
+      - `GET /api/proof/live-stats` -> `200` (`ok: true`, `source: "live_node_health"`, `8/8` POPs online, `0` `Infinity`/`418`/`139`)
+      - `GET /` (`Accept: text/markdown`) -> `200` (`Content-Type: text/markdown; charset=utf-8`, `Vary: Accept, Accept-Encoding`, `8,020` chars, POP table + specs `<dl>` present, `0` raw entity/chrome leaks)
+      - `GET /ai-info` -> `200` (`0` `/cdn-cgi/l/email-protection` links)
+      - `GET` all `6` `/og-*.png` -> `200 image/png` (`40,308–55,864` B)
+      - `GET` all `13` `PRUNED_410_PATHS` -> `410` (`13/13`)
+      - `GET /download` -> `200` (`Cache-Control: private, no-store`, `Vary: User-Agent, Sec-CH-UA-Platform, Accept, Accept-Encoding`)
+      - `GET /sitemap.xml` -> `200` (`94` URLs preserved)
+    - **GSC Sitemaps & URL Inspection (`sc-domain:sweeprvpn.com`):**
+      - `submitGscSitemap('https://sweeprvpn.com/sitemap.xml')` -> `ok: true` (`2026-12-01T15:42:18.158Z`); `listGscSitemaps` -> `submitted: "94"`, `indexed: "0"`, `isPending: true`, `warnings: "0"`, `errors: "0"`.
+      - `inspectGscUrl`: `/` (`PASS`, `Submitted and indexed`, `2026-11-27T00:26:50Z`), `/pricing` (`NEUTRAL`, `Crawled - currently not indexed`, `2026-11-10T04:19:44Z`), `/tools` (`NEUTRAL`, `URL is unknown to Google`), `/delete-account` (`NEUTRAL`, `URL is unknown to Google`), `/ai-info` (`NEUTRAL`, `URL is unknown to Google` after initial transient HTTP 500).
+    - **Railway CRM SEO Changelog:** `POST https://sweepr-crm-production.up.railway.app/api/crm/seo/changelog` -> **HTTP `200`** (`ok: true`, entry **`id: 250`**, `status: "deployed"`).
+- `2026-12-01` (Live GSC UI Verification & Railway CRM To-Do Sync):
+  - **Live GSC UI (`sc-domain:sweeprvpn.com` & `https://sweeprvpn.com/`):**
+    - `UNVERIFIED #1` (**Manual Actions**): **VERIFIED CLEAN** (`check_circle No issues detected` on `sc-domain:sweeprvpn.com`).
+    - `UNVERIFIED #2` (**Links UI**, `sc-domain:sweeprvpn.com`): **VERIFIED** — External links Total `105` (`https://sweeprvpn.com/`: `105`; top linking sites: `sweeprdeepblock.com` `101`, `saashub.com` `3`, `sweeprcleaner.com` `1`; top anchors: `sweepr vpn`, `visit website`, `sweepr vpn & wi fi scanner`, `sweepr vpn encrypted tunnel`, `sweeprvpn com`); Internal links Total `384` (`/download`: `198`, `/`: `186`).
+    - **Search Generative AI features** (`https://sweeprvpn.com/`, `2026-11-19`–`11-29`): `0` clicks, `1` impression (`https://sweeprvpn.com/`).
+    - `UNVERIFIED #3` (**Video Pages Indexing**): Report not yet active in GSC left-hand `Indexing` nav (consistent with `0` `VideoObject` embeds pending `P2-3` upload).
+    - `UNVERIFIED #4` (**Core Web Vitals / CrUX**, updated `11/30/26`): **VERIFIED NO FIELD DATA YET** — Mobile & Desktop both report `"Not enough usage data in the last 90 days for this device type."`
+    - **YouTube Studio (`@sweeprvpn`, `UCT8xBNYLOIgma0Qq1DXqZ7Q`):** Switched Studio directly to `@sweeprvpn` (`0` videos) and opened the Upload dialog; `chrome_devtools` MCP `upload_file` denied local MP4 path outside MCP workspace roots, so `5/5` MP4 upload remains ready for 1-click manual drag-and-drop (`CRM #121`, Due `2026-12-02`).
+    - **Live Production Lighthouse `13.6.0` & Playwright CWV (`2026-12-01`, `https://sweeprvpn.com/` & `/pricing`):**
+      - Lighthouse (`Edge/Chromium 158.0.0.0`, Mobile + Desktop across `/` & `/pricing`): **Accessibility `100/100`**, **SEO `100/100`**, **Best Practices `92/100`** (`errors-in-console` + `inspector-issues`: Cloudflare auto-injected `static.cloudflareinsights.com/beacon.min.js` blocked by CSP `script-src`, `1` console error/page); Performance `null` (`NO_NAVSTART` even with `--disable-features=RenderDocument`).
+      - Live Playwright `PerformanceObserver` (`cf-cache-status: DYNAMIC`, `Cache-Control: public, max-age=300, s-maxage=1800, stale-while-revalidate=86400`):
+        - `/` Mobile (`412x823`): `TTFB 245ms`, `FCP 2580ms`, `LCP 2580ms`, `CLS 0`, `TBT 80ms`
+        - `/` Desktop (`1350x940`): `TTFB 158ms`, `FCP 2164ms`, `LCP 2164ms`, `CLS 0`, `TBT 86ms`
+        - `/pricing` Mobile (`412x823`): `TTFB 153ms`, `FCP 1372ms`, `LCP 1648ms`, `CLS 0`, `TBT 86ms`
+        - `/pricing` Desktop (`1350x940`): `TTFB 488ms`, `FCP 4284ms`, `LCP 4284ms`, `CLS 0`, `TBT 94ms`
+    - **Remaining Manual / API Check:** `UNVERIFIED #5` numeric Lighthouse Performance score (PSI REST API `429 Quota exceeded`, `pagespeed.web.dev` timed out, Chromium 158 `NO_NAVSTART`) and `> 47/94` GSC sitemap re-indexation.
+  - **Railway CRM Outstanding Actions Synced (`/api/crm/actions`, `26` open VPN tasks after `#307` completed):**
+    - `#121` (`2026-12-02`, pending): `P2-3` Upload 5 rendered YouTube MP4s to `@sweeprvpn` + populate `video-registry.json` (`+1.66 pts`)
+    - `#307` (`2026-12-02`, **completed**): `P1-6A` Cloudflare Edge Cache Ruleset `ca65020f7de849e08bd3c00dff85ec68` + disabled `beacon.min.js` RUM (`19e08796c0554d95b913b0dc8376683b`).
+    - `#129` (`2026-12-03`, in_progress): `GATE-FREEZE` Audit GSC Links UI, PSI/CrUX Lab, and `> 47/94` sitemap re-indexation
+    - `#308` (`2026-12-03`, pending): `P0-6` Live Vultr Node Rollout of `/run/sweepr` `tmpfs` (`8h` TTL) agent
+    - `#309` (`2026-12-04`, pending): `P2-4b` Off-Page White-Hat Link Outreach (`DR 0 -> 15+`) & Unlinked Mentions (`+3.48 pts`)
+    - `#310` (`2026-12-08`, blocked): `P2-1` Post-Freeze `301` Consolidations (`6` doorways), `sitemap.xml` Sync (`+/tools`, `89` URLs) & Strip `(2026)` Titles (`+2.96 pts`)
+    - `#311` (`2026-12-08`, pending): `P3-2` Capture Real Android PNG Screenshots & Promote Play Store `v2.6.0` Live (`+0.80 pts`)
+    - `#312` (`2026-12-10`, pending): `P3-1` Build & Host Signed Linux `.deb`/`.rpm`/`.AppImage` on GitHub Release `v2.6.0` & `/download` (`+0.50 pts`)
+    - `#313` (`2026-12-12`, pending): `P3-3` Capture Real Residential Fibre `iperf3` Logs & Physical GL-MT3000 Photos (`+1.60 pts`)
+    - `#314` (`2027-01-15`, pending): `P4-3` Evaluate Companion Browser WebRTC/DoH Extension (`+0.44 pts`)
+    - Plus pre-existing CRM actions: `#130` (`2026-12-15`, blocked, `P4-2` Monero hold), `#2`–`#9` (`2026-12-01`–`2026-12-08`, `P4-1` iOS/Mac App Store).
+- `2026-12-02` (`P1-6A` Cloudflare Edge Cache Rules + `beacon.min.js` Removal — DEPLOYED & VERIFIED LIVE):
+  - **Cloudflare API (`cloudflare_cloudflare`, zone `abca83c7ce7728021a24461288dc4928`):**
+    - Deployed `http_request_cache_settings` entrypoint ruleset `ca65020f7de849e08bd3c00dff85ec68`:
+      - Rule `e3f33be8d5af4637a5a9c84ab662b1eb`: Bypass cache on `/download*`, `/api/*`, `/order*`, `/login*`, `/dashboard*`, `/delete-account*`, `/checkout/*`, `/welcome*`, `/uninstall*`, and `Accept: text/markdown`.
+      - Rule `12208976bab741f9928a2d901cf0905c`: Cache `GET`/`HEAD` queryless static public HTML respecting origin `Cache-Control` (`s-maxage=1800`).
+    - Disabled Cloudflare Web Analytics RUM auto-injection (`site_tag: 19e08796c0554d95b913b0dc8376683b`, `enabled: false`).
+  - **Live Verification (`https://sweeprvpn.com/`):**
+    - `GET /` & `GET /pricing`: `cf-cache-status: HIT` (`Cache-Control: public, max-age=300, s-maxage=1800, stale-while-revalidate=86400`), `0` `cloudflareinsights`/`beacon.min.js` in HTML.
+    - `GET /download`: `cf-cache-status: DYNAMIC` (`Cache-Control: private, no-store`); `GET /` (`Accept: text/markdown`): `Content-Type: text/markdown; charset=utf-8`, `cf-cache-status: DYNAMIC`.
+    - Live Lighthouse `13.6.0` (`/` Mobile): **Accessibility `100/100`**, **Best Practices `100/100`** (up from `92`), **SEO `100/100`**, `0` console errors (`Performance: null` `NO_NAVSTART` on Chromium 158).
+    - Live Cached Playwright `PerformanceObserver` (`cf-cache-status: HIT`, `0` console errors):
+      - `/` Mobile (`412x823`): `TTFB 122ms`, `FCP/LCP 1260ms`, `CLS 0`, `TBT 236ms`
+      - `/` Desktop (`1350x940`): `TTFB 204ms`, `FCP/LCP 1468ms`, `CLS 0`, `TBT 122ms`
+      - `/pricing` Mobile (`412x823`): `TTFB 200ms`, `FCP 1616ms`, `LCP 2400ms`, `CLS 0`, `TBT 53ms`
+      - `/pricing` Desktop (`1350x940`): `TTFB 116ms`, `FCP/LCP 2332ms`, `CLS 0`, `TBT 197ms`
+  - **CRM Sync:** Marked `#307` `completed`, updated `#129`, and posted SEO Changelog **`id: 253`**.
+- `2026-12-03` (`P3-1` Linux Installers + `P4-2` Checkout Parity — `80.70 / 100 Grade B-`, `17/25`):
+  - **GSC Sitemaps Check (`2026-12-03T04:33:39Z`):** `https://sweeprvpn.com/sitemap.xml` still reports `submitted: "94", indexed: "0"` (`warnings: 0, errors: 0`) -> **`GATE-FREEZE` (`CRM #129`) remains LOCKED**, holding `P2-1` (`CRM #310`).
+  - **`P3-1` Linux Desktop Installers (`+0.50 pts`, `CRM #312` Completed):** Published `v2.6.0` `x86_64` installers (`SWEEPRVPN.deb` `2,977,900` B, `SWEEPRVPN.rpm` `2,982,833` B, `SWEEPRVPN.AppImage` `81,414,648` B) + updated `SHA256SUMS.txt` to GitHub Release `v2.6.0`; added `.deb`/`.rpm`/`.appimage` to `ALLOWED_STATIC_EXTENSIONS`, wired `/download/SWEEPRVPN.{deb,rpm,AppImage}`, `/download?platform=linux|deb|rpm|appimage`, and `/download` SSR Linux installer buttons + SHA-256 verification rows in `website/server.mjs`.
+  - **`P4-2` Checkout Parity (`+0.52 pts`, `CRM #130` Completed):** Confirmed Stripe-only checkout (no Crypto/Monero planned); scrubbed `Crypto/Monero` from `AGENTS.md` (keeping `9/9 PASS` privacy guardrail parity).
+  - **`P3-2` Android Screenshots Prep (`CRM #311` Remains Pending):** Attempted `android emulator start --headless small_phone`, which exited early during headless Vulkan/SwiftShader startup (`Vulkan 1.3.215 < 1.3.240`); Play Store Developer API also returned `403 PERMISSION_DENIED`. Real screenshot capture & `v2.6.0` Play promotion remain operator-gated.
+- `2026-12-04` (Working-Tree Hardening Commit, `audit/` + `handover/` folders, CRM Resync):
+  - **Committed** 47 website files + `scripts/daily-seo-pagespeed-audit.mjs`: 1st-party GA4 opt-out (`sweepr_ga4_optout`), `gtag` removed from canary/login/dashboard/welcome/uninstall, neutral review links (no `+7 Bonus Days`), Annual/6mo `£1.99` downsell guard, removed `sweepr_order_draft` redirect, OTP `/delete-account` + Google Play `409` guard, `support@sweeprvpn.com` mail fallbacks, `lon01.wg.sweeprvpn.com` -> `78.141.205.68`, branded 404. Verified locally: `322/322` E2E, CI SEO gate PASSED, guardrail `9/9`, manifests PASS.
+  - **New folders:** `audit/` (master dashboard `sweeprvpn-master-seo-audit.html`, `sweepr-vpn-audit-report.html`, `logs/` snapshots, `cache/`, `README.md`) and `handover/handover.md` (full LLM context). Root `*_AUDIT_LOG.md` stay at root (automations write them).
+  - **Railway CRM resync:** overdue actions rescheduled (#119, #2, #123, #121, #124 -> 12-05; #3, #128 -> 12-06; #308, #4 -> 12-07; #122 -> 12-09; #125 -> 12-10); added #315 (post-deploy verification), #316 (weekly audit/handover refresh), #317 (GSC >47/94 monitor), #318 (E2E timeout warning). Summary: `28` open / `8` completed / `0` overdue. GSC sitemap still `94` submitted / `0` indexed (`2026-12-04T05:42Z`). Verified score unchanged: `80.70 / 100 B-` (`17/25`).

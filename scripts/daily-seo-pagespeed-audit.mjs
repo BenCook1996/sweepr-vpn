@@ -260,6 +260,7 @@ const GSC_STRIKING_DISTANCE_OVERRIDES = {
 };
 
 const GA4_MEASUREMENT_ID = 'G-7D28EEMNXX';
+const GA4_PRIVACY_EXEMPT_FILES = new Set(['warrant-canary.html']);
 const GA4_HEAD_SNIPPET = `  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <!-- Google tag (gtag.js) - Sweepr VPN -->
@@ -2581,7 +2582,7 @@ for (const page of allCanonicalPages) {
   }
 
   // 10. Google Analytics 4 (G-7D28EEMNXX) Telemetry check
-  if (!content.includes(GA4_MEASUREMENT_ID)) {
+  if (!GA4_PRIVACY_EXEMPT_FILES.has(page.file) && !content.includes(GA4_MEASUREMENT_ID)) {
     ga4Issues++;
     failingPages.ga4.push(page.file);
   }
@@ -2987,11 +2988,13 @@ for (const page of allCanonicalPages) {
   if (content.includes('fonts.googleapis.com') && !content.includes('fonts.googleapis.com/css')) {
     unusedPreconnectCount++;
   }
-  const hasGtmPreconnect = /<link\b[^>]*rel=["']preconnect["'][^>]*href=["']https:\/\/www\.googletagmanager\.com["']/i.test(content);
-  const hasGtmDns = /<link\b[^>]*rel=["']dns-prefetch["'][^>]*href=["']https:\/\/www\.googletagmanager\.com["']/i.test(content);
-  if (!hasGtmPreconnect || !hasGtmDns) {
-    missingResourceHintPages++;
-    continue;
+  if (!GA4_PRIVACY_EXEMPT_FILES.has(page.file)) {
+    const hasGtmPreconnect = /<link\b[^>]*rel=["']preconnect["'][^>]*href=["']https:\/\/www\.googletagmanager\.com["']/i.test(content);
+    const hasGtmDns = /<link\b[^>]*rel=["']dns-prefetch["'][^>]*href=["']https:\/\/www\.googletagmanager\.com["']/i.test(content);
+    if (!hasGtmPreconnect || !hasGtmDns) {
+      missingResourceHintPages++;
+      continue;
+    }
   }
   for (const cssAsset of ['tailwind.min.css', 'style.css']) {
     const hasCss = new RegExp(`<link\\b[^>]*rel=["']stylesheet["'][^>]*href=["']\\/${cssAsset.replace('.', '\\.')}`, 'i').test(content);

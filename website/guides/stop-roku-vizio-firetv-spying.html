@@ -261,7 +261,7 @@
         <h2 class="text-2xl font-bold text-gray-900 mb-3">1. Roku OS: Disabling Smart TV Experience &amp; Catching Hardcoded DNS</h2>
         <p class="text-gray-700 leading-relaxed mb-3">On Roku TVs and streaming sticks, navigate to <code>Settings &rarr; Privacy &rarr; Smart TV Experience</code> and uncheck <strong>Use info from TV inputs</strong>, then open <code>Settings &rarr; Privacy &rarr; Advertising</code> and check <strong>Limit ad tracking</strong> (plus click <em>Reset advertising identifier</em>).</p>
         <p class="text-gray-700 leading-relaxed mb-3">Crucially, Roku OS firmware attempts direct queries to Google's <code>8.8.8.8</code> and <code>8.8.4.4</code> even when DHCP hands out a custom DNS IP. Without a router firewall DNAT intercept rule redirecting port 53 to <code>10.64.0.1</code>, calls to <code>cooper.logs.roku.com</code>, <code>scribe.logs.roku.com</code>, and <code>amoeba.roku.com</code> slip straight past Pi-hole or ISP DNS filters:</p>
-        <pre class="bg-slate-900 text-purple-200 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto"><code># OpenWrt / Linux router: Force hardcoded Roku DNS (8.8.8.8) into SWEEPR sinkhole 10.64.0.1
+        <pre class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl overflow-x-auto"><code># OpenWrt / Linux router: Force hardcoded Roku DNS (8.8.8.8) into SWEEPR sinkhole 10.64.0.1
 iptables -t nat -A PREROUTING -i br-lan -p udp --dport 53 -j DNAT --to-destination 10.64.0.1:53
 iptables -t nat -A PREROUTING -i br-lan -p tcp --dport 53 -j DNAT --to-destination 10.64.0.1:53</code></pre>
       </section>

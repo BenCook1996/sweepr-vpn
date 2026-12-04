@@ -37,3 +37,7 @@ scripts/youtube-demo-pipeline/node_modules/
 scripts/youtube-demo-pipeline/output/
 
 
+
+# Local audit cache (archived copy lives in audit/cache) & built desktop binary
+.audit-cache/
+desktop-client/SWEEPRVPN.exe

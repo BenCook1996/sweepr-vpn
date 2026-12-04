@@ -57,7 +57,7 @@ MTU = 1420
 
 [Peer]
 PublicKey = <SWEEPR_POP_CURVE25519_PUBLIC_KEY>
-Endpoint = lon01.wg.sweeprvpn.com:51820 # Or :443 for alternate UDP 443
+Endpoint = 78.141.205.68:51820 # Or :443 for alternate UDP 443
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25
 ```

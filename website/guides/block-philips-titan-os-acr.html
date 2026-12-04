@@ -140,7 +140,7 @@
     <p class="lead">Philips Titan OS smart TVs capture on-screen video frames to sync Ambilight data and upload viewing statistics to advertising partners.</p>
     <div id="direct-answer" style="margin:18px 0 24px;padding:18px 20px;border-radius:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);">
       <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent2,#34d399);margin-bottom:6px;">Direct Answer</div>
-      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Disable Philips Titan OS Automatic Content Recognition under All Settings, General Settings, and Smart TV Privacy, then sinkhole <code>philips.com/telemetry</code>, <code>titanos.tv/metrics</code>, and <code>epg.corio.com</code> at router DNS <code>10.64.0.1</code> via WireGuard. Local Ambilight LED bias lighting continues processing on-device while network filtering stops silent ACR beacons across your household smart displays and gateways.</p>
+      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Disable Philips Titan OS Automatic Content Recognition under All Settings, General Settings, and Smart TV Privacy, then sinkhole <code>telemetry.philips.com</code>, <code>metrics.titanos.tv</code>, and <code>epg.corio.com</code> at router DNS <code>10.64.0.1</code> via WireGuard. Local Ambilight LED bias lighting continues processing on-device while network filtering stops silent ACR beacons across your household smart displays and gateways.</p>
       <div style="padding-top:10px;border-top:1px solid rgba(16,185,129,0.22);font-size:0.84rem;font-weight:700;">
         <a href="/tools/leak-test" style="color:var(--accent2,#34d399);text-decoration:underline;">Check DNS &amp; IP Leak Status in Browser &rarr;</a>
       </div>
@@ -159,7 +159,7 @@
 
   <h2>1. How Philips Titan OS &amp; Ambilight Cloud Sync Separate Local vs. Network Telemetry</h2>
   <p>TP Vision's Titan OS powers 2024–2026 Philips Ambilight televisions using an embedded Linux runtime optimized for fast launcher rendering. Critically, real-time Ambilight bias lighting operates exclusively on local hardware: the video processor samples edge RGB pixel zones directly from the display pipeline and drives rear LEDs over an internal serial bus without needing cloud connectivity.</p>
-  <p>By contrast, Titan OS viewing analytics, personalized recommendations, and cloud-synced Ambilight+Hue entertainment profiles initiate persistent HTTPS and DNS lookups toward external metrics collectors. Even when streaming through an external Apple TV, PlayStation, or UHD Blu-ray player over HDMI, the television's ACR service can upload programme fingerprints and guide interactions to <code>philips.com/telemetry</code>, <code>titanos.tv/metrics</code>, <code>amzn.philips.tv</code>, <code>epg.corio.com</code>, and <code>tracking.philips.eu</code>.</p>
+  <p>By contrast, Titan OS viewing analytics, personalized recommendations, and cloud-synced Ambilight+Hue entertainment profiles initiate persistent HTTPS and DNS lookups toward external metrics collectors. Even when streaming through an external Apple TV, PlayStation, or UHD Blu-ray player over HDMI, the television's ACR service can upload programme fingerprints and guide interactions to <code>telemetry.philips.com</code>, <code>metrics.titanos.tv</code>, <code>amzn.philips.tv</code>, <code>epg.corio.com</code>, and <code>tracking.philips.eu</code>.</p>
 
   <h2>2. Philips Titan OS Privacy Menu Walkthrough (Ambilight Preserved)</h2>
   <p>Start by disabling built-in consent switches directly from your Philips remote control before applying router-level blocks so the operating system stops queuing local analytics payloads:</p>
@@ -177,7 +177,8 @@ address=/metrics.titanos.tv/0.0.0.0
 address=/tracking.philips.eu/0.0.0.0
 address=/amzn.philips.tv/0.0.0.0
 address=/epg.corio.com/0.0.0.0
-# Sinkhole philips.com/telemetry hosts via Pi-hole regex or local firewall:
+address=/telemetry.philips.com/0.0.0.0
+# Optional regex rule matching subdomains in Pi-hole:
 # (^|\.)telemetry\.philips\.com$
 
 # Verify sinkhole response from any workstation on the same VLAN:
@@ -198,13 +199,13 @@ address=/epg.corio.com/0.0.0.0
     <tbody>
       <tr>
         <td><strong>Titan OS Metrics Agent</strong></td>
-        <td><code>titanos.tv/metrics</code></td>
+        <td><code>metrics.titanos.tv</code></td>
         <td>Drops launcher clickstream &amp; app dwell logs</td>
         <td>Home tiles launch normally; promoted banners disappear</td>
       </tr>
       <tr>
         <td><strong>Philips Cloud Telemetry</strong></td>
-        <td><code>philips.com/telemetry</code>, <code>tracking.philips.eu</code></td>
+        <td><code>telemetry.philips.com</code>, <code>tracking.philips.eu</code></td>
         <td>Blocks firmware diagnostic uploads &amp; device IDs</td>
         <td>Zero impact on local HDMI switching or HDR tone mapping</td>
       </tr>

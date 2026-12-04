@@ -142,7 +142,7 @@
     <p class="lead">O2 UK cellular contracts and tethered mobile hotspots inspect outbound CDN SNI headers during evening commuter hours, throttling adaptive media streams to low bitrates even when 5G signal bars read full.</p>
     <div id="direct-answer" style="margin:18px 0 24px;padding:18px 20px;border-radius:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);">
       <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent2,#34d399);margin-bottom:6px;">Direct Answer</div>
-      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Routing O2 4G and 5G hotspot traffic through SWEEPR VPN (lon01.wg.sweeprvpn.com, MTU 1380, 10.64.0.1 DNS) hides CDN hostnames inside ChaCha20 UDP payloads so carrier video policers cannot throttle adaptive streams. Lowering MTU beneath 464XLAT limits eliminates silent TLS stalls across three tethered laptops and tablets.</p>
+      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Routing O2 4G and 5G hotspot traffic through SWEEPR VPN (78.141.205.68, MTU 1380, 10.64.0.1 DNS) hides CDN hostnames inside ChaCha20 UDP payloads so carrier video policers cannot throttle adaptive streams. Lowering MTU beneath 464XLAT limits eliminates silent TLS stalls across three tethered laptops and tablets.</p>
       <div style="padding-top:10px;border-top:1px solid rgba(16,185,129,0.22);font-size:0.84rem;font-weight:700;">
         <a href="/tools/isp-throttling-test" style="color:var(--accent2,#34d399);text-decoration:underline;">Run Free 10s ISP Throttling &amp; Latency Test &rarr;</a>
       </div>
@@ -176,7 +176,7 @@ MTU = 1380
 DNS = 10.64.0.1
 
 [Peer]
-Endpoint = lon01.wg.sweeprvpn.com:51820
+Endpoint = 78.141.205.68:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 20</code></pre>
 

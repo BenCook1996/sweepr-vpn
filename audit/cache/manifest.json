@@ -1,0 +1,3221 @@
+{
+  "generated_at": "2026-12-02T22:00:57.716Z",
+  "project": "sweeprvpn.com",
+  "workspace_root": "c:/Users/Benjamin/Downloads/vpn",
+  "framework_and_runtime": {
+    "architecture": "Zero-build pure ESM Node.js (>=24) HTTP server serving static HTML pages + dynamic SSR/API routes",
+    "entrypoint": "website/server.mjs",
+    "start_command": "node website/server.mjs",
+    "deployment": "Docker (Dockerfile, node:24-bookworm-slim, PORT=8080) on Railway (railway.json) behind Cloudflare",
+    "templating": "No SSG/SSR framework (no Next.js/Astro/SvelteKit); static HTML files with duplicated inline <nav>/<footer> partials hydrated client-side by nav.js and pricing-config.js, plus template-literal HTML responses in server.mjs"
+  },
+  "summary": {
+    "total_manifest_entries": 117,
+    "static_html_pages": 99,
+    "server_rendered_html_routes": 8,
+    "email_templates": 10,
+    "sitemap_xml_urls": 94,
+    "by_category": {
+      "utility": 1,
+      "landing-seo": 78,
+      "app-portal": 4,
+      "core-marketing": 5,
+      "pricing-checkout": 7,
+      "support-faq": 2,
+      "legal": 3,
+      "lifecycle-download-uninstall": 5,
+      "security-trust": 1,
+      "error-page": 1,
+      "email-template": 10
+    }
+  },
+  "pages": [
+    {
+      "slug": "ai-info",
+      "url_route": "/ai-info",
+      "file_path": "website/ai-info.html",
+      "render_type": "static-html",
+      "category": "utility",
+      "title": "SWEEPR VPN Brand &amp; Technical Fact Sheet | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=ed321090"
+        ],
+        "js": [
+          "/pricing-config.js?v=7b348060",
+          "/nav.js?v=f9d994cf",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 271
+    },
+    {
+      "slug": "alternatives--totalvpn",
+      "url_route": "/alternatives/totalvpn",
+      "file_path": "website/alternatives-totalvpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "5 Best TotalVPN Alternatives (2026) — No Renewal Hikes",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 638
+    },
+    {
+      "slug": "dashboard",
+      "url_route": "/dashboard",
+      "file_path": "website/dashboard.html",
+      "render_type": "static-html",
+      "category": "app-portal",
+      "title": "Customer Portal Dashboard | SWEEPR VPN",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 831
+    },
+    {
+      "slug": "de",
+      "url_route": "/de",
+      "file_path": "website/de-index.html",
+      "render_type": "static-html",
+      "category": "core-marketing",
+      "title": "SWEEPR VPN — Schnelles WireGuard VPN &amp; Heim-WLAN-Scanner",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 920
+    },
+    {
+      "slug": "de--tools--leak-test",
+      "url_route": "/de/tools/leak-test",
+      "file_path": "website/de-leak-test.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "IP-, DNS- &amp; WebRTC-Lecks prüfen | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 286
+    },
+    {
+      "slug": "de--pricing",
+      "url_route": "/de/pricing",
+      "file_path": "website/de-pricing.html",
+      "render_type": "static-html",
+      "category": "pricing-checkout",
+      "title": "SWEEPR VPN Preise &amp; Tarife — 50% Sparen (14 Tage Garantie)",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 893
+    },
+    {
+      "slug": "es",
+      "url_route": "/es",
+      "file_path": "website/es-index.html",
+      "render_type": "static-html",
+      "category": "core-marketing",
+      "title": "SWEEPR VPN — VPN WireGuard Rápida y Escáner Wi-Fi",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 916
+    },
+    {
+      "slug": "es--tools--leak-test",
+      "url_route": "/es/tools/leak-test",
+      "file_path": "website/es-leak-test.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Test Gratis de Fuga IP, DNS y WebRTC | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 286
+    },
+    {
+      "slug": "es--pricing",
+      "url_route": "/es/pricing",
+      "file_path": "website/es-pricing.html",
+      "render_type": "static-html",
+      "category": "pricing-checkout",
+      "title": "Precios y Planes SWEEPR VPN — Ahorra 50% (14 Días Garantía)",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 893
+    },
+    {
+      "slug": "faq",
+      "url_route": "/faq",
+      "file_path": "website/faq.html",
+      "render_type": "static-html",
+      "category": "support-faq",
+      "title": "SWEEPR VPN Technical FAQ: WireGuard, Wi-Fi &amp; Privacy",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=ed321090"
+        ],
+        "js": [
+          "/pricing-config.js?v=7b348060",
+          "/nav.js?v=f9d994cf",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 241
+    },
+    {
+      "slug": "fr",
+      "url_route": "/fr",
+      "file_path": "website/fr-index.html",
+      "render_type": "static-html",
+      "category": "core-marketing",
+      "title": "SWEEPR VPN — VPN WireGuard Rapide &amp; Scanner Wi-Fi",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 920
+    },
+    {
+      "slug": "fr--tools--leak-test",
+      "url_route": "/fr/tools/leak-test",
+      "file_path": "website/fr-leak-test.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Test Gratuit de Fuite IP, DNS &amp; WebRTC | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 286
+    },
+    {
+      "slug": "fr--pricing",
+      "url_route": "/fr/pricing",
+      "file_path": "website/fr-pricing.html",
+      "render_type": "static-html",
+      "category": "pricing-checkout",
+      "title": "Tarifs SWEEPR VPN Pro — Économisez 50% (Garantie 14 Jours)",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 893
+    },
+    {
+      "slug": "guides",
+      "url_route": "/guides",
+      "file_path": "website/guides.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Smart-TV ACR & WireGuard Privacy Guides (2026) | SWEEPR",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 302
+    },
+    {
+      "slug": "guides--block-philips-titan-os-acr",
+      "url_route": "/guides/block-philips-titan-os-acr",
+      "file_path": "website/guides/block-philips-titan-os-acr.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "How to Block Philips Titan OS &amp; Ambilight ACR | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 332
+    },
+    {
+      "slug": "guides--block-sony-bravia-samba-tv-acr",
+      "url_route": "/guides/block-sony-bravia-samba-tv-acr",
+      "file_path": "website/guides/block-sony-bravia-samba-tv-acr.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Block Sony Bravia &amp; Samba TV ACR Tracking | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 332
+    },
+    {
+      "slug": "guides--detect-unknown-devices-on-home-wifi",
+      "url_route": "/guides/detect-unknown-devices-on-home-wifi",
+      "file_path": "website/guides/detect-unknown-devices-on-home-wifi.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Find Unknown Devices on Your Home Wi-Fi | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 464
+    },
+    {
+      "slug": "guides--disable-ipv6-leak-windows-linux",
+      "url_route": "/guides/disable-ipv6-leak-windows-linux",
+      "file_path": "website/guides/disable-ipv6-leak-windows-linux.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Prevent Silent IPv6 Tunnel Leaks (WireGuard) | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 333
+    },
+    {
+      "slug": "guides--fix-isp-dns-hijacking-and-throttling",
+      "url_route": "/guides/fix-isp-dns-hijacking-and-throttling",
+      "file_path": "website/guides/fix-isp-dns-hijacking-and-throttling.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Fix UK ISP DNS Hijacking &amp; Evening Throttling | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 489
+    },
+    {
+      "slug": "guides--fix-wireguard-mtu-fragmentation-pppoe",
+      "url_route": "/guides/fix-wireguard-mtu-fragmentation-pppoe",
+      "file_path": "website/guides/fix-wireguard-mtu-fragmentation-pppoe.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "WireGuard MTU Guide for UK FTTP &amp; PPPoE | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 337
+    },
+    {
+      "slug": "guides--prevent-webrtc-ip-leak-chromium-firefox",
+      "url_route": "/guides/prevent-webrtc-ip-leak-chromium-firefox",
+      "file_path": "website/guides/prevent-webrtc-ip-leak-chromium-firefox.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Fix WebRTC STUN/TURN IP Leaks in Chrome | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 329
+    },
+    {
+      "slug": "guides--prevent-windows-11-dns-leaks-doh",
+      "url_route": "/guides/prevent-windows-11-dns-leaks-doh",
+      "file_path": "website/guides/prevent-windows-11-dns-leaks-doh.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Fix Windows 11 DNS Leaks &amp; Multi-Homed NRPT | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 324
+    },
+    {
+      "slug": "guides--public-hotel-airport-wifi-security",
+      "url_route": "/guides/public-hotel-airport-wifi-security",
+      "file_path": "website/guides/public-hotel-airport-wifi-security.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Public, Hotel &amp; Airport Wi-Fi Security Guide | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 456
+    },
+    {
+      "slug": "guides--stop-isp-deep-packet-inspection-dpi",
+      "url_route": "/guides/stop-isp-deep-packet-inspection-dpi",
+      "file_path": "website/guides/stop-isp-deep-packet-inspection-dpi.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Defeat ISP Deep Packet Inspection (DPI) &amp; SNI | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 319
+    },
+    {
+      "slug": "guides--stop-lg-smart-tv-acr-spying",
+      "url_route": "/guides/stop-lg-smart-tv-acr-spying",
+      "file_path": "website/guides/stop-lg-smart-tv-acr-spying.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Turn Off LG TV ACR &amp; Block Telemetry | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 450
+    },
+    {
+      "slug": "guides--stop-roku-vizio-firetv-spying",
+      "url_route": "/guides/stop-roku-vizio-firetv-spying",
+      "file_path": "website/guides/stop-roku-vizio-firetv-spying.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Block Roku, Vizio &amp; Fire TV ACR | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 444
+    },
+    {
+      "slug": "guides--stop-samsung-smart-tv-acr-tracking",
+      "url_route": "/guides/stop-samsung-smart-tv-acr-tracking",
+      "file_path": "website/guides/stop-samsung-smart-tv-acr-tracking.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "How to Turn Off Samsung TV ACR Tracking | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 457
+    },
+    {
+      "slug": "home",
+      "url_route": "/",
+      "file_path": "website/index.html",
+      "render_type": "static-html",
+      "category": "core-marketing",
+      "title": "SWEEPR VPN — Fast, Simple VPN &amp; Home Wi-Fi Speed Scanner",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 1092
+    },
+    {
+      "slug": "tools--isp-throttling-test",
+      "url_route": "/tools/isp-throttling-test",
+      "file_path": "website/isp-throttling-test.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Free ISP Throttling &amp; Jitter Speed Test | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 805
+    },
+    {
+      "slug": "tools--leak-test",
+      "url_route": "/tools/leak-test",
+      "file_path": "website/leak-test.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Free IP, DNS &amp; WebRTC Leak Test Online | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 764
+    },
+    {
+      "slug": "login",
+      "url_route": "/login",
+      "file_path": "website/login.html",
+      "render_type": "static-html",
+      "category": "app-portal",
+      "title": "Customer Portal Sign In &amp; Account Login | SWEEPR VPN",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-script"
+        ]
+      },
+      "line_count": 437
+    },
+    {
+      "slug": "order",
+      "url_route": "/order",
+      "file_path": "website/order.html",
+      "render_type": "static-html",
+      "category": "pricing-checkout",
+      "title": "Complete Your SWEEPR VPN Pro Order — Official Checkout",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, follow",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://js.stripe.com/v3/",
+          "https://pay.google.com/gp/p/js/pay.js",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 2363
+    },
+    {
+      "slug": "pricing",
+      "url_route": "/pricing",
+      "file_path": "website/pricing.html",
+      "render_type": "static-html",
+      "category": "pricing-checkout",
+      "title": "SWEEPR VPN Pricing &amp; Plans — Save 50% (14-Day Refund)",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 1006
+    },
+    {
+      "slug": "privacy",
+      "url_route": "/privacy",
+      "file_path": "website/privacy.html",
+      "render_type": "static-html",
+      "category": "legal",
+      "title": "Privacy Policy &amp; Data Protection | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 290
+    },
+    {
+      "slug": "pt-br--tools--leak-test",
+      "url_route": "/pt-br/tools/leak-test",
+      "file_path": "website/pt-br-leak-test.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Teste Grátis de Vazamento de IP, DNS e WebRTC | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 288
+    },
+    {
+      "slug": "public-wifi",
+      "url_route": "/public-wifi",
+      "file_path": "website/public-wifi.html",
+      "render_type": "static-html",
+      "category": "core-marketing",
+      "title": "Public, Hotel &amp; Eduroam Wi-Fi Security Hub | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 260
+    },
+    {
+      "slug": "refund",
+      "url_route": "/refund",
+      "file_path": "website/refund.html",
+      "render_type": "static-html",
+      "category": "legal",
+      "title": "14-Day Refund &amp; Cancellation Policy | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 230
+    },
+    {
+      "slug": "setup",
+      "url_route": "/setup",
+      "file_path": "website/setup.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "WireGuard Router, NAS & Console Setup Guides | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 310
+    },
+    {
+      "slug": "setup--almalinux-9-wireguard-gateway",
+      "url_route": "/setup/almalinux-9-wireguard-gateway",
+      "file_path": "website/setup/almalinux-9-wireguard-gateway.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "AlmaLinux 9 &amp; Rocky Linux 9 Enterprise Gateway | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 340
+    },
+    {
+      "slug": "setup--apple-tv-tvos-17-wireguard",
+      "url_route": "/setup/apple-tv-tvos-17-wireguard",
+      "file_path": "website/setup/apple-tv-tvos-17-wireguard.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Apple TV 4K Native WireGuard VPN Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 332
+    },
+    {
+      "slug": "setup--asuswrt-merlin-vpn-router",
+      "url_route": "/setup/asuswrt-merlin-vpn-router",
+      "file_path": "website/setup/asuswrt-merlin-vpn-router.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "ASUSWRT-Merlin &amp; VPN Fusion WireGuard Guide | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 433
+    },
+    {
+      "slug": "setup--freebsd-14-wireguard-kmod",
+      "url_route": "/setup/freebsd-14-wireguard-kmod",
+      "file_path": "website/setup/freebsd-14-wireguard-kmod.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "FreeBSD 14 Kernel (if_wg) &amp; pf WireGuard | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 347
+    },
+    {
+      "slug": "setup--gl-inet-travel-router",
+      "url_route": "/setup/gl-inet-travel-router",
+      "file_path": "website/setup/gl-inet-travel-router.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "GL-MT3000 WireGuard Speed &amp; Travel Router Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 487
+    },
+    {
+      "slug": "setup--linux-cli-wireguard",
+      "url_route": "/setup/linux-cli-wireguard",
+      "file_path": "website/setup/linux-cli-wireguard.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Linux CLI WireGuard VPN Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 481
+    },
+    {
+      "slug": "setup--macos-apple-silicon-vpn",
+      "url_route": "/setup/macos-apple-silicon-vpn",
+      "file_path": "website/setup/macos-apple-silicon-vpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "macOS WireGuard Client &amp; .conf Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 457
+    },
+    {
+      "slug": "setup--nvidia-shield-tv-pro-wireguard",
+      "url_route": "/setup/nvidia-shield-tv-pro-wireguard",
+      "file_path": "website/setup/nvidia-shield-tv-pro-wireguard.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "NVIDIA Shield TV Pro WireGuard Setup (MTU 1412) | SWEEPR",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 419
+    },
+    {
+      "slug": "setup--openwrt-wireguard-router",
+      "url_route": "/setup/openwrt-wireguard-router",
+      "file_path": "website/setup/openwrt-wireguard-router.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "OpenWrt 23.05+ Router WireGuard Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 431
+    },
+    {
+      "slug": "setup--pfsense-opnsense-router",
+      "url_route": "/setup/pfsense-opnsense-router",
+      "file_path": "website/setup/pfsense-opnsense-router.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "pfSense &amp; OPNsense WireGuard VPN Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 424
+    },
+    {
+      "slug": "setup--raspberry-pi-home-gateway",
+      "url_route": "/setup/raspberry-pi-home-gateway",
+      "file_path": "website/setup/raspberry-pi-home-gateway.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Raspberry Pi 5 Whole-Home Gateway &amp; TV Shield | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 449
+    },
+    {
+      "slug": "setup--steam-deck-vpn",
+      "url_route": "/setup/steam-deck-vpn",
+      "file_path": "website/setup/steam-deck-vpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Steam Deck &amp; SteamOS WireGuard Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 418
+    },
+    {
+      "slug": "setup--synology-nas-docker-vpn",
+      "url_route": "/setup/synology-nas-docker-vpn",
+      "file_path": "website/setup/synology-nas-docker-vpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "WireGuard Synology NAS &amp; Docker Setup Guide | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 451
+    },
+    {
+      "slug": "setup--ubiquiti-unifi-dream-machine-wireguard",
+      "url_route": "/setup/ubiquiti-unifi-dream-machine-wireguard",
+      "file_path": "website/setup/ubiquiti-unifi-dream-machine-wireguard.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "UniFi Dream Machine WireGuard VPN Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 331
+    },
+    {
+      "slug": "setup--windows-11-wireguard-vpn",
+      "url_route": "/setup/windows-11-wireguard-vpn",
+      "file_path": "website/setup/windows-11-wireguard-vpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Windows 10 &amp; 11 Kernel WireGuard VPN Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 413
+    },
+    {
+      "slug": "tools--smart-tv-tracking-check",
+      "url_route": "/tools/smart-tv-tracking-check",
+      "file_path": "website/smart-tv-tracking-check.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Free Smart-TV ACR Telemetry Checker | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 447
+    },
+    {
+      "slug": "solutions",
+      "url_route": "/solutions",
+      "file_path": "website/solutions.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "ISP Throttling, CGNAT & Gaming Fixes (2026) | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 342
+    },
+    {
+      "slug": "solutions--brsk-better-net-uk-voip-teams-zoom-jitter",
+      "url_route": "/solutions/brsk-better-net-uk-voip-teams-zoom-jitter",
+      "file_path": "website/solutions/brsk-better-net-uk-voip-teams-zoom-jitter.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Brsk BetterNet UK: Fix Teams &amp; Zoom Jitter | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--bt-broadband-gaming-packet-loss",
+      "url_route": "/solutions/bt-broadband-gaming-packet-loss",
+      "file_path": "website/solutions/bt-broadband-gaming-packet-loss.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Fix BT Broadband Gaming Ping &amp; Packet Loss | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 357
+    },
+    {
+      "slug": "solutions--comcast-xfinity-broadband-isp-throttling",
+      "url_route": "/solutions/comcast-xfinity-broadband-isp-throttling",
+      "file_path": "website/solutions/comcast-xfinity-broadband-isp-throttling.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Comcast Xfinity: Stop Evening ISP Throttling | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 273
+    },
+    {
+      "slug": "solutions--community-fibre-london-wireguard-cgnat",
+      "url_route": "/solutions/community-fibre-london-wireguard-cgnat",
+      "file_path": "website/solutions/community-fibre-london-wireguard-cgnat.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Community Fibre London WireGuard &amp; CGNAT | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 271
+    },
+    {
+      "slug": "solutions--eduroam-campus-wifi-gaming-packet-loss",
+      "url_route": "/solutions/eduroam-campus-wifi-gaming-packet-loss",
+      "file_path": "website/solutions/eduroam-campus-wifi-gaming-packet-loss.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Fix Eduroam Gaming Packet Loss Over UDP 443 | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 357
+    },
+    {
+      "slug": "solutions--ee-5g-mobile-hotspot-voip-teams-zoom-jitter",
+      "url_route": "/solutions/ee-5g-mobile-hotspot-voip-teams-zoom-jitter",
+      "file_path": "website/solutions/ee-5g-mobile-hotspot-voip-teams-zoom-jitter.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "EE 5G Hotspot: Fix Teams &amp; Zoom Jitter | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--gigaclear-rural-fibre-gaming-packet-loss",
+      "url_route": "/solutions/gigaclear-rural-fibre-gaming-packet-loss",
+      "file_path": "website/solutions/gigaclear-rural-fibre-gaming-packet-loss.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Fix Gigaclear Rural Fibre Packet Loss | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 280
+    },
+    {
+      "slug": "solutions--hotel-captive-portal-wifi-wireguard",
+      "url_route": "/solutions/hotel-captive-portal-wifi-wireguard",
+      "file_path": "website/solutions/hotel-captive-portal-wifi-wireguard.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Hotel Captive Portal WireGuard Setup | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--national-rail-train-wifi-remote-dev-ssh",
+      "url_route": "/solutions/national-rail-train-wifi-remote-dev-ssh",
+      "file_path": "website/solutions/national-rail-train-wifi-remote-dev-ssh.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "UK Train Wi-Fi: Fix Dropping SSH, Docker, Git | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--nhs-guest-wifi-voip-teams-zoom-jitter",
+      "url_route": "/solutions/nhs-guest-wifi-voip-teams-zoom-jitter",
+      "file_path": "website/solutions/nhs-guest-wifi-voip-teams-zoom-jitter.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "NHS &amp; Hospital Guest Wi-Fi: Fix Microsoft Teams | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--o2-uk-mobile-tethering-uhd-streaming-buffering",
+      "url_route": "/solutions/o2-uk-mobile-tethering-uhd-streaming-buffering",
+      "file_path": "website/solutions/o2-uk-mobile-tethering-uhd-streaming-buffering.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "O2 UK 5G Tethering: Fix 4K UHD Buffering | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 273
+    },
+    {
+      "slug": "solutions--rogers-ignite-canada-isp-throttling",
+      "url_route": "/solutions/rogers-ignite-canada-isp-throttling",
+      "file_path": "website/solutions/rogers-ignite-canada-isp-throttling.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Rogers Ignite Canada ISP Throttling Fix | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--sky-broadband-gaming-packet-loss",
+      "url_route": "/solutions/sky-broadband-gaming-packet-loss",
+      "file_path": "website/solutions/sky-broadband-gaming-packet-loss.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Fix Sky Broadband Gaming Ping &amp; Packet Loss | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 357
+    },
+    {
+      "slug": "solutions--starlink-satellite-uk-isp-throttling",
+      "url_route": "/solutions/starlink-satellite-uk-isp-throttling",
+      "file_path": "website/solutions/starlink-satellite-uk-isp-throttling.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Starlink Satellite: Stop ISP Throttling | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 273
+    },
+    {
+      "slug": "solutions--t-mobile-5g-home-internet-remote-dev-ssh",
+      "url_route": "/solutions/t-mobile-5g-home-internet-remote-dev-ssh",
+      "file_path": "website/solutions/t-mobile-5g-home-internet-remote-dev-ssh.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "T-Mobile 5G Home: Fix Dropping SSH &amp; Docker | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--talktalk-fibre-wireguard-cgnat",
+      "url_route": "/solutions/talktalk-fibre-wireguard-cgnat",
+      "file_path": "website/solutions/talktalk-fibre-wireguard-cgnat.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "TalkTalk Fibre WireGuard &amp; CGNAT Fix | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 356
+    },
+    {
+      "slug": "solutions--telstra-nbn-australia-gaming-packet-loss",
+      "url_route": "/solutions/telstra-nbn-australia-gaming-packet-loss",
+      "file_path": "website/solutions/telstra-nbn-australia-gaming-packet-loss.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Telstra NBN Australia: Fix Gaming Ping Spikes | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--three-5g-home-broadband-uhd-streaming-buffering",
+      "url_route": "/solutions/three-5g-home-broadband-uhd-streaming-buffering",
+      "file_path": "website/solutions/three-5g-home-broadband-uhd-streaming-buffering.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Three 5G Home Broadband UK: Stop Buffering | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--toob-full-fibre-uk-voip-teams-zoom-jitter",
+      "url_route": "/solutions/toob-full-fibre-uk-voip-teams-zoom-jitter",
+      "file_path": "website/solutions/toob-full-fibre-uk-voip-teams-zoom-jitter.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "toob 900Mbps Full Fibre UK: Fix Microsoft Teams | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--virgin-media-remote-dev-ssh",
+      "url_route": "/solutions/virgin-media-remote-dev-ssh",
+      "file_path": "website/solutions/virgin-media-remote-dev-ssh.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Stop Virgin Media SSH Timeouts (Keepalive 25) | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 357
+    },
+    {
+      "slug": "solutions--vodafone-uk-gaming-packet-loss",
+      "url_route": "/solutions/vodafone-uk-gaming-packet-loss",
+      "file_path": "website/solutions/vodafone-uk-gaming-packet-loss.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Fix Vodafone UK Gaming Ping &amp; Packet Loss | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 357
+    },
+    {
+      "slug": "solutions--youfibre-uk-wifi-arp-spoofing-protection",
+      "url_route": "/solutions/youfibre-uk-wifi-arp-spoofing-protection",
+      "file_path": "website/solutions/youfibre-uk-wifi-arp-spoofing-protection.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "YouFibre UK Fibre: Stop Wi-Fi ARP Spoofing | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "solutions--zen-internet-uk-isp-throttling",
+      "url_route": "/solutions/zen-internet-uk-isp-throttling",
+      "file_path": "website/solutions/zen-internet-uk-isp-throttling.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Zen Internet UK: Stop Evening ISP Throttling | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 272
+    },
+    {
+      "slug": "support",
+      "url_route": "/support",
+      "file_path": "website/support.html",
+      "render_type": "static-html",
+      "category": "support-faq",
+      "title": "Support, Help Center &amp; 24/7 Contact | SWEEPR VPN Pro",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 336
+    },
+    {
+      "slug": "sv--tools--leak-test",
+      "url_route": "/sv/tools/leak-test",
+      "file_path": "website/sv-leak-test.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Gratis IP-, DNS- &amp; WebRTC-Läckagetest | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 288
+    },
+    {
+      "slug": "terms",
+      "url_route": "/terms",
+      "file_path": "website/terms.html",
+      "render_type": "static-html",
+      "category": "legal",
+      "title": "Terms of Service &amp; License Agreement | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 215
+    },
+    {
+      "slug": "tools",
+      "url_route": "/tools",
+      "file_path": "website/tools.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Free VPN Privacy &amp; Network Diagnostic Tools | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": false,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer"
+        ]
+      },
+      "line_count": 166
+    },
+    {
+      "slug": "uninstall",
+      "url_route": "/uninstall",
+      "file_path": "website/uninstall.html",
+      "render_type": "static-html",
+      "category": "lifecycle-download-uninstall",
+      "title": "Help Us Improve SWEEPR VPN — Quick Uninstall Feedback",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=ed321090"
+        ],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-script"
+        ]
+      },
+      "line_count": 156
+    },
+    {
+      "slug": "tools--vpn-renewal-price-checker",
+      "url_route": "/tools/vpn-renewal-price-checker",
+      "file_path": "website/vpn-renewal-price-checker.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Free VPN Renewal Price Checker (3-Yr Cost) | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 461
+    },
+    {
+      "slug": "vs",
+      "url_route": "/vs",
+      "file_path": "website/vs.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs NordVPN, Mullvad & TotalVPN | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 298
+    },
+    {
+      "slug": "vs--cloudflare-warp-plus",
+      "url_route": "/vs/cloudflare-warp-plus",
+      "file_path": "website/vs/cloudflare-warp-plus.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs Cloudflare WARP+ (2026 Benchmark) | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 343
+    },
+    {
+      "slug": "vs--cyberghost",
+      "url_route": "/vs/cyberghost",
+      "file_path": "website/vs/cyberghost.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs CyberGhost (2026): Speed &amp; Price | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 455
+    },
+    {
+      "slug": "vs--expressvpn",
+      "url_route": "/vs/expressvpn",
+      "file_path": "website/vs/expressvpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs ExpressVPN (2026): Speed &amp; Price | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 449
+    },
+    {
+      "slug": "vs--ipvanish",
+      "url_route": "/vs/ipvanish",
+      "file_path": "website/vs/ipvanish.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs IPVanish (2026): Speed &amp; Price | SWEEPR",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 455
+    },
+    {
+      "slug": "vs--mullvad",
+      "url_route": "/vs/mullvad",
+      "file_path": "website/vs/mullvad.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs Mullvad VPN (2026): Speed &amp; Price | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 466
+    },
+    {
+      "slug": "vs--nordvpn",
+      "url_route": "/vs/nordvpn",
+      "file_path": "website/vs/nordvpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs NordVPN (2026): Speed &amp; Price | SWEEPR",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 441
+    },
+    {
+      "slug": "vs--private-internet-access",
+      "url_route": "/vs/private-internet-access",
+      "file_path": "website/vs/private-internet-access.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs Private Internet Access (PIA) | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 332
+    },
+    {
+      "slug": "vs--protonvpn",
+      "url_route": "/vs/protonvpn",
+      "file_path": "website/vs/protonvpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Proton VPN Alternative (2026): SWEEPR vs Proton VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 465
+    },
+    {
+      "slug": "vs--surfshark",
+      "url_route": "/vs/surfshark",
+      "file_path": "website/vs/surfshark.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs Surfshark (2026): Speed &amp; Price | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 442
+    },
+    {
+      "slug": "vs--totalvpn",
+      "url_route": "/vs/totalvpn",
+      "file_path": "website/vs/totalvpn.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs Total VPN (2026): Price, Speed &amp; Audit Test",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 442
+    },
+    {
+      "slug": "vs--windscribe",
+      "url_route": "/vs/windscribe",
+      "file_path": "website/vs/windscribe.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "SWEEPR VPN vs Windscribe Pro (2026 Benchmark) | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/nav.js?v=e9ff01fc"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 311
+    },
+    {
+      "slug": "warrant-canary",
+      "url_route": "/warrant-canary",
+      "file_path": "website/warrant-canary.html",
+      "render_type": "static-html",
+      "category": "security-trust",
+      "title": "Warrant Canary &amp; Transparency Report | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 278
+    },
+    {
+      "slug": "welcome",
+      "url_route": "/welcome",
+      "file_path": "website/welcome.html",
+      "render_type": "static-html",
+      "category": "lifecycle-download-uninstall",
+      "title": "Welcome to SWEEPR VPN — 3-Step Quick-Connect Guide",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=ed321090"
+        ],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-script"
+        ]
+      },
+      "line_count": 80
+    },
+    {
+      "slug": "tools--whats-on-my-wifi",
+      "url_route": "/tools/whats-on-my-wifi",
+      "file_path": "website/whats-on-my-wifi.html",
+      "render_type": "static-html",
+      "category": "landing-seo",
+      "title": "Free Home Wi-Fi Device &amp; Camera Scanner | SWEEPR VPN",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css?v=fbbf784c",
+          "/style.css?v=a5eea768"
+        ],
+        "js": [
+          "/pricing-config.js?v=d45fc2a8",
+          "/nav.js?v=e9ff01fc",
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "inline-nav",
+          "inline-footer",
+          "inline-script"
+        ]
+      },
+      "line_count": 477
+    },
+    {
+      "slug": "download",
+      "url_route": "/download",
+      "file_path": "website/server.mjs:3801-4059",
+      "render_type": "server-rendered-html",
+      "category": "lifecycle-download-uninstall",
+      "title": "Download SWEEPR VPN (Windows, macOS, Android & iOS)",
+      "indexable": true,
+      "in_sitemap": true,
+      "robots_meta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css",
+          "/style.css"
+        ],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX",
+          "/pricing-config.js",
+          "/nav.js"
+        ],
+        "partials_and_inline": [
+          "renderPlatformDownloadPicker",
+          "speculationrules"
+        ]
+      },
+      "line_count": 259
+    },
+    {
+      "slug": "ios-app",
+      "url_route": "/ios-app",
+      "file_path": "website/server.mjs:3718-3740 + website/vpn-mobile-ui.mjs:1-1084",
+      "render_type": "server-rendered-html",
+      "category": "app-portal",
+      "title": "SWEEPR VPN (iOS Safari Web App Pre-Launch Fallback)",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "X-Robots-Tag: noindex, nofollow",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "renderStandaloneIosVpnApp",
+          "VPN_ANDROID_HTML",
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 1084
+    },
+    {
+      "slug": "checkout--success",
+      "url_route": "/checkout/success",
+      "file_path": "website/server.mjs:4061-4265",
+      "render_type": "server-rendered-html",
+      "category": "pricing-checkout",
+      "title": "You're Activated — SWEEPR VPN Pro",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css"
+        ],
+        "js": [
+          "https://www.googletagmanager.com/gtag/js?id=G-7D28EEMNXX"
+        ],
+        "partials_and_inline": [
+          "renderCheckoutSuccessPage",
+          "inline-script"
+        ]
+      },
+      "line_count": 165
+    },
+    {
+      "slug": "checkout--cancel",
+      "url_route": "/checkout/cancel",
+      "file_path": "website/server.mjs:4061-4101",
+      "render_type": "server-rendered-html",
+      "category": "pricing-checkout",
+      "title": "Checkout Cancelled — SWEEPR VPN",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [
+          "/tailwind.min.css"
+        ],
+        "js": [],
+        "partials_and_inline": [
+          "renderCheckoutSuccessPage(isCancelled=true)",
+          "inline-script"
+        ]
+      },
+      "line_count": 41
+    },
+    {
+      "slug": "pair",
+      "url_route": "/pair",
+      "file_path": "website/server.mjs:6936-7107",
+      "render_type": "server-rendered-html",
+      "category": "app-portal",
+      "title": "Link Device | SWEEPR VPN",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "inline-style",
+          "inline-script"
+        ]
+      },
+      "line_count": 164
+    },
+    {
+      "slug": "delete-account",
+      "url_route": "/delete-account",
+      "file_path": "website/server.mjs:7845-7949",
+      "render_type": "server-rendered-html",
+      "category": "lifecycle-download-uninstall",
+      "title": "Delete Account & Data | SWEEPR VPN",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "inline-style",
+          "inline-script",
+          "alias:/account/delete"
+        ]
+      },
+      "line_count": 102
+    },
+    {
+      "slug": "api--lead--unsubscribe",
+      "url_route": "/api/lead/unsubscribe",
+      "file_path": "website/server.mjs:8380-8399",
+      "render_type": "server-rendered-html",
+      "category": "lifecycle-download-uninstall",
+      "title": "Unsubscribed — SWEEPR VPN",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "noindex, nofollow",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "inline-html-response"
+        ]
+      },
+      "line_count": 19
+    },
+    {
+      "slug": "error-404",
+      "url_route": "/* (unmatched 404)",
+      "file_path": "website/server.mjs:9638-9640,9646-9648,9672-9674,9856-9858",
+      "render_type": "server-rendered-html",
+      "category": "error-page",
+      "title": "404 - Page Not Found (Bare Fragment)",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "X-Robots-Tag: noindex, nofollow",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "bare-html-fragment"
+        ]
+      },
+      "line_count": 4
+    },
+    {
+      "slug": "email--welcome-license",
+      "url_route": "email:welcome-license",
+      "file_path": "website/server.mjs:2138-2158",
+      "render_type": "email-template-html-and-text",
+      "category": "email-template",
+      "title": "Welcome to SWEEPR VPN Pro — Your License Key & Setup Guide",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "sendWelcomeLicenseEmail",
+          "inline-email-styles"
+        ]
+      },
+      "line_count": 21
+    },
+    {
+      "slug": "email--resend-license-key",
+      "url_route": "email:resend-license-key",
+      "file_path": "website/server.mjs:9357-9367",
+      "render_type": "email-template-html-and-text",
+      "category": "email-template",
+      "title": "Your SWEEPR VPN Pro License Key",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "/api/vpn/resend-key",
+          "inline-email-styles"
+        ]
+      },
+      "line_count": 11
+    },
+    {
+      "slug": "email--portal-otp-login",
+      "url_route": "email:portal-otp-login",
+      "file_path": "website/server.mjs:8041-8042",
+      "render_type": "email-template-text",
+      "category": "email-template",
+      "title": "Your SWEEPR VPN Login & Activation Code",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "/api/portal-login"
+        ]
+      },
+      "line_count": 2
+    },
+    {
+      "slug": "email--abandoned-checkout-recovery",
+      "url_route": "email:abandoned-checkout-recovery",
+      "file_path": "website/server.mjs:893-905",
+      "render_type": "email-template-text",
+      "category": "email-template",
+      "title": "Complete your SWEEPR VPN setup (or try 30 days for intro price)",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "runLifecycleAutomationSweeps",
+          "sendTransactionalAccountEmail"
+        ]
+      },
+      "line_count": 13
+    },
+    {
+      "slug": "email--24h-zero-handshake-rescue",
+      "url_route": "email:24h-zero-handshake-rescue",
+      "file_path": "website/server.mjs:922-934",
+      "render_type": "email-template-text",
+      "category": "email-template",
+      "title": "Need a hand connecting? Your 1-Click SWEEPR VPN Setup Links & QR Code",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "runLifecycleAutomationSweeps",
+          "sendTransactionalAccountEmail"
+        ]
+      },
+      "line_count": 13
+    },
+    {
+      "slug": "email--72h-zero-handshake-rescue",
+      "url_route": "email:72h-zero-handshake-rescue",
+      "file_path": "website/server.mjs:942-952",
+      "render_type": "email-template-text",
+      "category": "email-template",
+      "title": "Your SWEEPR VPN Pro License Key & 1-Tap iOS / Android / Windows Setup",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "runLifecycleAutomationSweeps",
+          "sendTransactionalAccountEmail"
+        ]
+      },
+      "line_count": 11
+    },
+    {
+      "slug": "email--day21-annual-upgrade-bridge",
+      "url_route": "email:day21-annual-upgrade-bridge",
+      "file_path": "website/server.mjs:960-970",
+      "render_type": "email-template-text",
+      "category": "email-template",
+      "title": "Lock in Annual Monthly Equivalent Forever + Free Smart-TV ACR Shield (Year 1)",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "runLifecycleAutomationSweeps",
+          "sendTransactionalAccountEmail"
+        ]
+      },
+      "line_count": 11
+    },
+    {
+      "slug": "email--pre-renewal-notice",
+      "url_route": "email:pre-renewal-notice",
+      "file_path": "website/server.mjs:5954-5963",
+      "render_type": "email-template-text",
+      "category": "email-template",
+      "title": "SWEEPR VPN Upcoming Renewal Notice — Price-Lock Guarantee & 1-Click Manage Link",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "invoice.upcoming",
+          "sendTransactionalAccountEmail"
+        ]
+      },
+      "line_count": 10
+    },
+    {
+      "slug": "email--payment-failed-grace-dunning",
+      "url_route": "email:payment-failed-grace-dunning",
+      "file_path": "website/server.mjs:5976-5986",
+      "render_type": "email-template-text",
+      "category": "email-template",
+      "title": "Action Required: SWEEPR VPN Payment Retry (7-Day Tunnel Grace Period Active)",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "invoice.payment_failed",
+          "sendTransactionalAccountEmail"
+        ]
+      },
+      "line_count": 11
+    },
+    {
+      "slug": "email--support-ticket-owner-notify",
+      "url_route": "email:support-ticket-owner-notify",
+      "file_path": "website/server.mjs:2241-2245",
+      "render_type": "email-template-text",
+      "category": "email-template",
+      "title": "[SWEEPR VPN Support] Subject (from customer)",
+      "indexable": false,
+      "in_sitemap": false,
+      "robots_meta": "n/a",
+      "dependencies": {
+        "css": [],
+        "js": [],
+        "partials_and_inline": [
+          "sendSupportTicketOwnerEmail"
+        ]
+      },
+      "line_count": 5
+    }
+  ],
+  "shared_components": {
+    "global_css": [
+      {
+        "path": "website/tailwind.min.css",
+        "size_bytes": 61579,
+        "note": "Pre-compiled Tailwind utility CSS (v=fbbf784c)"
+      },
+      {
+        "path": "website/style.css",
+        "size_bytes": 18319,
+        "note": "Instrumented Rackmount Telemetry design tokens (OKLCH warm mineral paper light + obsidian dark, glass-nav, rack-telemetry-bar, copy-spring-btn, edge-scroll-mask). Cache-buster mismatch observed: v=a5eea768 on most pages vs v=ed321090 on 6 pages."
+      },
+      {
+        "path": "website/ergonomic-mockups.css",
+        "size_bytes": 10420,
+        "note": "Unreferenced on public HTML pages; used by legacy ergonomic prototype views"
+      }
+    ],
+    "global_js": [
+      {
+        "path": "website/nav.js",
+        "lines": 948,
+        "note": "GA4 telemetry wrapper (G-7D28EEMNXX) + headless bot suppression + internal dev tagging + desktop dropdown (#navDropdownBtn/#navDropdownMenu) + mobile hamburger drawer injection/binding + OS-aware /download rewriting & mobile install helper sheet + /api/proof/live-stats hydrator + /tools/* diagnostic export bar + edge-scroll fade mask + pre-block spring copy buttons. Cache-buster mismatch: v=e9ff01fc vs v=f9d994cf."
+      },
+      {
+        "path": "website/pricing-config.js",
+        "lines": 615,
+        "note": "Centralized 7-currency pricing engine (GBP, USD, EUR, CAD, AUD, CHF, JPY), currency/language switcher injection, ?currency= persistence, auto-localization of [data-price-*] elements. Cache-buster mismatch: v=d45fc2a8 vs v=7b348060."
+      },
+      {
+        "path": "website/ergonomic-mockups.js",
+        "size_bytes": 54799,
+        "note": "Unreferenced on public HTML pages; legacy prototype mockups JS"
+      }
+    ],
+    "server_modules": [
+      {
+        "path": "website/server.mjs",
+        "lines": 9899,
+        "note": "HTTP server, canonical 301 engine (resolveCanonical301), 410 Gone pruning, content negotiation (text/markdown via htmlToMarkdown), Stripe/PayPal checkout, Google Play/Apple IAP verification, OTP portal auth, WireGuard config/QR generator, lifecycle email automations, static asset compression (br/gzip)"
+      },
+      {
+        "path": "website/sweepr-client.mjs",
+        "lines": 437,
+        "note": "Central SWEEPR CRM & Licensing ESM SDK (projectId=vpn)"
+      },
+      {
+        "path": "website/vpn-mobile-ui.mjs",
+        "lines": 1084,
+        "note": "Standalone mobile web app HTML string (VPN_ANDROID_HTML) served via renderStandaloneIosVpnApp() at /ios-app"
+      }
+    ],
+    "html_partials_and_analytics": [
+      "Inline <nav class=\"glass-nav\"> header duplicated across static marketing/SEO pages (not present on login.html, dashboard.html, order.html, welcome.html, uninstall.html, or dynamic /pair, /delete-account, /checkout/*)",
+      "Inline <footer> duplicated across static marketing/SEO pages",
+      "Google Analytics 4 snippet (G-7D28EEMNXX) embedded inline on 98/99 static HTML files (missing on website/tools.html) + /download and /checkout/success",
+      "Speculation Rules (<script type=\"speculationrules\">) embedded on marketing pages and injected into /download"
+    ]
+  },
+  "assets_summary": {
+    "total_website_files": 158,
+    "images_and_icons": [
+      "apple-touch-icon.png",
+      "assets/desktop-dark-mode.webp",
+      "assets/desktop-home-light.webp",
+      "assets/desktop-wifi-radar.webp",
+      "assets/mobile-ui-connect.webp",
+      "assets/tool-isp-throttling.webp",
+      "assets/tool-leak-test.webp",
+      "favicon-dark.png",
+      "favicon.ico",
+      "favicon.png",
+      "favicon.svg",
+      "icon-192.png",
+      "icon-32x32.png",
+      "icon-512.png",
+      "logo-emerald.svg",
+      "logo-mint-glass.svg",
+      "og-guides.png",
+      "og-image.png",
+      "og-pricing.png",
+      "og-setup.png",
+      "og-solutions.png",
+      "og-tools.png",
+      "og-vs.png",
+      "padlock-favicon.svg"
+    ],
+    "installers_and_binaries": [
+      "SWEEPRVPN.apk",
+      "SWEEPRVPN.apk.idsig",
+      "SWEEPRVPN.dmg",
+      "SWEEPRVPN.exe"
+    ],
+    "machine_and_seo_manifests": [
+      ".well-known/apple-developer-merchantid-domain-association",
+      "8f9a2b4c6d1e3f5a7b9c0d2e4f6a8b0c.txt",
+      "e159f60b7cbd19abe8a6c1c8d84bb2b7.txt",
+      "llms-full.txt",
+      "llms.txt",
+      "pad.xml",
+      "robots.txt",
+      "sitemap.xml",
+      "smart-tv-acr-blocklist.txt"
+    ],
+    "server_state_and_seo_json": [
+      "daily-seo-pages-state.json",
+      "data/tool-telemetry.jsonl",
+      "data/uninstall-feedback.jsonl",
+      "data/vpn-runtime-state.json",
+      "gsc-ga4-latest-snapshot.json",
+      "indexing-queue.json",
+      "keyword-opportunities.json",
+      "keyword-research-cache.json",
+      "outreach-seed.json",
+      "pillar-enrichment-state.json",
+      "seo-strategy-performance-ledger.json",
+      "serp-cache.json",
+      "wireguard-acr-pipeline-state.json"
+    ],
+    "dynamic_machine_endpoints": [
+      "/manifest.webmanifest",
+      "/sw.js",
+      "/health",
+      "/api/health",
+      "/.well-known/assetlinks.json",
+      "/.well-known/apple-app-site-association",
+      "/.well-known/apple-developer-merchantid-domain-association",
+      "/download/SWEEPRVPN.mobileconfig"
+    ],
+    "pruned_410_paths": [
+      "/popup-alternatives",
+      "/prototype-ergonomic-hub",
+      "/prototype-ergonomic-option-1..5",
+      "/prototype-memorisely-ui",
+      "/prototype-mockup-a",
+      "/prototype-mockup-b",
+      "/sweepr-motion-review",
+      "/sweepr-vpn-scorecard",
+      "/ui-ux-audit-mockups"
+    ]
+  },
+  "out_of_website_html_references": [
+    {
+      "file_path": "desktop-client/app-ui.html",
+      "line_count": 3119,
+      "note": "C# WinForms WebView2 desktop client UI (identical SHA-256 to apps/desktop-tauri/ui/index.html)"
+    },
+    {
+      "file_path": "apps/desktop-tauri/ui/index.html",
+      "line_count": 3119,
+      "note": "Tauri v2 desktop client UI (identical SHA-256 to desktop-client/app-ui.html)"
+    },
+    {
+      "file_path": "sweepr-vpn-scorecard.html",
+      "line_count": 481,
+      "note": "Root-level internal scorecard HTML artifact (pruned with 410 on web)"
+    },
+    {
+      "file_path": "sweeprvpn-master-seo-audit.html",
+      "line_count": 9348,
+      "note": "Root-level verification resource SEO audit HTML report (referenced in ORIGINAL_REQUEST.md)"
+    }
+  ]
+}

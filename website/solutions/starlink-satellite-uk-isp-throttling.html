@@ -141,7 +141,7 @@
     <p class="lead">Low-earth-orbit Starlink terminals swap overhead satellites roughly every 15 seconds while routing subscribers behind strict CGNAT ground stations—triggering brief micro-dropouts and conservative TCP slow-start penalties without session encapsulation.</p>
     <div id="direct-answer" style="margin:18px 0 24px;padding:18px 20px;border-radius:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);">
       <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent2,#34d399);margin-bottom:6px;">Direct Answer</div>
-      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Running SWEEPR VPN (lon01.wg.sweeprvpn.com) at MTU = 1400 with PersistentKeepalive = 15 stabilizes Starlink CGNAT mappings across 15-second LEO satellite beam handovers. ChaCha20 encryption hides bulk transfer signatures from edge policers while 10.64.0.1 secures encrypted DNS lookups across three simultaneous devices and compatible home routers without buffering.</p>
+      <p style="margin:0 0 10px;font-size:0.96rem;line-height:1.6;">Running SWEEPR VPN (78.141.205.68) at MTU = 1400 with PersistentKeepalive = 15 stabilizes Starlink CGNAT mappings across 15-second LEO satellite beam handovers. ChaCha20 encryption hides bulk transfer signatures from edge policers while 10.64.0.1 secures encrypted DNS lookups across three simultaneous devices and compatible home routers without buffering.</p>
       <div style="padding-top:10px;border-top:1px solid rgba(16,185,129,0.22);font-size:0.84rem;font-weight:700;">
         <a href="/tools/isp-throttling-test" style="color:var(--accent2,#34d399);text-decoration:underline;">Run Free 10s ISP Throttling &amp; Latency Test &rarr;</a>
       </div>
@@ -159,7 +159,7 @@
 
     <h2>Starlink Bypass & Handover Latency Check</h2>
     <pre><code># Observe beam-handover variance toward closest ground station PoP
-mtr -n -c 60 lon01.wg.sweeprvpn.com
+mtr -n -c 60 78.141.205.68
 # Check Starlink WAN IPv4 CGNAT prefix
 ip -4 addr show dev eth0</code></pre>
 
@@ -176,7 +176,7 @@ MTU = 1400
 DNS = 10.64.0.1
 
 [Peer]
-Endpoint = lon01.wg.sweeprvpn.com:51820
+Endpoint = 78.141.205.68:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 15</code></pre>
 

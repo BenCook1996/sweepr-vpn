@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/style.css?v=a5eea768">
   <script src="/pricing-config.js?v=d45fc2a8" defer></script>
   <script src="/nav.js?v=e9ff01fc" defer></script>
-  <script src="https://js.stripe.com/v3/"></script>
+  <script src="https://js.stripe.com/v3/" defer></script>
   <script src="https://pay.google.com/gp/p/js/pay.js" async></script>
   <style>
     #googlePayButtonContainer .gpay-single-card-clip {
@@ -216,7 +216,8 @@
       </a>
 
       <!-- Right Locked Checkout Cluster (CHK-05: Zero Escape Hatches) -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="currencySelectorMount" data-theme="dark"></div>
         <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] sm:text-xs font-extrabold tracking-wide">
           <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
           <span>256-Bit SSL Encrypted Checkout</span>
@@ -602,9 +603,9 @@
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <label class="block text-xs font-bold text-gray-700">CVV</label>
-                    <div class="tooltip-wrapper cursor-help">
-                      <span class="w-3.5 h-3.5 rounded-full border border-gray-400 text-gray-600 flex items-center justify-center text-[10px] font-bold">i</span>
-                      <div class="tooltip-box">
+                    <div class="tooltip-wrapper">
+                      <button type="button" aria-label="Where to find your card CVV" class="w-6 h-6 rounded-full border border-gray-400 text-gray-600 flex items-center justify-center text-[10px] font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500">i</button>
+                      <div class="tooltip-box" role="tooltip">
                         3 digits on the back of your card<br>(4 digits on front for AMEX)
                       </div>
                     </div>
@@ -653,7 +654,7 @@
             <label class="flex items-start gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="legalConsent" required class="mt-0.5 w-4 h-4 rounded text-emerald-700 focus:ring-emerald-500 cursor-pointer">
               <span class="leading-snug">
-                I agree to the <a href="/terms" target="_blank" class="text-blue-600 underline font-medium">Terms of Service</a>, <a href="/privacy" target="_blank" class="text-blue-600 underline font-medium">Privacy Policy</a>, and <a href="/refund" target="_blank" class="text-blue-600 underline font-medium">Refund Policy</a>.
+                I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">Terms of Service</a>, <a href="/privacy" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">Privacy Policy</a>, and <a href="/refund" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">Refund Policy</a>.
               </span>
             </label>
           </div>
@@ -962,13 +963,11 @@
       if (isRestoringDraft) return;
       try {
         const cardName = (document.getElementById('cardName')?.value || '').trim();
-        const billingAddress = (document.getElementById('billingAddress')?.value || '').trim();
         const billingPostcode = (document.getElementById('billingPostcode')?.value || '').trim();
         const email = (document.getElementById('email')?.value || '').trim();
 
         const hasFilledDetails = Boolean(
           cardName ||
-          billingAddress ||
           billingPostcode ||
           email ||
           stripeCardFieldTouched
@@ -981,7 +980,6 @@
 
         const draft = {
           cardName,
-          billingAddress,
           billingPostcode,
           email,
           plan: selectedPlan,
@@ -992,7 +990,6 @@
         };
 
         localStorage.setItem(ORDER_DRAFT_STORAGE_KEY, JSON.stringify(draft));
-        document.cookie = 'sweepr_order_draft=1; Path=/; Max-Age=1800; SameSite=Lax';
       } catch (e) {}
     }
 
@@ -1010,17 +1007,13 @@
 
         isRestoringDraft = true;
         const nameEl = document.getElementById('cardName');
-        const addrEl = document.getElementById('billingAddress');
         const postEl = document.getElementById('billingPostcode');
         const emailEl = document.getElementById('email');
 
         if (nameEl && !nameEl.value && draft.cardName) nameEl.value = draft.cardName;
-        if (addrEl && !addrEl.value && draft.billingAddress) addrEl.value = draft.billingAddress;
         if (postEl && !postEl.value && draft.billingPostcode) postEl.value = draft.billingPostcode;
         if (emailEl && !emailEl.value && !urlParams?.get('email') && draft.email) emailEl.value = draft.email;
 
-        const remainingSec = Math.max(1, Math.floor((ORDER_DRAFT_TTL_MS - ageMs) / 1000));
-        document.cookie = `sweepr_order_draft=1; Path=/; Max-Age=${remainingSec}; SameSite=Lax`;
         isRestoringDraft = false;
         return draft;
       } catch (e) {
@@ -1777,12 +1770,17 @@
     let lastFocusedBeforeModal = null;
     function startInactivityTimer() {
       clearTimeout(inactivityTimer);
+      if (selectedPlan === 'annual' || selectedPlan === 'six_month') return;
       inactivityTimer = setTimeout(() => {
         showDiscountModal();
       }, 90000);
     }
 
     function resetInactivityTimer() {
+      if (selectedPlan === 'annual' || selectedPlan === 'six_month') {
+        clearTimeout(inactivityTimer);
+        return;
+      }
       if (!discountModalShown && !isDiscountApplied) {
         clearTimeout(inactivityTimer);
         inactivityTimer = setTimeout(() => {
@@ -1796,6 +1794,8 @@
     });
 
     function showDiscountModal() {
+      // RM-P0-03 / Tribunal T-11: Protect >1.5x Day-1 ROAS — never downsell Annual or 6-Month buyers to £1.99 Monthly
+      if (selectedPlan === 'annual' || selectedPlan === 'six_month') return;
       if (discountModalShown || isDiscountApplied) return;
       const modal = document.getElementById('discountModal');
       if (!modal) return;
@@ -1817,8 +1817,11 @@
       }
     }
 
-    function activateDiscountOffer() {
+    function activateDiscountOffer(forceFromUrl = false) {
       closeDiscountModal();
+      if (!forceFromUrl && (selectedPlan === 'annual' || selectedPlan === 'six_month')) {
+        return;
+      }
       isDiscountApplied = true;
       const p = getActivePricingObj() || { introStr: '£1.99', monthlyStr: '£12.49' };
 
@@ -1891,7 +1894,6 @@
       }
 
       const cardName = document.getElementById('cardName')?.value?.trim() || '';
-      const billingAddress = document.getElementById('billingAddress')?.value?.trim() || '';
       const billingPostcode = document.getElementById('billingPostcode')?.value?.trim() || '';
 
       const btn = document.getElementById('submitBtn');
@@ -1961,7 +1963,6 @@
             body: JSON.stringify({
               email: email || undefined,
               name: cardName || undefined,
-              address: billingAddress || undefined,
               postcode: billingPostcode || undefined,
               applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
               plan: selectedPlan,
@@ -2106,7 +2107,6 @@
             body: JSON.stringify({
               email,
               name: cardName,
-              address: billingAddress,
               postcode: billingPostcode,
               applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
               plan: selectedPlan,
@@ -2130,7 +2130,6 @@
                 name: cardName,
                 email: email,
                 address: {
-                  line1: billingAddress || undefined,
                   postal_code: billingPostcode || undefined
                 }
               }
@@ -2170,7 +2169,6 @@
           body: JSON.stringify({
             email: email || undefined,
             name: cardName || undefined,
-            address: billingAddress || undefined,
             postcode: billingPostcode || undefined,
             applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
             plan: selectedPlan,
@@ -2246,7 +2244,7 @@
 
       const restoredDraft = restoreOrderDraft(urlParams);
 
-      ['cardName', 'billingAddress', 'billingPostcode', 'email'].forEach((id) => {
+      ['cardName', 'billingPostcode', 'email'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
           el.addEventListener('input', saveOrderDraft);
@@ -2285,7 +2283,7 @@
         planParam === 'intro' ||
         (!planParam && restoredDraft && restoredDraft.isDiscountApplied)
       ) {
-        activateDiscountOffer();
+        activateDiscountOffer(true);
       } else {
         if (effectivePlan === 'six_month' || effectivePlan === '6month' || effectivePlan === 'sixmonth') {
           selectOrderPlan('six_month');
@@ -2341,6 +2339,7 @@
         }
       });
       document.addEventListener('mouseleave', (e) => {
+        if (selectedPlan === 'annual' || selectedPlan === 'six_month') return;
         if (e.clientY <= 0 && Date.now() - orderPageEnteredAt >= 15000 && !discountModalShown && !isDiscountApplied) {
           showDiscountModal();
         }

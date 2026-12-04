@@ -242,6 +242,57 @@ function getClientIp(req) {
   return String(req.socket?.remoteAddress || '127.0.0.1').trim();
 }
 
+function render404Html(reqPath = '') {
+  const safePath = escapeHtml(String(reqPath || '').slice(0, 120));
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>404 — Page Not Found | SWEEPR VPN</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fafafa;color:#111827;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+    .card{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 12px 32px -10px rgba(15,23,42,.08);max-width:560px;width:100%;padding:32px 26px;display:flex;flex-direction:column;gap:16px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;align-self:flex-start}
+    h1{font-size:26px;font-weight:800;letter-spacing:-.02em;color:#111827}
+    p{font-size:15px;color:#4b5563;line-height:1.6}
+    code{background:#f3f4f6;color:#065f46;padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+    .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:4px}
+    .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #d1d5db;background:#f9fafb;color:#111827}
+    .btn-primary{background:#047857;color:#ffffff;border-color:#047857}
+    .footer{margin-top:6px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:12.5px;color:#6b7280;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+    .footer a{color:#047857;font-weight:600;text-decoration:underline}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">HTTP 404 &bull; ROUTE NOT FOUND</div>
+    <h1>Page Not Found</h1>
+    <p>We could not find ${safePath ? `<code>${safePath}</code>` : 'that page'} on <strong>sweeprvpn.com</strong>. It may have moved or never existed.</p>
+    <nav class="links" aria-label="Recovery navigation">
+      <a href="/" class="btn btn-primary">Return Home</a>
+      <a href="/download" class="btn">Download SWEEPR VPN</a>
+      <a href="/support" class="btn">Support Center</a>
+      <a href="/login" class="btn">Customer Portal</a>
+    </nav>
+    <footer class="footer">
+      <span>&copy; 2026 SWEEPR VPN (UK Sole Trader)</span>
+      <span><!--email_off--><a href="mailto:support@sweeprvpn.com">support@sweeprvpn.com</a><!--/email_off--></span>
+    </footer>
+  </main>
+</body>
+</html>`;
+}
+
+function send404Html(res, reqPath = '') {
+  res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', ...COMMON_SECURITY_HEADERS });
+  res.end(render404Html(reqPath));
+}
+
 const accountAuthFailures = new Map();
 const consumedOtpDigests = new Map();
 const ACCOUNT_LOCKOUT_MAX_ATTEMPTS = 8;
@@ -448,6 +499,14 @@ function formatAmount(amountMinor, cfg) {
     ? Math.round(amountMinor).toLocaleString('en-US')
     : (amountMinor / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return cfg.symbolPosition === 'suffix' ? `${numStr}${cfg.symbol}` : `${cfg.symbol}${numStr}`;
+}
+
+function formatStripeAmount(amountMinor, currency = 'gbp') {
+  const currKey = String(currency || 'gbp').trim().toLowerCase();
+  const cfg = Object.prototype.hasOwnProperty.call(PRICING_BY_CURRENCY, currKey)
+    ? PRICING_BY_CURRENCY[currKey]
+    : { symbol: `${currKey.toUpperCase()} `, symbolPosition: 'prefix', zeroDecimal: currKey === 'jpy' };
+  return formatAmount(Number(amountMinor || 0), cfg);
 }
 
 function buildLocalizedPricing(countryCode = 'GB', overrideCurrency) {
@@ -811,7 +870,7 @@ function saveLifecycleAutomationState(state) {
   } catch {}
 }
 
-function evaluateAccountLifecycleOffers(acc) {
+function evaluateAccountLifecycleOffers(acc, overrideCurrency = null) {
   if (!acc || acc.status !== 'active') {
     return { lifecycle_rescue: null, annual_upgrade_bridge: null };
   }
@@ -820,7 +879,7 @@ function evaluateAccountLifecycleOffers(acc) {
   const ageHours = Math.max(0, (Date.now() - createdMs) / (1000 * 3600));
   const ageDays = ageHours / 24;
   const devicesCount = Array.isArray(acc.devices) ? acc.devices.length : 0;
-  const localizedPricing = buildLocalizedPricing(acc.country || 'GB');
+  const localizedPricing = buildLocalizedPricing(acc.country || 'GB', overrideCurrency || undefined);
 
   const lifecycle_rescue =
     devicesCount === 0
@@ -872,7 +931,7 @@ async function runLifecycleAutomationSweeps({ dryRun = false } = {}) {
       email === 'demo@sweeprvpn.com' ||
       email === 'test@sweeprvpn.com' ||
       email === 'customer@sweeprvpn.com' ||
-      email === 'cookbenjamin1996@gmail.com';
+      String(process.env.INTERNAL_TEST_EMAILS || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean).includes(email);
     if (isSyntheticOrInternal || acc.marketingUnsubscribed || state.unsubscribedEmails[email]) {
       continue;
     }
@@ -944,13 +1003,14 @@ async function runLifecycleAutomationSweeps({ dryRun = false } = {}) {
         state.sent72hRescue[acc.id] = new Date().toISOString();
         await sendTransactionalAccountEmail({
           toEmail: email,
-          subject: 'Your SWEEPR VPN Pro License Key & 1-Tap iOS / Android / Windows Setup',
+          subject: 'Your SWEEPR VPN Pro License Key — Windows, Android & Router Setup',
           textBody:
             `Hi ${acc.name || 'there'},\n\n` +
             `Your SWEEPR VPN Pro subscription includes 3 simultaneous device slots, but 0 devices are currently linked.\n\n` +
-            `Click below to open your Customer Portal and scan a 1-time QR code with your phone or download the Windows/macOS app:\n` +
+            `Download the Windows or Android app here:\nhttps://sweeprvpn.com/download\n\n` +
+            `Or open your Customer Portal to scan a 1-time QR code, generate WireGuard .conf files, or install an iPhone/iPad Safari .mobileconfig profile (native App Store build is pre-launch):\n` +
             `https://sweeprvpn.com/dashboard\n\n` +
-            `Your License Key: ${acc.licenseKey}\n— SWEEPR VPN Support (UK Sole Trader)`
+            `Your License Key: ${acc.licenseKey}\n— SWEEPR VPN (UK Sole Trader)`
         }).catch(() => {});
       }
     }
@@ -2157,7 +2217,8 @@ async function sendWelcomeLicenseEmail(acc) {
     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#047857;margin-bottom:6px">Full Product License Key (Paste in App)</div>
     <div style="font-family:monospace;font-size:19px;font-weight:800;color:#0f172a;letter-spacing:1px">${escapeHtml(licenseKey)}</div>
   </div>
-  <p style="margin:0;font-size:13px;color:#64748b;line-height:1.5">Copy <strong>${escapeHtml(licenseKey)}</strong> and paste it into SWEEPR VPN to activate protection immediately.</p>
+  <p style="margin:0 0 12px;font-size:13px;color:#64748b;line-height:1.5">Copy <strong>${escapeHtml(licenseKey)}</strong> and paste it into SWEEPR VPN to activate protection immediately.</p>
+  <p style="margin:0;font-size:12px;color:#94a3b8">SWEEPR VPN (UK Sole Trader) &middot; support@sweeprvpn.com</p>
 </div>`;
 
   const resendKey = String(process.env.RESEND_API_KEY || '').trim();
@@ -2167,7 +2228,7 @@ async function sendWelcomeLicenseEmail(acc) {
         method: 'POST',
         headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: process.env.EMAIL_FROM || 'SWEEPR VPN <onboarding@resend.dev>',
+          from: process.env.EMAIL_FROM || 'SWEEPR VPN <support@sweeprvpn.com>',
           to: [email],
           subject,
           text: textBody,
@@ -2242,7 +2303,7 @@ async function sendWelcomeLicenseEmail(acc) {
 }
 
 async function sendSupportTicketOwnerEmail({ fromEmail, subject, message, platform = 'desktop', ticketId = 'VPN-LOCAL' }) {
-  const notifyTo = (process.env.SUPPORT_NOTIFY_EMAIL || process.env.SMTP_GMAIL_USER || '').trim().replace(/^["']|["']$/g, '') || 'cookbenjamin1996@gmail.com';
+  const notifyTo = (process.env.SUPPORT_NOTIFY_EMAIL || process.env.SMTP_GMAIL_USER || '').trim().replace(/^["']|["']$/g, '') || 'support@sweeprvpn.com';
   const emailSubject = `[SWEEPR VPN Support] ${subject} (from ${fromEmail})`;
   const textBody = `New support message received via SWEEPR VPN (${platform}):\n\nFrom: ${fromEmail}\nProject: SWEEPR VPN (vpn)\nSubject: ${subject}\nTicket ID: ${ticketId}\n\nMessage:\n${message}\n`;
   const resendKey = String(process.env.RESEND_API_KEY || '').trim();
@@ -2252,7 +2313,7 @@ async function sendSupportTicketOwnerEmail({ fromEmail, subject, message, platfo
         method: 'POST',
         headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: process.env.EMAIL_FROM || 'SWEEPR VPN <onboarding@resend.dev>',
+          from: process.env.EMAIL_FROM || 'SWEEPR VPN <support@sweeprvpn.com>',
           to: [notifyTo],
           reply_to: fromEmail,
           subject: emailSubject,
@@ -2263,7 +2324,7 @@ async function sendSupportTicketOwnerEmail({ fromEmail, subject, message, platfo
     } catch {}
   }
   const smtpUser = (process.env.SMTP_GMAIL_USER || '').trim().replace(/^["']|["']$/g, '') ||
-    decryptServerVault(ENCRYPTED_SMTP_USER) || 'cookbenjamin1996@gmail.com';
+    decryptServerVault(ENCRYPTED_SMTP_USER) || 'support@sweeprvpn.com';
   const smtpPass = (process.env.SMTP_GMAIL_PASS || '').trim().replace(/\s+/g, '').replace(/^["']|["']$/g, '') ||
     decryptServerVault(ENCRYPTED_SMTP_PASS);
   if (smtpUser && smtpPass) {
@@ -4179,6 +4240,14 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, isPopup = false) {
       : (acc?.plan === 'annual' ? 74.99 : acc?.plan === 'six_month' ? 48.99 : 12.49) +
         (acc?.wifiRadarAddon ? (acc?.plan === 'annual' ? 14.99 : acc?.plan === 'six_month' ? 9.99 : 1.99) : 0);
 
+  const safeJsKey = JSON.stringify(String(acc?.licenseKey || '')).replace(/</g, '\\u003c');
+  const safeJsEmail = JSON.stringify(String(acc?.email || '')).replace(/</g, '\\u003c');
+  const safeJsSubId = JSON.stringify(String(acc?.stripe_subscription_id || '')).replace(/</g, '\\u003c');
+  const safeJsAccId = JSON.stringify(String(acc?.id || '')).replace(/</g, '\\u003c');
+  const safeJsPlan = JSON.stringify(String(acc?.plan || 'annual')).replace(/</g, '\\u003c');
+  const safeJsPlanLabel = JSON.stringify(String(planLabel || '')).replace(/</g, '\\u003c');
+  const safeJsCurrency = JSON.stringify(String(purchaseCurrency || 'GBP')).replace(/</g, '\\u003c');
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4206,12 +4275,6 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, isPopup = false) {
       localStorage.removeItem('sweepr_visited_order');
       document.cookie = 'sweepr_order_draft=; path=/; max-age=0; SameSite=Lax';
       document.cookie = 'sweepr_visited_order=; path=/; max-age=0; SameSite=Lax';
-      const safeJsKey = JSON.stringify(String(acc?.licenseKey || '')).replace(/</g, '\\u003c');
-      const safeJsEmail = JSON.stringify(String(acc?.email || '')).replace(/</g, '\\u003c');
-      const safeJsSubId = JSON.stringify(String(acc?.stripe_subscription_id || '')).replace(/</g, '\\u003c');
-      const safeJsAccId = JSON.stringify(String(acc?.id || '')).replace(/</g, '\\u003c');
-      const safeJsPlan = JSON.stringify(String(acc?.plan || 'annual')).replace(/</g, '\\u003c');
-      const safeJsPlanLabel = JSON.stringify(String(planLabel || '')).replace(/</g, '\\u003c');
       if (${safeJsKey}) {
         localStorage.setItem('sweepr_vpn_code', ${safeJsKey});
         localStorage.setItem('sweepr_vpn_license_key', ${safeJsKey});
@@ -4227,7 +4290,7 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, isPopup = false) {
           gtag('event', 'purchase', {
             transaction_id: txId,
             value: Number(${purchaseValue.toFixed(purchaseDigits)}),
-            currency: ${JSON.stringify(purchaseCurrency).replace(/</g, '\\u003c')},
+            currency: ${safeJsCurrency},
             plan: ${safeJsPlan},
             items: [
               {
@@ -4277,24 +4340,23 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, isPopup = false) {
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Product License Key (Enter in App)</div>
           <div id="licenseKeyText" class="font-mono text-lg sm:text-xl font-black text-emerald-400 tracking-wider mt-0.5">${licenseKey}</div>
         </div>
-        <button onclick="navigator.clipboard.writeText('${licenseKey}'); this.textContent='Copied ✓';" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer shrink-0">
+        <button onclick="navigator.clipboard.writeText('${licenseKey}'); this.textContent='Copied ✓';" class="min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer shrink-0">
           Copy License Key
         </button>
       </div>
       <div class="text-xs text-slate-400 space-y-1 pt-2 border-t border-slate-800/80">
         <div class="font-bold text-slate-200 mb-1">Unlocked on your account (Up to 3 Devices — Desktop or Mobile):</div>
-        <div>✓ 1-Click Private Browsing &amp; Public Wi-Fi Protection (8 Global Locations)</div>
-        <div>✓ Streaming Speed Booster &amp; Automatic Drop Protection</div>
-        <div>✓ Home Wi-Fi Device Scanner &amp; Smart-TV Spy Blocker Included Free</div>
+        <div>✓ 1-Click WireGuard VPN &amp; Public Wi-Fi Protection (8 Global Locations)</div>
+        <div>✓ Free 30-Second Local Home Wi-Fi Device Scanner</div>
         ${acc?.wifiRadarAddon ? '<div class="text-emerald-300 font-semibold">✓ SWEEPR Wi-Fi Radar &amp; Smart-TV Shield Add-on Active</div>' : ''}
       </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-      <a href="/download" class="py-3.5 px-4 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-xs sm:text-sm shadow-lg no-underline">
+      <a href="/download" class="min-h-[44px] inline-flex items-center justify-center py-3 px-4 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-xs sm:text-sm shadow-lg no-underline">
         Download App
       </a>
-      <a href="/dashboard" class="py-3.5 px-4 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 no-underline">
+      <a href="/dashboard" class="min-h-[44px] inline-flex items-center justify-center py-3 px-4 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 no-underline">
         Customer Portal &amp; QR Setup
       </a>
     </div>
@@ -4309,16 +4371,21 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, isPopup = false) {
         Share your personal referral link with a friend. When they activate SWEEPR VPN, <strong>both of your accounts are automatically credited +30 extra days free</strong>:
       </p>
       <div class="flex items-center gap-2">
-        <input type="text" readonly value="${escapeHtml(referralShareUrl)}" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-emerald-300" />
-        <button onclick="navigator.clipboard.writeText('${escapeHtml(referralShareUrl)}'); this.textContent='Copied ✓';" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer shrink-0">
+        <input type="text" readonly value="${escapeHtml(referralShareUrl)}" class="w-full min-h-[44px] bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-emerald-300" />
+        <button onclick="navigator.clipboard.writeText('${escapeHtml(referralShareUrl)}'); this.textContent='Copied ✓';" class="min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer shrink-0">
           Copy Link
         </button>
       </div>
       <div class="flex flex-wrap gap-2 pt-1">
-        <a href="https://wa.me/?text=${encodeURIComponent(`Try SWEEPR VPN (10Gbps WireGuard + Smart-TV ACR Blocker) and get +30 days free: ${referralShareUrl}`)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold no-underline">WhatsApp</a>
-        <a href="https://t.me/share/url?url=${encodeURIComponent(referralShareUrl)}&text=${encodeURIComponent('10Gbps WireGuard VPN + Smart-TV ACR Shield (+30 Days Free):')}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold no-underline">Telegram</a>
-        <a href="mailto:?subject=${encodeURIComponent('Get +30 Days Free on SWEEPR VPN (10Gbps WireGuard)')}&body=${encodeURIComponent(`Hey! Here is my SWEEPR VPN invite link for +30 bonus days free: ${referralShareUrl}`)}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold no-underline">Email</a>
+        <a href="https://wa.me/?text=${encodeURIComponent(`Try SWEEPR VPN (10Gbps WireGuard + Home Wi-Fi Scanner) and get +30 days free: ${referralShareUrl}`)}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold no-underline">WhatsApp</a>
+        <a href="https://t.me/share/url?url=${encodeURIComponent(referralShareUrl)}&text=${encodeURIComponent('10Gbps WireGuard VPN + Free Home Wi-Fi Scanner (+30 Days Free):')}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold no-underline">Telegram</a>
+        <a href="mailto:?subject=${encodeURIComponent('Get +30 Days Free on SWEEPR VPN (10Gbps WireGuard)')}&body=${encodeURIComponent(`Hey! Here is my SWEEPR VPN invite link for +30 bonus days free: ${referralShareUrl}`)}" class="min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold no-underline">Email</a>
       </div>
+    </div>
+    <div class="pt-2 text-xs text-slate-400 flex flex-wrap items-center justify-center gap-3">
+      <span>&copy; 2026 SWEEPR VPN (UK Sole Trader)</span>
+      <span>&middot;</span>
+      <a href="/support" class="text-emerald-300 hover:text-emerald-200 underline">Need help? Contact Support</a>
     </div>
   </div>
 </body>
@@ -4473,12 +4540,8 @@ const server = http.createServer(async (req, res) => {
   // Forward AI & Search crawler hits to central SWEEPR CRM SEO Intelligence (project: vpn)
   const ua = req.headers['user-agent'] || '';
   if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/' && urlObj.searchParams.get('home') === '1') {
-    const cookies = req.headers.cookie || '';
-    const hasActiveOrderDraft = /(?:^|;\s*)sweepr_order_draft=1(?:;|$)/.test(cookies);
-    if (BOT_UA_RE.test(ua) || !hasActiveOrderDraft) {
-      res.writeHead(301, { Location: '/', ...COMMON_SECURITY_HEADERS });
-      return res.end();
-    }
+    res.writeHead(301, { Location: '/', ...COMMON_SECURITY_HEADERS });
+    return res.end();
   }
   if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/order' && urlObj.search && BOT_UA_RE.test(ua)) {
     res.writeHead(301, { Location: '/order', 'X-Robots-Tag': 'noindex, follow', ...COMMON_SECURITY_HEADERS });
@@ -4669,37 +4732,6 @@ self.addEventListener('fetch', e => {
       ...COMMON_SECURITY_HEADERS
     });
     return res.end(req.method === 'HEAD' ? undefined : swScript);
-  }
-
-  // 30-Minute Order Draft Redirect: if visitor filled out any details on /order in the last 30 mins
-  // (indicated by sweepr_order_draft=1 cookie, Max-Age=1800), redirect any revisited site page straight to /order.
-  if (
-    req.method === 'GET' &&
-    !pathname.startsWith('/api/') &&
-    !pathname.startsWith('/checkout/') &&
-    !pathname.startsWith('/.well-known/') &&
-    pathname !== '/order' &&
-    pathname !== '/checkout' &&
-    pathname !== '/login' &&
-    pathname !== '/dashboard' &&
-    pathname !== '/app' &&
-    pathname !== '/app-preview' &&
-    pathname !== '/download' &&
-    pathname !== '/qr-setup' &&
-    (!path.extname(pathname) || path.extname(pathname).toLowerCase() === '.html')
-  ) {
-    const cookies = req.headers.cookie || '';
-    const hasActiveOrderDraft = /(?:^|;\s*)sweepr_order_draft=1(?:;|$)/.test(cookies);
-    const bypassRedirect = urlObj.searchParams.get('noredirect') === '1';
-    const referer = req.headers.referer || '';
-    const isLegalFromOrder =
-      (pathname === '/terms' || pathname === '/privacy' || pathname === '/refund') &&
-      referer.includes('/order');
-
-    if (hasActiveOrderDraft && !bypassRedirect && !BOT_UA_RE.test(ua) && !isLegalFromOrder) {
-      res.writeHead(302, { Location: '/order', ...COMMON_SECURITY_HEADERS });
-      return res.end();
-    }
   }
 
   // QR Code Connection is only available when the customer logs in on the website (/dashboard)
@@ -6030,18 +6062,24 @@ self.addEventListener('fetch', e => {
           Array.from(accountsById.values()).find((a) => custId && a.stripe_customer_id === custId);
         const recipientEmail = targetAcc?.email || invEmail;
         if (recipientEmail) {
+          const invCurrency = String(obj.currency || targetAcc?.currency || 'gbp').trim().toLowerCase();
           const amountFormatted = obj.amount_due
-            ? `${(Number(obj.amount_due) / 100).toFixed(2)} ${String(obj.currency || 'gbp').toUpperCase()}`
+            ? `${formatStripeAmount(obj.amount_due, invCurrency)} (${invCurrency.toUpperCase()})`
             : 'your locked-in plan rate';
+          const zeroPauseFormatted = formatStripeAmount(0, invCurrency);
+          const renewalDateStr = obj.period_end
+            ? new Date(Number(obj.period_end) * 1000).toISOString().slice(0, 10)
+            : null;
+          const timingPhrase = renewalDateStr ? `on ${renewalDateStr} (~7 days)` : 'in ~7 days';
           sendTransactionalAccountEmail({
             toEmail: recipientEmail,
             subject: 'SWEEPR VPN Upcoming Renewal Notice — Price-Lock Guarantee & 1-Click Manage Link',
             textBody:
-              `Hi there,\n\n` +
-              `Friendly heads-up from SWEEPR VPN: your subscription is scheduled to renew in ~7 days for ${amountFormatted} (covered by our No-Renewal-Hike Guarantee).\n\n` +
-              `Need to pause for 30 days at £0.00, switch plans, or cancel auto-renewal in one click? Manage your subscription anytime with zero dark patterns:\n` +
+              `Hi ${targetAcc?.name || 'there'},\n\n` +
+              `Friendly heads-up from SWEEPR VPN: your subscription is scheduled to renew ${timingPhrase} for ${amountFormatted} (covered by our No-Renewal-Hike Guarantee).\n\n` +
+              `Need to pause for 30 days at ${zeroPauseFormatted}, switch plans, or cancel auto-renewal in one click? Manage your subscription anytime with zero dark patterns:\n` +
               `https://sweeprvpn.com/dashboard\n\n` +
-              `Thank you for supporting independent, zero-log WireGuard privacy.\n— SWEEPR VPN Support (UK Sole Trader)`
+              `Thank you for supporting independent, zero-log WireGuard privacy.\n— SWEEPR VPN (UK Sole Trader)`
           }).catch(() => {});
         }
       } else if (event.type === 'invoice.payment_failed') {
@@ -6055,16 +6093,25 @@ self.addEventListener('fetch', e => {
           targetAcc.status = 'active';
           targetAcc.payment_grace_until = Date.now() + 7 * 86400 * 1000;
           scheduleSaveRuntimeStateToDisk();
+          const invCurrency = String(obj.currency || targetAcc.currency || 'gbp').trim().toLowerCase();
+          const duePhrase = obj.amount_due
+            ? ` for ${formatStripeAmount(obj.amount_due, invCurrency)} (${invCurrency.toUpperCase()})`
+            : '';
+          const graceUntilStr = new Date(targetAcc.payment_grace_until).toISOString().slice(0, 10);
+          const hostedInvoiceLine = obj.hosted_invoice_url
+            ? `\nPay or review this Stripe invoice directly:\n${obj.hosted_invoice_url}\n`
+            : '';
           sendTransactionalAccountEmail({
             toEmail: targetAcc.email,
             subject: 'Action Required: SWEEPR VPN Payment Retry (7-Day Tunnel Grace Period Active)',
             textBody:
-              `Hi there,\n\n` +
-              `We couldn't process your latest SWEEPR VPN renewal payment (most often due to an expired card or bank security check).\n\n` +
-              `We have kept your 10Gbps WireGuard VPN tunnel and Smart-TV Shield ACTIVE for a 7-day grace period so your devices stay protected without interruption.\n\n` +
-              `Please update your payment method in 1 click here:\n` +
+              `Hi ${targetAcc.name || 'there'},\n\n` +
+              `We couldn't process your latest SWEEPR VPN renewal payment${duePhrase} (most often due to an expired card or bank security check).\n\n` +
+              `We have kept your 10Gbps WireGuard VPN tunnel active during a 7-day grace period until ${graceUntilStr} so your devices stay protected without interruption.\n` +
+              `${hostedInvoiceLine}\n` +
+              `Or update your payment method in 1 click in your Customer Portal:\n` +
               `https://sweeprvpn.com/dashboard\n\n` +
-              `— SWEEPR VPN Support (UK Sole Trader)`
+              `— SWEEPR VPN (UK Sole Trader)`
           }).catch(() => {});
         }
       } else if (event.type === 'charge.refunded' || event.type === 'charge.dispute.created') {
@@ -7038,9 +7085,9 @@ self.addEventListener('fetch', e => {
     h1{font-size:21px;font-weight:900;letter-spacing:-.02em}
     p{font-size:14px;color:#475569;line-height:1.5}
     .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-    .input{width:100%;padding:11px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;font-family:monospace;font-weight:700}
-    .btn{width:100%;padding:13px 16px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .btn-go{background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 6px 18px -4px rgba(5,150,105,.4)}
+    .input{width:100%;min-height:48px;padding:11px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;font-family:monospace;font-weight:700}
+    .btn{width:100%;min-height:48px;padding:13px 16px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btn-go{background:linear-gradient(135deg,#047857,#065f46);color:#fff;box-shadow:0 6px 18px -4px rgba(4,120,87,.4)}
     .btn-soft{background:#f1f5f9;color:#0f172a;border:1px solid #e2e8f0}
     .err{color:#dc2626;font-size:13px;font-weight:700;display:none}
     .ok{color:#059669;font-size:13.5px;font-weight:800}
@@ -7051,8 +7098,10 @@ self.addEventListener('fetch', e => {
     <div class="badge">🔒 SWEEPR VPN Device Pairing</div>
     <div id="pairBody">
       ${t ? `
-        <h1>Linking This Device…</h1>
-        <p style="margin-top:6px">Verifying your one-time QR pairing token and reserving a device slot (up to ${sessAcc ? getAccountDeviceLimit(sessAcc) : MAX_DEVICES_PER_ACCOUNT} devices — desktop or mobile).</p>
+        <h1>Link This Device</h1>
+        <p style="margin-top:6px">Confirm linking this device using your one-time QR pairing code (up to ${sessAcc ? getAccountDeviceLimit(sessAcc) : MAX_DEVICES_PER_ACCOUNT} devices — desktop or mobile).</p>
+        <div id="pairErr" class="err" style="margin-top:10px"></div>
+        <button type="button" class="btn btn-go" style="margin-top:14px;min-height:48px" id="redeemBtn" onclick="redeemFlowA()">Link This Device Now</button>
       ` : c ? `
         <h1>Approve Desktop Device</h1>
         <p style="margin-top:6px">Confirm linking <strong>${escapeHtml(ch ? ch.deviceName : 'SWEEPR VPN Desktop')}</strong> to your SWEEPR VPN Pro subscription.</p>
@@ -7063,12 +7112,13 @@ self.addEventListener('fetch', e => {
           <input id="approveEmail" class="input" type="email" placeholder="Account email (optional)" style="font-family:sans-serif;font-weight:600" />
         </div>`}
         <div id="pairErr" class="err" style="margin-top:10px"></div>
-        <button class="btn btn-go" style="margin-top:14px" id="approveBtn" onclick="approveDesktop()">Approve &amp; Unlock Desktop</button>
+        <button class="btn btn-go" style="margin-top:14px;min-height:48px" id="approveBtn" onclick="approveDesktop()">Approve &amp; Unlock Desktop</button>
       ` : `
         <h1>Invalid Pairing Link</h1>
         <p style="margin-top:6px">Please scan a fresh QR code from your SWEEPR VPN Customer Portal or Desktop App.</p>
       `}
     </div>
+    <p style="font-size:12px;color:#64748b;text-align:center;margin-top:8px">SWEEPR VPN (UK Sole Trader)</p>
   </div>
   <script>
     const token = ${JSON.stringify(t)};
@@ -7106,6 +7156,10 @@ self.addEventListener('fetch', e => {
       }
     }
     async function redeemFlowA() {
+      const btn = document.getElementById('redeemBtn');
+      const err = document.getElementById('pairErr');
+      if (err) err.style.display = 'none';
+      if (btn) { btn.disabled = true; btn.textContent = 'Linking Device…'; }
       const info = detectOs();
       const devId = getOrCreateDeviceId();
       try {
@@ -7126,15 +7180,25 @@ self.addEventListener('fetch', e => {
             localStorage.setItem('sweepr_vpn_license_key', d.licenseKey);
           }
         } catch (e) {}
-        const deepLink = 'sweeprvpn://activate?key=' + encodeURIComponent(d.licenseKey || '') + '&device_id=' + encodeURIComponent(devId);
-        document.getElementById('pairBody').innerHTML =
-          '<h1>✓ Account Activated on This Device!</h1>' +
-          '<p style="margin-top:6px">This ' + escHtml(info.name) + ' is now linked to <strong>' + escHtml(d.email || 'your account') + '</strong> (Slot ' + Number(d.devices_used || 1) + ' of ' + Number(d.max_devices || 3) + ').</p>' +
-          '<div class="box" style="margin-top:12px"><div style="font-size:11px;font-weight:800;color:#64748b">ACTIVE LICENSE KEY</div><div style="font-family:monospace;font-weight:800;font-size:14px">' + escHtml(d.licenseKey || '') + '</div></div>' +
-          '<a href="' + escHtml(deepLink) + '" class="btn btn-go" style="margin-top:14px">Open in SWEEPR VPN App</a>' +
-          '<a href="/download" class="btn btn-soft" style="margin-top:8px">Download SWEEPR VPN App</a>';
+        if (info.os === 'ios') {
+          document.getElementById('pairBody').innerHTML =
+            '<h1>✓ Device Linked to Your Account!</h1>' +
+            '<p style="margin-top:6px">This ' + escHtml(info.name) + ' is now linked to <strong>' + escHtml(d.email || 'your account') + '</strong> (Slot ' + Number(d.devices_used || 1) + ' of ' + Number(d.max_devices || 3) + '). Our native iOS App Store app is pre-launch, so use our Safari Web App + Encrypted DNS profile or import a WireGuard .conf in the WireGuard iOS app.</p>' +
+            '<div class="box" style="margin-top:12px"><div style="font-size:11px;font-weight:800;color:#64748b">ACTIVE LICENSE KEY</div><div style="font-family:monospace;font-weight:800;font-size:14px">' + escHtml(d.licenseKey || '') + '</div></div>' +
+            '<a href="/download/SWEEPRVPN.mobileconfig" class="btn btn-go" style="margin-top:14px">Install iOS Safari DNS Profile (.mobileconfig)</a>' +
+            '<a href="/dashboard" class="btn btn-soft" style="margin-top:8px">Generate WireGuard .conf QR in Portal</a>';
+        } else {
+          const deepLink = 'sweeprvpn://activate?key=' + encodeURIComponent(d.licenseKey || '') + '&device_id=' + encodeURIComponent(devId);
+          document.getElementById('pairBody').innerHTML =
+            '<h1>✓ Account Activated on This Device!</h1>' +
+            '<p style="margin-top:6px">This ' + escHtml(info.name) + ' is now linked to <strong>' + escHtml(d.email || 'your account') + '</strong> (Slot ' + Number(d.devices_used || 1) + ' of ' + Number(d.max_devices || 3) + ').</p>' +
+            '<div class="box" style="margin-top:12px"><div style="font-size:11px;font-weight:800;color:#64748b">ACTIVE LICENSE KEY</div><div style="font-family:monospace;font-weight:800;font-size:14px">' + escHtml(d.licenseKey || '') + '</div></div>' +
+            '<a href="' + escHtml(deepLink) + '" class="btn btn-go" style="margin-top:14px">Open in SWEEPR VPN App</a>' +
+            '<a href="/download" class="btn btn-soft" style="margin-top:8px">Download SWEEPR VPN App</a>';
+        }
       } catch (e) {
-        document.getElementById('pairBody').innerHTML = '<h1>Connection Error</h1><p style="margin-top:8px">Please check your internet connection and scan the QR code again.</p>';
+        if (err) { err.textContent = 'Connection error. Please try again.'; err.style.display = 'block'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Link This Device Now'; }
       }
     }
     async function approveDesktop() {
@@ -7173,8 +7237,7 @@ self.addEventListener('fetch', e => {
         btn.textContent = 'Approve & Unlock Desktop';
       }
     }
-    if (token) redeemFlowA();
-    else if (challengeId && !hasSession) {
+    if (!token && challengeId && !hasSession) {
       try {
         const savedKey = localStorage.getItem('sweepr_vpn_license_key') || localStorage.getItem('sweepr_vpn_code') || '';
         const savedEmail = localStorage.getItem('sweepr_vpn_email') || '';
@@ -7802,13 +7865,41 @@ self.addEventListener('fetch', e => {
     const normEmail = String(body?.email || '').trim().toLowerCase();
     const bearerKey = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
     const rawKey = String(body?.key || body?.code || body?.license_key || body?.activation_code || bearerKey || '').trim();
+    const otpCode = String(body?.otp || '').trim();
     const signedTx = String(body?.signed_transaction_info || body?.signedTransactionInfo || '').trim();
     const playToken = String(body?.purchase_token || body?.google_play_purchase_token || '').trim();
+    const confirmPlayCancel = Boolean(body?.confirm_google_play_cancel);
 
     let acc = null;
     const sess = verifySessionCookie(req);
     if (sess) {
       acc = accountsById.get(sess.accountId) || (sess.email ? accountsByEmail.get(sess.email) : null);
+    }
+    if (!acc && isValidEmail(normEmail) && /^\d{6}$/.test(otpCode)) {
+      const challenge = portalOtpChallenges.get(normEmail);
+      if (challenge && Date.now() <= challenge.expiresAt && (challenge.attempts || 0) < 5) {
+        if (safeCompareStrings(otpCode, String(challenge.code || ''))) {
+          const candidate = accountsByEmail.get(normEmail);
+          if (candidate && candidate.status !== 'deleted') {
+            portalOtpChallenges.delete(normEmail);
+            acc = candidate;
+          }
+        } else {
+          challenge.attempts = (challenge.attempts || 0) + 1;
+        }
+      } else {
+        try {
+          const otpRes = await crm.verifyOtp({ email: normEmail, code: otpCode, platform: 'web_delete', deviceLabel: 'Account Deletion' });
+          if (otpRes && otpRes._httpStatus && otpRes._httpStatus < 500 && otpRes.ok) {
+            acc = accountsByEmail.get(normEmail) || upsertLocalAccount({
+              email: normEmail,
+              plan: otpRes.plan || 'annual',
+              status: 'active',
+              licenseKey: otpRes.license_key
+            });
+          }
+        } catch {}
+      }
     }
     if (!acc && signedTx) {
       const verifiedTx = verifyAppleStoreKitJws(signedTx, { isNotification: false });
@@ -7857,7 +7948,28 @@ self.addEventListener('fetch', e => {
           ok: false,
           deleted: false,
           error: 'unauthorized',
-          message: 'Please provide your registered account email and active SWEEPR-VPN license key or verified Apple StoreKit transaction to confirm permanent account deletion.'
+          message: 'Please provide your registered account email and active SWEEPR-VPN license key, 6-digit verification code, or verified Apple StoreKit transaction to confirm permanent account deletion.'
+        },
+        {},
+        req
+      );
+    }
+
+    const isGooglePlayManaged = Boolean(
+      acc.google_play_purchase_token ||
+      acc.payment_provider === 'google_play' ||
+      String(acc.subscription_source || '').toLowerCase() === 'google_play'
+    );
+    if (isGooglePlayManaged && !confirmPlayCancel) {
+      return sendJson(
+        res,
+        409,
+        {
+          ok: false,
+          deleted: false,
+          error: 'requires_play_cancel_ack',
+          play_subscriptions_url: 'https://play.google.com/store/account/subscriptions?package=com.sweepr.vpn',
+          message: 'Google Play subscriptions cannot be cancelled by SWEEPR servers. Cancel your subscription in Google Play first to avoid future charges, then confirm deletion.'
         },
         {},
         req
@@ -7924,6 +8036,60 @@ self.addEventListener('fetch', e => {
     );
   }
 
+  if (pathname === '/api/vpn/account/delete-otp' && req.method === 'POST') {
+    if (!isSameOriginOrTrusted(req)) {
+      return sendJson(res, 403, { ok: false, error: 'forbidden_cross_site' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'account_delete_otp', 5, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'Too many verification code requests. Please wait a minute.' }, {}, req);
+    }
+    const body = await readJsonBody(req);
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    const email = String(body?.email || '').trim().toLowerCase();
+    if (!isValidEmail(email)) {
+      return sendJson(res, 400, { ok: false, error: 'Please enter a valid account email address first.' }, {}, req);
+    }
+    const localAcc = accountsByEmail.get(email);
+    const eligible = Boolean(localAcc && localAcc.status !== 'deleted');
+    if (eligible) {
+      const transientCode = String(crypto.randomInt(100000, 1000000));
+      setBoundedMap(portalOtpChallenges, email, {
+        code: transientCode,
+        attempts: 0,
+        expiresAt: Date.now() + 10 * 60 * 1000
+      });
+      const subject = 'Your SWEEPR VPN Account Deletion Verification Code';
+      const textBody = `Hi ${localAcc.name || 'there'},\n\nYour 6-digit verification code to permanently delete your SWEEPR VPN account is: ${transientCode} (valid for 10 minutes).\n\nIf you did not request account deletion, ignore this email.\n\nSWEEPR VPN (UK Sole Trader) — support@sweeprvpn.com`;
+      const resendKey = String(process.env.RESEND_API_KEY || '').trim();
+      let sent = false;
+      if (resendKey) {
+        try {
+          const r = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              from: process.env.EMAIL_FROM || 'SWEEPR VPN <support@sweeprvpn.com>',
+              to: [email],
+              subject,
+              text: textBody
+            })
+          });
+          if (r.ok) sent = true;
+        } catch {}
+      }
+      if (!sent) {
+        await crm.sendOtp(email).catch(() => {});
+      }
+    }
+    return sendJson(
+      res,
+      200,
+      { ok: true, message: 'If an account matches that email, a 6-digit verification code has been sent.' },
+      { 'Cache-Control': 'no-store' },
+      req
+    );
+  }
+
   if ((pathname === '/delete-account' || pathname === '/account/delete') && req.method === 'GET') {
     const sess = verifySessionCookie(req);
     const sessAcc = sess ? (accountsById.get(sess.accountId) || (sess.email ? accountsByEmail.get(sess.email) : null)) : null;
@@ -7976,19 +8142,65 @@ self.addEventListener('fetch', e => {
         <input id="delEmail" class="input" type="email" placeholder="you@example.com" required style="margin-top:5px" />
       </div>
       <div>
-        <label for="delKey">License Key</label>
-        <input id="delKey" class="input" type="text" placeholder="SWEEPR-VPN-XXXX-XXXX-XXXX" required style="margin-top:5px;font-family:monospace;font-weight:700" />
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <label for="delKey">License Key (or verify via email code)</label>
+          <button type="button" id="sendDeleteOtpBtn" onclick="requestDeleteOtp()" style="background:none;border:none;color:#047857;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;min-height:32px">Lost key? Send 6-digit email code</button>
+        </div>
+        <input id="delKey" class="input" type="text" placeholder="SWEEPR-VPN-XXXX-XXXX-XXXX" style="margin-top:5px;font-family:monospace;font-weight:700" />
+      </div>
+      <div id="delOtpWrap" style="display:none">
+        <label for="delOtp">6-Digit Email Verification Code</label>
+        <input id="delOtp" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" style="margin-top:5px;font-family:monospace;font-weight:700;letter-spacing:2px" />
       </div>`}
       <div>
         <label for="delReason">Reason for leaving (optional)</label>
         <input id="delReason" class="input" type="text" placeholder="Optional feedback…" style="margin-top:5px" />
       </div>
+      <div id="playCancelGuardBox" style="display:none;background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:12px;font-size:13px;color:#78350f;line-height:1.5">
+        <p style="font-weight:800;color:#78350f;margin-bottom:6px">Google Play Subscription Warning</p>
+        <p style="margin-bottom:8px;color:#78350f">Google Play subscriptions cannot be cancelled by SWEEPR servers. <a id="playSubsLink" href="https://play.google.com/store/account/subscriptions?package=com.sweepr.vpn" target="_blank" rel="noopener noreferrer" style="color:#047857;font-weight:800;text-decoration:underline">Cancel in Google Play Subscriptions &rarr;</a></p>
+        <label style="display:flex;align-items:flex-start;gap:8px;text-transform:none;letter-spacing:0;font-weight:700;color:#78350f;cursor:pointer">
+          <input id="confirmPlayCancelChk" type="checkbox" style="margin-top:3px;width:16px;height:16px" />
+          <span>I understand Google Play billing must be cancelled in Google Play Subscriptions.</span>
+        </label>
+      </div>
       <div id="delStatus" class="msg"></div>
       <button id="delBtn" class="btn btn-danger" onclick="submitAccountDelete()">Permanently Delete My Account &amp; Data</button>
     </div>
     <a href="/" class="btn btn-soft">Return to SWEEPR VPN</a>
+    <p style="font-size:12px;color:#64748b;text-align:center;margin-top:4px">SWEEPR VPN (UK Sole Trader) &middot; <!--email_off--><a href="mailto:support@sweeprvpn.com" style="color:#047857;font-weight:700;text-decoration:underline">support@sweeprvpn.com</a><!--/email_off--></p>
   </div>
   <script>
+    async function requestDeleteOtp() {
+      const email = (document.getElementById('delEmail')?.value || '').trim();
+      const st = document.getElementById('delStatus');
+      const otpWrap = document.getElementById('delOtpWrap');
+      const otpBtn = document.getElementById('sendDeleteOtpBtn');
+      st.className = 'msg';
+      st.style.display = 'none';
+      if (!email) {
+        st.className = 'msg err';
+        st.textContent = 'Enter your registered account email address first.';
+        return;
+      }
+      if (otpBtn) { otpBtn.disabled = true; otpBtn.textContent = 'Sending code…'; }
+      try {
+        const r = await fetch('/api/vpn/account/delete-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (otpWrap) otpWrap.style.display = 'block';
+        st.className = r.ok ? 'msg ok' : 'msg err';
+        st.textContent = d.message || d.error || 'Verification code requested.';
+      } catch {
+        st.className = 'msg err';
+        st.textContent = 'Network error requesting verification code.';
+      }
+      if (otpBtn) { otpBtn.disabled = false; otpBtn.textContent = 'Resend 6-digit email code'; }
+    }
+
     async function submitAccountDelete() {
       const btn = document.getElementById('delBtn');
       const st = document.getElementById('delStatus');
@@ -7996,7 +8208,9 @@ self.addEventListener('fetch', e => {
       st.style.display = 'none';
       const email = (document.getElementById('delEmail')?.value || '').trim();
       const key = (document.getElementById('delKey')?.value || '').trim();
+      const otp = (document.getElementById('delOtp')?.value || '').trim();
       const reason = (document.getElementById('delReason')?.value || '').trim();
+      const confirmPlayCancel = Boolean(document.getElementById('confirmPlayCancelChk')?.checked);
       if (!confirm('Are you sure you want to permanently delete your SWEEPR VPN account and revoke all devices? This action cannot be undone.')) return;
       btn.disabled = true;
       btn.textContent = 'Deleting Account…';
@@ -8004,16 +8218,25 @@ self.addEventListener('fetch', e => {
         const r = await fetch('/api/vpn/account/delete', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, key, license_key: key, code: key, reason })
+          body: JSON.stringify({ email, key, license_key: key, code: key, otp, reason, confirm_google_play_cancel: confirmPlayCancel })
         });
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok && d.deleted) {
           st.className = 'msg ok';
           st.textContent = d.message || 'Your SWEEPR VPN account and data have been permanently deleted.';
           btn.style.display = 'none';
+        } else if (r.status === 409 && d.error === 'requires_play_cancel_ack') {
+          const box = document.getElementById('playCancelGuardBox');
+          const link = document.getElementById('playSubsLink');
+          if (link && d.play_subscriptions_url) link.href = d.play_subscriptions_url;
+          if (box) box.style.display = 'block';
+          st.className = 'msg err';
+          st.textContent = d.message || 'Please review the Google Play subscription warning above and tick the confirmation box to proceed.';
+          btn.disabled = false;
+          btn.textContent = 'Permanently Delete My Account & Data';
         } else {
           st.className = 'msg err';
-          st.textContent = d.message || 'Could not verify account ownership. Please check your email and license key.';
+          st.textContent = d.message || 'Could not verify account ownership. Please check your email and license key or 6-digit email code.';
           btn.disabled = false;
           btn.textContent = 'Permanently Delete My Account & Data';
         }
@@ -8389,9 +8612,9 @@ self.addEventListener('fetch', e => {
       }
     }
 
-    const localizedPricing = buildLocalizedPricing(acc.country || 'GB');
+    const localizedPricing = buildLocalizedPricing(acc.country || 'GB', subscriptionDetails?.currency || undefined);
     const addons = acc.wifiRadarAddon ? ['wifi_radar'] : [];
-    const lifecycleOffers = evaluateAccountLifecycleOffers(acc);
+    const lifecycleOffers = evaluateAccountLifecycleOffers(acc, subscriptionDetails?.currency || undefined);
 
     return sendJson(
       res,
@@ -8404,6 +8627,11 @@ self.addEventListener('fetch', e => {
         status: acc.status || 'active',
         activation_code: null,
         licenseKey: acc.licenseKey,
+        currency: localizedPricing.currencyCode,
+        pricing: {
+          ...localizedPricing,
+          zeroFormatted: formatStripeAmount(0, localizedPricing.currency)
+        },
         addons,
         addon_pricing: {
           wifi_radar: {
@@ -8462,25 +8690,33 @@ self.addEventListener('fetch', e => {
   if (pathname === '/api/lead/unsubscribe' && (req.method === 'GET' || req.method === 'POST')) {
     const email = String(urlObj.searchParams.get('email') || '').trim().toLowerCase();
     const sig = String(urlObj.searchParams.get('sig') || '').trim();
-    if (isValidEmail(email) && sig && safeCompareStrings(sig, signLeadActionHmac('unsubscribe', email))) {
-      const state = loadLifecycleAutomationState();
-      state.unsubscribedEmails[email] = new Date().toISOString();
-      saveLifecycleAutomationState(state);
-      const acc = accountsByEmail.get(email);
-      if (acc) {
-        acc.marketingUnsubscribed = true;
-        scheduleSaveRuntimeStateToDisk();
-      }
+    const validSig = isValidEmail(email) && sig && safeCompareStrings(sig, signLeadActionHmac('unsubscribe', email));
+    if (!validSig) {
+      return sendHtml(
+        res,
+        400,
+        `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Invalid Unsubscribe Link — SWEEPR VPN</title></head><body style="font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px"><div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;max-width:440px;text-align:center"><h1 style="font-size:20px;margin:0 0 8px">Invalid or Expired Unsubscribe Link</h1><p style="font-size:14px;color:#475569;margin:0 0 18px;line-height:1.5">We could not verify this unsubscribe signature. Please use the unsubscribe link from your original email or contact <!--email_off--><a href="mailto:support@sweeprvpn.com" style="color:#047857;font-weight:700">support@sweeprvpn.com</a><!--/email_off-->.</p><a href="/" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#047857;color:#fff;font-weight:700;text-decoration:none;font-size:14px">Return to SWEEPR VPN</a><p style="font-size:12px;color:#64748b;margin:16px 0 0">SWEEPR VPN (UK Sole Trader)</p></div></body></html>`,
+        { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+      );
+    }
+
+    const state = loadLifecycleAutomationState();
+    state.unsubscribedEmails[email] = new Date().toISOString();
+    saveLifecycleAutomationState(state);
+    const acc = accountsByEmail.get(email);
+    if (acc) {
+      acc.marketingUnsubscribed = true;
+      scheduleSaveRuntimeStateToDisk();
     }
     return sendHtml(
       res,
       200,
-      `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Unsubscribed — SWEEPR VPN</title></head><body style="font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px"><div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;max-width:420px;text-align:center"><h1 style="font-size:20px;margin:0 0 8px">You're Unsubscribed</h1><p style="font-size:14px;color:#475569;margin:0 0 18px">We have removed your email address from checkout reminder messages.</p><a href="/" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#10b981;color:#fff;font-weight:700;text-decoration:none;font-size:13px">Return to SWEEPR VPN</a></div></body></html>`,
+      `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Unsubscribed — SWEEPR VPN</title></head><body style="font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px"><div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;max-width:440px;text-align:center"><h1 style="font-size:20px;margin:0 0 8px">You're Unsubscribed</h1><p style="font-size:14px;color:#475569;margin:0 0 18px;line-height:1.5">We have removed <strong>${escapeHtml(email)}</strong> from checkout reminder messages. Need assistance? Contact <!--email_off--><a href="mailto:support@sweeprvpn.com" style="color:#047857;font-weight:700">support@sweeprvpn.com</a><!--/email_off-->.</p><a href="/" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#047857;color:#fff;font-weight:700;text-decoration:none;font-size:14px">Return to SWEEPR VPN</a><p style="font-size:12px;color:#64748b;margin:16px 0 0">SWEEPR VPN (UK Sole Trader)</p></div></body></html>`,
       { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
     );
   }
 
-  // CMO Automation 8: Moment-of-Delight Review Velocity & Trustpilot / Play Store Booster
+  // CMO Automation 8: Feedback Collection & Neutral Public Review Links (Compliance: never gate rewards/links on 5 stars)
   if (pathname === '/api/portal/review-feedback' && req.method === 'POST') {
     if (!isSameOriginOrTrusted(req)) return sendJson(res, 403, { error: 'forbidden_cross_site' }, {}, req);
     const sess = verifySessionCookie(req);
@@ -8495,14 +8731,7 @@ self.addEventListener('fetch', e => {
     acc.reviewRating = rating;
     acc.reviewSubmittedAt = new Date().toISOString();
 
-    let bonusCredited = false;
-    if (rating === 5 && !acc.reviewBonusCredited) {
-      const nowMs = Date.now();
-      const baseEndMs = Number(acc.current_period_end) > nowMs ? Number(acc.current_period_end) : nowMs + 365 * 86400 * 1000;
-      acc.current_period_end = baseEndMs + 7 * 86400 * 1000;
-      acc.reviewBonusCredited = true;
-      bonusCredited = true;
-    } else if (rating <= 4 && comment) {
+    if (rating <= 4 && comment) {
       crm.createSupportTicket({
         project_id: 'vpn',
         email: acc.email,
@@ -8519,21 +8748,17 @@ self.addEventListener('fetch', e => {
       {
         ok: true,
         rating,
-        bonus_credited: bonusCredited || Boolean(acc.reviewBonusCredited),
-        bonus_days: 7,
+        bonus_credited: false,
         current_period_end: acc.current_period_end,
-        external_review_links:
-          rating === 5
-            ? {
-                trustpilot: 'https://uk.trustpilot.com/evaluate/sweeprvpn.com',
-                google_play: 'https://play.google.com/store/apps/details?id=com.sweepr.vpn',
-                alternativeto: 'https://alternativeto.net/software/sweepr-vpn/about/'
-              }
-            : null,
+        external_review_links: {
+          trustpilot: 'https://uk.trustpilot.com/evaluate/sweeprvpn.com',
+          google_play: 'https://play.google.com/store/apps/details?id=com.sweepr.vpn',
+          alternativeto: 'https://alternativeto.net/software/sweepr-vpn/about/'
+        },
         message:
-          rating === 5
-            ? 'Thank you! We credited +7 Bonus Days to your SWEEPR VPN Pro subscription. Would you mind sharing a quick public review on Trustpilot or Google Play?'
-            : 'Thank you for your feedback! Our engineering team has received your note and will follow up directly.'
+          rating <= 4
+            ? 'Thank you for your honest feedback! Our engineering team has logged your note, and if you would also like to share an independent public review, links are below.'
+            : 'Thank you for your feedback! If you would like to share an independent public review on Trustpilot, Google Play, or AlternativeTo, links are below.'
       },
       { 'Cache-Control': 'no-store' },
       req
@@ -9717,16 +9942,14 @@ self.addEventListener('fetch', e => {
     BLOCKED_STATIC_FILES.has(baseName) ||
     !ALLOWED_STATIC_EXTENSIONS.has(ext)
   ) {
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', ...COMMON_SECURITY_HEADERS });
-    res.end('<h1>404 - Page Not Found</h1><p><a href="/">Return to SWEEPR VPN Home</a></p>');
+    send404Html(res, pathname);
     return;
   }
 
   if (ext === '.exe') {
     fs.stat(filePath, (statErr, stats) => {
       if (statErr || !stats.isFile()) {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', ...COMMON_SECURITY_HEADERS });
-        res.end('<h1>404 - Page Not Found</h1><p><a href="/">Return to SWEEPR VPN Home</a></p>');
+        send404Html(res, pathname);
         return;
       }
       res.writeHead(200, {
@@ -9751,8 +9974,7 @@ self.addEventListener('fetch', e => {
 
   fs.stat(filePath, (statErr, stats) => {
     if (statErr || !stats.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', ...COMMON_SECURITY_HEADERS });
-      res.end('<h1>404 - Page Not Found</h1><p><a href="/">Return to SWEEPR VPN Home</a></p>');
+      send404Html(res, pathname);
       return;
     }
 
@@ -9788,9 +10010,9 @@ self.addEventListener('fetch', e => {
           }
           if (isAppEmbed) {
             htmlStr = htmlStr
-              .replace(/<link[^>]*googletagmanager\.com[^>]*>\s*/gi, '')
-              .replace(/<script[^>]*googletagmanager\.com[^>]*>[\s\S]*?<\/script>/gi, '')
-              .replace(/<script[^>]*>[\s\S]*?gtag\([\s\S]*?<\/script>/gi, '');
+              .replace(/<link\b[^>]*googletagmanager\.com[^>]*>\s*/gi, '')
+              .replace(/<script\b[^>]*googletagmanager\.com[^>]*>[\s\S]*?<\/script>\s*/gi, '')
+              .replace(/<script\b[^>]*>(?:(?!<\/script>)[\s\S])*?\bgtag\s*\((?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi, '');
             const appGuardCss = `<style id="sweepr-app-embed-guard">a[href*="/order"],a[href*="/pricing"],a[href*="/download"],a[href*="play.google.com"],a[href*="sweeprvpn.apk"]{display:none!important;}</style>`;
             if (/<head[^>]*>/i.test(htmlStr)) {
               htmlStr = htmlStr.replace(/<head[^>]*>/i, (m) => `${m}\n  ${appGuardCss}`);
@@ -9935,8 +10157,7 @@ self.addEventListener('fetch', e => {
 
     fs.readFile(filePath, (err, rawContent) => {
       if (err) {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', ...COMMON_SECURITY_HEADERS });
-        res.end('<h1>404 - Page Not Found</h1><p><a href="/">Return to SWEEPR VPN Home</a></p>');
+        send404Html(res, pathname);
         return;
       }
       const entry = { raw: rawContent, etag: '', br: null, gz: null, mdRaw: null, mdEtag: '', mdBr: null, mdGz: null, redirect301: null };
