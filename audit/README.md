@@ -16,13 +16,21 @@ Snapshot taken **2026-12-04**. See [`../handover/handover.md`](../handover/hando
 > (`daily-seo-pagespeed-audit.mjs`, `cloud-security-audit.mjs`, `weekly-ga4-and-gsc-funnel-audit.mjs`, `daily-wireguard-and-acr-pipeline.mjs`,
 > `keyword-research-engine.mjs`) write to those root paths. `audit/logs/` is a point-in-time copy — refresh it when you re-snapshot.
 
-## Viewing the dashboard
+## The two audit reports (both stored here)
+
+| Report | File | Local URL (after `node audit/serve.mjs`) |
+|---|---|---|
+| **Master SEO Audit Report** — 14-pillar dashboard, grade simulator, roadmap, blocker ledger | [`sweeprvpn-master-seo-audit.html`](sweeprvpn-master-seo-audit.html) | http://localhost:8766/sweeprvpn-master-seo-audit.html |
+| **Content, Design & UI/UX Audit Report** — 117 routes/templates (117/117) | [`sweepr-vpn-audit-report.html`](sweepr-vpn-audit-report.html) | http://localhost:8767/sweepr-vpn-audit-report.html |
+
+## Viewing the reports
 
 ```powershell
-# from repo root (Node >= 24)
-node -e "const http=require('http'),fs=require('fs'),path=require('path'),root=process.cwd();http.createServer((q,s)=>{const p=decodeURIComponent((q.url||'/').split('?')[0]).replace(/^\/+/,'')||'audit/sweeprvpn-master-seo-audit.html';const f=path.resolve(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){s.writeHead(404);return s.end('Not found')}s.writeHead(200,{'Content-Type':f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream'});fs.createReadStream(f).pipe(s)}).listen(8787,'127.0.0.1')"
-# open http://localhost:8787/  (or /audit/sweeprvpn-master-seo-audit.html)
+# from repo root (Node >= 24) — serves BOTH files on ports 8766, 8767 and 8787 (127.0.0.1)
+node audit/serve.mjs
+# custom port(s): node audit/serve.mjs 9000
 ```
+[`serve.mjs`](serve.mjs) is the tracked viewer (replaces the old scratch servers that read the files from the repo root).
 
 ## Rules for editing the master dashboard
 

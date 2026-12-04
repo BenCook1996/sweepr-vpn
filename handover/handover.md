@@ -47,7 +47,7 @@ Workspace root on the owner's machine: `c:\Users\Benjamin\Downloads\vpn` (**Wind
 | `docs/` | `ASO-AND-OFFPAGE-ACTION-PLAN.md`, comparison sheets, `automations/`. |
 | `.agents/skills/` | Workspace marketing/SEO skills (`vpn-seo-and-geo`, `vpn-digital-advertising`, `vpn-growth-and-cro`, etc.). |
 | `notes.md` | **Persistent memory log** (append dated entries for every change/verification). |
-| `audit/` | All audits (see `audit/README.md`). `handover/` | this file. |
+| `audit/` | All audits (see `audit/README.md`): **(1) Master SEO Audit Report** `sweeprvpn-master-seo-audit.html` (http://localhost:8766/…) and **(2) Content, Design & UI/UX Audit Report** `sweepr-vpn-audit-report.html` (http://localhost:8767/…), plus `logs/`, `cache/`, `serve.mjs` viewer. `handover/` = this file. |
 | Root `*_AUDIT_LOG.md` | Live logs written by automations (do **not** move; copies in `audit/logs/`). |
 
 ## 4. Run / test / verify
@@ -61,7 +61,7 @@ node scripts/automations/weekly-spec-privacy-guardrail.mjs --dry-run   # 9/9 PAS
 node scripts/verify-release-manifests.mjs   # exe/dmg/pad.xml/choco/scoop parity
 ```
 
-Live probing tips: on this Windows host use **IPv4** (`curl.exe -4`, `node --dns-result-order=ipv4first`) — IPv6 connects to Railway time out. Static-serve the audit dashboard on `127.0.0.1:8787` (command in `audit/README.md`).
+Live probing tips: on this Windows host use **IPv4** (`curl.exe -4`, `node --dns-result-order=ipv4first`) — IPv6 connects to Railway time out. View both audit reports with `node audit/serve.mjs` (ports 8766 master SEO, 8767 UX report, 8787 both). They live in `audit/`, **not** the repo root — any old viewer pointing at root paths will 500.
 
 ## 5. Production infrastructure
 
@@ -73,6 +73,15 @@ Live probing tips: on this Windows host use **IPv4** (`curl.exe -4`, `node --dns
 - **Google**: GSC property `sc-domain:sweeprvpn.com`; GA4 property `559903365` (measurement `G-7D28EEMNXX`); Play package `com.sweepr.vpn` (Play API currently `403` for the service account); Microsoft Store `XPFPBXXLLG7604`; winget PR `#480736`. Service-account helpers in `scripts/lib/google-cloud-api.mjs` (`GCP_SERVICE_ACCOUNT_JSON`).
 - **VPN fleet**: 8 POPs (London/Amsterdam/Frankfurt/Stockholm/NYC/LA/Singapore/Tokyo) on Vultr bare metal; London endpoint IP **`78.141.205.68`** (pages use the IP, not `lon01.wg…`). `VULTR_API_KEY` in `.env`; node registry `infra/nodes.local.json` (ignored).
 - **Env var names** (values never in git): `PORT, PUBLIC_URL, SWEEPR_CRM_URL, SWEEPR_CRM_API_KEY, SWEEPR_LICENSE_PUBLIC_KEY, LICENSE_PRIVATE_KEY_B64, STRIPE_PUBLISHABLE_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRODUCT_MAIN, STRIPE_PRODUCT_WIFI_RADAR, STRIPE_PRICE_{ANNUAL,SIX_MONTH,MONTHLY}, STRIPE_PRICE_WIFI_RADAR_{ANNUAL,SIX_MONTH,MONTHLY}, STRIPE_COUPON, CRM_ADMIN_USER, CRM_ADMIN_PASSWORD, SMTP_GMAIL_USER, SMTP_GMAIL_PASS, GA_MEASUREMENT_ID, VULTR_API_KEY` (+ `RESEND_API_KEY`, `EMAIL_FROM`, `GCP_SERVICE_ACCOUNT_JSON` in cloud).
+
+## 5b. The two audit reports
+
+| Report | File | Viewer URL |
+|---|---|---|
+| Master SEO Audit & Remediation Dashboard (14 pillars, score 80.70 B-, simulator, 116-route fate matrix, 27 automations, P0–P4 diffs, blocker ledger) | `audit/sweeprvpn-master-seo-audit.html` | http://localhost:8766/sweeprvpn-master-seo-audit.html |
+| Content, Design & UI/UX Audit Report (117 routes/templates: indexable HTML, SSR/404, email templates; generated 2026-12-03) | `audit/sweepr-vpn-audit-report.html` | http://localhost:8767/sweepr-vpn-audit-report.html |
+
+Start both with `node audit/serve.mjs`. Per-page evidence for the UX report is in `audit/cache/pages/*.md` (+ `journeys.md`, `tribunal.md`, `viewport-inspection.*`). The UX report is a generated artefact (no generator is kept in the repo); the master dashboard is hand-maintained (rules in `audit/README.md`).
 
 ## 6. History & current state
 
@@ -142,3 +151,4 @@ Overdue items were rescheduled on 2026-12-04 (never marked done). New actions ad
 3. Re-query GSC indexed count (`listGscSitemaps`) and update CRM #129/#317.
 4. Work the highest-value unblocked items: #121 (YouTube), #309 (outreach), #308 (Vultr SSH rollout), #311 (Android screenshots).
 5. After any change: append a dated entry to `notes.md`, post a CRM changelog, refresh `audit/` dashboard + this file, commit & push.
+
